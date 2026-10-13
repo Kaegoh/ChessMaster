@@ -23,3 +23,5 @@ volumes/
 /agents.md
 /context.md
 /connect-postgres.command
+/notes/
+/connect-mongo.command

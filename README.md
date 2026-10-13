@@ -10,9 +10,14 @@ through shared game identifiers.
 
 ## Requirements
 
-The group uses native **PostgreSQL 18.6** on Windows and macOS. Docker is not required.
-Use the same database version across the group and coordinate upgrades.
-Each teammate creates a local project database; Git does not transfer database contents.
+- PostgreSQL **18.6**
+- MongoDB Community Server **8.0.32**
+
+The group uses native installations on Windows and macOS. Docker is not required.
+Coordinate version upgrades. Each teammate sets up local databases; Git does not transfer their contents.
+
+## PostgreSQL 18.6
+
 Commands below assume port 5432. Substitute the installation port if it differs.
 
 ### Windows
@@ -213,15 +218,7 @@ SELECT current_database(), current_user;
 
 The result should identify chessmaster and chessmaster_app. Enter `\q` to exit.
 
-For a Homebrew installation, double-click **connect-postgres.command** in Finder to open a
-separate Terminal session, or run it from the project directory:
-
-```bash
-./connect-postgres.command
-```
-
-The launcher prompts for the password each time. It connects to the existing server and does
-not recreate the database or start the service. If the Homebrew service is stopped, run:
+If the Homebrew service is stopped, start it before connecting:
 
 ```bash
 brew services start postgresql@18
@@ -230,11 +227,172 @@ brew services start postgresql@18
 References: [psql documentation](https://www.postgresql.org/docs/18/app-psql.html)
 and [pgAdmin connections](https://www.pgadmin.org/docs/pgadmin4/latest/connecting.html).
 
+## MongoDB Community Server 8.0.32
+
+Use server version **8.0.32**. The MongoDB Shell, mongosh, has its own version number;
+verify the server through `db.version()` rather than `mongosh --version`.
+These instructions use a localhost development server on port 27017 without database
+authentication configured. Keep it bound to localhost; cloud credentials are configured separately.
+
+### Windows
+
+#### 1. Install MongoDB
+
+Download **8.0.32**, platform **Windows x64**, package **msi**, from the
+[MongoDB Community Server download page](https://www.mongodb.com/try/download/community).
+MongoDB 8.0 supports Windows 11 and Windows Server 2022 on x86-64.
+
+Choose **Complete** setup and **Install MongoD as a Service**. Keep the default service name
+**MongoDB**. Compass is an optional graphical viewer.
+
+The server installer does not include mongosh. Install it separately using the
+[MongoDB Shell installation guide](https://www.mongodb.com/docs/mongodb-shell/install/)
+and add the folder containing mongosh.exe to PATH.
+
+#### 2. Access MongoDB
+
+Open a new PowerShell window:
+
+```powershell
+mongosh "mongodb://localhost:27017"
+```
+
+If mongosh is not recognised, check its installation and PATH, then reopen PowerShell.
+If connection is refused, open **Services**, find **MongoDB**, and start it.
+
+Inside mongosh, run:
+
+```javascript
+db.version()
+db.runCommand({ ping: 1 })
+```
+
+Expect version **8.0.32** and `ok: 1`.
+
+#### 3. Set up the project database
+
+Inside mongosh, select the project database:
+
+```javascript
+use chessmaster
+db.getName()
+```
+
+Expect `chessmaster`. MongoDB persists the database when its first collection is created
+or data is written. Selecting it alone does not create a stored database.
+Collection definitions and indexes will be supplied with the agreed database model.
+
+Exit the shell:
+
+```javascript
+exit
+```
+
+#### 4. Connect to the project database
+
+For subsequent sessions, open PowerShell and run:
+
+```powershell
+mongosh "mongodb://localhost:27017/chessmaster"
+```
+
+Inside the shell, verify:
+
+```javascript
+db.getName()
+db.runCommand({ ping: 1 })
+```
+
+Expect `chessmaster` and `ok: 1`. Exiting the shell leaves the server running.
+For Compass, connect with `mongodb://localhost:27017/chessmaster`.
+The database appears in the database list after a collection is created or data is written.
+
+### Mac
+
+#### 1. Install MongoDB
+
+With Homebrew installed, run these commands from any directory:
+
+```bash
+brew tap mongodb/brew
+brew trust mongodb/brew
+brew update
+brew install mongodb-community@8.0
+```
+
+The formula selects the 8.0 series and currently supplies 8.0.32. It does not permanently
+pin the patch version; coordinate with the group if a later patch is supplied.
+The Homebrew installation includes mongosh and the MongoDB Database Tools.
+
+#### 2. Access MongoDB
+
+Start the service and open the shell:
+
+```bash
+brew services start mongodb-community@8.0
+mongosh "mongodb://localhost:27017"
+```
+
+Inside mongosh, run:
+
+```javascript
+db.version()
+db.runCommand({ ping: 1 })
+```
+
+Expect version **8.0.32** and `ok: 1`.
+
+#### 3. Set up the project database
+
+Inside mongosh, select the project database:
+
+```javascript
+use chessmaster
+db.getName()
+```
+
+Expect `chessmaster`. MongoDB persists the database when its first collection is created
+or data is written. Selecting it alone does not create a stored database.
+Collection definitions and indexes will be supplied with the agreed database model.
+
+Exit the shell:
+
+```javascript
+exit
+```
+
+#### 4. Connect to the project database
+
+Open Terminal and run:
+
+```bash
+mongosh "mongodb://localhost:27017/chessmaster"
+```
+
+Inside the shell, verify:
+
+```javascript
+db.getName()
+db.runCommand({ ping: 1 })
+```
+
+Expect `chessmaster` and `ok: 1`. Exiting the shell leaves the server running.
+If connection is refused, check the service with `brew services list` and start it if stopped.
+To stop the server when needed:
+
+```bash
+brew services stop mongodb-community@8.0
+```
+
+References: [MongoDB Windows installation](https://www.mongodb.com/docs/v8.0/tutorial/install-mongodb-on-windows/)
+and [MongoDB Mac installation](https://www.mongodb.com/docs/v8.0/tutorial/install-mongodb-on-os-x/).
+
 ## Setup status
 
 The GitHub repository is connected. There is no runnable application or project schema yet.
 PostgreSQL 18.6 has been installed and verified through Homebrew on one member's Mac.
-That member reports completing the role, database and project-login commands above.
+That member reports completing the PostgreSQL role, database and project-login commands above.
+MongoDB Community Server 8.0.32 is also installed locally; its version was reported by that member.
 
 ## First implementation milestone
 
