@@ -387,22 +387,22 @@ brew services stop mongodb-community@8.0
 References: [MongoDB Windows installation](https://www.mongodb.com/docs/v8.0/tutorial/install-mongodb-on-windows/)
 and [MongoDB Mac installation](https://www.mongodb.com/docs/v8.0/tutorial/install-mongodb-on-os-x/).
 
-## Setup status
+## Database schema
 
-The GitHub repository is connected. There is no runnable application or project schema yet.
-PostgreSQL 18.6 has been installed and verified through Homebrew on one member's Mac.
-That member reports completing the PostgreSQL role, database and project-login commands above.
-MongoDB Community Server 8.0.32 is also installed locally; its version was reported by that member.
+The initial PostgreSQL migration and MongoDB collection definitions are available in
+[the database guide](database/README.md). Review that guide before applying them to a
+new local database. Schema application does not import games or create application accounts.
 
-## First implementation milestone
+The schema has been checked on isolated PostgreSQL 18.6 and MongoDB 8.0.32 instances.
+A runnable application and importer are still to be implemented.
 
-1. Install native PostgreSQL 18.6 using the requirements above and verify the running server.
-2. Configure persistent database storage, localhost access and credentials outside Git.
-3. Inspect at most 20 complete games with an additional byte limit using streaming decompression.
-4. Translate the submitted ERD into schema migrations and agree on keys, constraints and searchable fields.
-5. Stream a 1,000-game trial import in bounded batches and retain source identifiers.
-6. Validate relationships, duplicate handling, missing fields and representative game searches.
-7. Integrate MongoDB move retrieval through the shared identifier, then increase the import size.
+## Next implementation milestone
+
+1. Review and apply the initial schema to the local databases.
+2. Implement a bounded import with legal move validation and shared identifiers.
+3. Verify metadata, moves, available evaluations, duplicates and interrupted import recovery.
+4. Add backend authorization and game, player, playlist and explorer queries.
+5. Connect the frontend and measure storage before choosing shared hosting.
 
 Application runtime commands and remaining dependency versions will be documented when implementation begins.
 

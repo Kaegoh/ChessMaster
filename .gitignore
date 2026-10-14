@@ -25,3 +25,4 @@ volumes/
 /connect-postgres.command
 /notes/
 /connect-mongo.command
+/scripts/sample_month.py
