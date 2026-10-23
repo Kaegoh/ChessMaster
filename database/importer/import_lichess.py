@@ -172,21 +172,48 @@ def prepare(game, raw, max_moves=10000):
     if not moves:
         raise ValueError('Empty mainlines are unsupported in dataset imports')
     control = optional(headers, 'TimeControl')
-    numeric = re.fullmatch(r'(\d+)\+(\d+)', control or '')
-    base, increment = (int(numeric[1]), int(numeric[2])) if numeric else (None, None)
+
+    numeric = re.fullmatch(
+        r'([0-9]+)\+([0-9]+)',
+        control or '',
+    )
+
+    base, increment = (
+        (int(numeric[1]), int(numeric[2]))
+        if numeric
+        else (None, None)
+    )
+
     if numeric and max(base, increment) > 2147483647:
         raise ValueError('Time control exceeds SQL integer range')
+
     eco = optional(headers, 'ECO')
+
     if eco is not None and not re.fullmatch(r'[A-E]\d{2}', eco):
         raise ValueError('Invalid ECO code')
+
     event = optional(headers, 'Event')
-    rated = True if event and event.startswith('Rated ') else False if event and event.startswith('Casual ') else None
-    metadata = {'game_id': match[1], 'source': 'lichess', 'source_url': headers['Site'],
-                'result': result, 'termination': optional(headers, 'Termination'),
-                'played_at': played_at(headers), 'source_date': headers.get('UTCDate'),
-                'source_time': headers.get('UTCTime'), 'time_control': control,
-                'base_seconds': base, 'increment_seconds': increment, 'rated': rated,
-                'event': event, 'content_hash': digest, 'analysis_available': bool(evaluations), 'uploaded_by': None}
+
+    rated = (
+        True
+        if event and event.startswith('Rated ')
+        else False
+        if event and event.startswith('Casual ')
+        else None
+    )
+
+    metadata = {
+        'game_id': match[1],
+        'source': 'lichess',
+        'source_url': headers['Site'],
+        'result': result,
+        'termination': optional(headers, 'Termination'),
+        'played_at': played_at(headers),
+        'rated': rated,
+        'content_hash': digest,
+        'analysis_available': bool(evaluations),
+        'uploaded_by': None,
+    }
     participants = []
     for color, prefix in (('white', 'White'), ('black', 'Black')):
         participants.append({'color': color, 'username': headers[prefix],
@@ -201,7 +228,15 @@ def prepare(game, raw, max_moves=10000):
     for document in (move_doc, analysis):
         if document is not None and len(BSON.encode(document)) > 15 * 1024 * 1024:
             raise ValueError('Document exceeds importer BSON size limit')
-    return metadata, participants, (eco, optional(headers, 'Opening')), event_identity(event), move_doc, analysis
+    return (
+        metadata,
+        participants,
+        (eco, optional(headers, 'Opening')),
+        event_identity(event),
+        move_doc,
+        analysis,
+        (control, base, increment),
+    )
 
 
 def lookup_references(conn, participants, opening, tournament):
@@ -230,16 +265,72 @@ def ensure_document(collection, document):
     if collection.find_one({'_id': document['_id']}) != document:
         raise ImportConflict('MongoDB document verification failed')
 
+def lookup_time_control(conn, control):
+    notation, base, increment = control
+
+    if notation is None:
+        return None
+
+    conn.execute(
+        "INSERT INTO time_control "
+        "(notation, base_seconds, increment_seconds) "
+        "VALUES (%s, %s, %s) "
+        "ON CONFLICT (notation) DO NOTHING",
+        (notation, base, increment),
+    )
+
+    row = conn.execute(
+        "SELECT time_control_id, base_seconds, increment_seconds "
+        "FROM time_control "
+        "WHERE notation = %s",
+        (notation,),
+    ).fetchone()
+
+    if row is None or row[1:] != (base, increment):
+        raise ImportConflict(
+            f'Inconsistent time control: {notation}'
+        )
+
+    return row[0]
 
 def import_game(conn, mongo, prepared):
-    metadata, participants, opening, tournament, move_doc, analysis = prepared
+    (
+        metadata,
+        participants,
+        opening,
+        tournament,
+        move_doc,
+        analysis,
+        control,
+    ) = prepared
+
     game_id = metadata['game_id']
-    # Keep concurrent imports of one game together across both databases
-    conn.execute('SELECT pg_advisory_lock(hashtextextended(%s,0))', (game_id,))
+
+    # Keep concurrent imports of one game together across both databases.
+    conn.execute(
+        'SELECT pg_advisory_lock(hashtextextended(%s,0))',
+        (game_id,),
+    )
+
     try:
         with conn.transaction():
-            metadata['opening_id'], metadata['tournament_id'] = lookup_references(conn, participants, opening, tournament)
+            (
+                metadata['opening_id'],
+                metadata['tournament_id'],
+            ) = lookup_references(
+                conn,
+                participants,
+                opening,
+                tournament,
+            )
+
+            metadata['time_control_id'] = lookup_time_control(
+                conn,
+                control,
+            )
+
             columns = list(metadata)
+
             existing = conn.execute('SELECT ' + ','.join(columns) + ',import_state FROM games WHERE game_id=%s FOR UPDATE', (game_id,)).fetchone()
             if existing is not None and tuple(metadata.values()) != existing[:-1]:
                 raise ImportConflict(f'Conflicting SQL metadata for {game_id}')
