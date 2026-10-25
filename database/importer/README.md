@@ -2,7 +2,7 @@
 
 Imports identified standard chess games from an uncompressed UTF8 PGN file into
 existing PostgreSQL and MongoDB schemas. Run commands from the repository root.
-The default destination is chessmaster_test in both databases. No schemas are created
+The default destination is chessmaster in both databases. No schemas are created
 or reset and no application accounts or playlists are seeded.
 
 ## Environment
