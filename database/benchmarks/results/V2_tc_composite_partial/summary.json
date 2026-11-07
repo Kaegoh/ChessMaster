@@ -1,0 +1,116 @@
+{
+  "Q1a_player_multi_heavy": {
+    "median_ms": 1.165,
+    "min_ms": 1.136,
+    "max_ms": 2.446,
+    "rows": 8.0,
+    "shared_hit": 5959,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:game_player_history",
+      "Index Scan:games_pkey"
+    ]
+  },
+  "Q2a_tc_latest_common": {
+    "median_ms": 0.018,
+    "min_ms": 0.017,
+    "max_ms": 0.021,
+    "rows": 50.0,
+    "shared_hit": 33,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:games_date_page"
+    ]
+  },
+  "Q2b_tc_latest_rare": {
+    "median_ms": 0.014,
+    "min_ms": 0.013,
+    "max_ms": 0.017,
+    "rows": 50.0,
+    "shared_hit": 54,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:games_tc_v2"
+    ]
+  },
+  "Q3a_tc_date_page": {
+    "median_ms": 0.014,
+    "min_ms": 0.014,
+    "max_ms": 0.021,
+    "rows": 50.0,
+    "shared_hit": 48,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:games_tc_v2"
+    ]
+  },
+  "Q3b_tc_date_count": {
+    "median_ms": 6.255,
+    "min_ms": 6.221,
+    "max_ms": 6.398,
+    "rows": 1.0,
+    "shared_hit": 730,
+    "shared_read": 0,
+    "access": [
+      "Index Only Scan:games_tc_v2"
+    ]
+  },
+  "Q4a_speed_latest_bullet": {
+    "median_ms": 0.037,
+    "min_ms": 0.037,
+    "max_ms": 0.039,
+    "rows": 50.0,
+    "shared_hit": 66,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:games_date_page",
+      "Index Scan:time_control_pkey"
+    ]
+  },
+  "Q4b_speed_latest_classical": {
+    "median_ms": 1.461,
+    "min_ms": 1.445,
+    "max_ms": 1.504,
+    "rows": 50.0,
+    "shared_hit": 1612,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:games_date_page",
+      "Index Scan:time_control_pkey"
+    ]
+  },
+  "Q5_tc_opening_latest": {
+    "median_ms": 0.046,
+    "min_ms": 0.045,
+    "max_ms": 0.05,
+    "rows": 50.0,
+    "shared_hit": 230,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:games_opening_date"
+    ]
+  },
+  "Q6a_results_one_tc": {
+    "median_ms": 333.954,
+    "min_ms": 300.629,
+    "max_ms": 352.365,
+    "rows": 4.0,
+    "shared_hit": 12376,
+    "shared_read": 250128,
+    "access": [
+      "Seq Scan:games"
+    ]
+  },
+  "Q6b_results_all_tc": {
+    "median_ms": 1162.272,
+    "min_ms": 1114.568,
+    "max_ms": 1175.829,
+    "rows": 2041.0,
+    "shared_hit": 14650,
+    "shared_read": 247872,
+    "access": [
+      "Seq Scan:games",
+      "Seq Scan:time_control"
+    ]
+  }
+}

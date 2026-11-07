@@ -1,0 +1,38 @@
+{
+  "Q1a_player_multi_heavy": {
+    "median_ms": 0.913,
+    "min_ms": 0.842,
+    "max_ms": 1.677,
+    "rows": 8.0,
+    "shared_hit": 4406,
+    "shared_read": 0,
+    "access": [
+      "Index Only Scan:game_player_colour_v4",
+      "Index Scan:games_pkey"
+    ]
+  },
+  "Q1b_player_multi_typical": {
+    "median_ms": 0.06,
+    "min_ms": 0.059,
+    "max_ms": 0.11,
+    "rows": 23.0,
+    "shared_hit": 260,
+    "shared_read": 0,
+    "access": [
+      "Index Only Scan:game_player_colour_v4",
+      "Index Scan:games_pkey"
+    ]
+  },
+  "Q1c_player_colour_page": {
+    "median_ms": 1.929,
+    "min_ms": 1.443,
+    "max_ms": 2.396,
+    "rows": 50.0,
+    "shared_hit": 6482,
+    "shared_read": 0,
+    "access": [
+      "Index Only Scan:game_player_colour_v4",
+      "Index Scan:games_pkey"
+    ]
+  }
+}

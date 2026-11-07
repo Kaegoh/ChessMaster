@@ -1,0 +1,140 @@
+{
+  "Q1a_player_multi_heavy": {
+    "median_ms": 1.217,
+    "min_ms": 1.051,
+    "max_ms": 1.389,
+    "rows": 8.0,
+    "shared_hit": 5959,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:game_player_history",
+      "Index Scan:games_pkey"
+    ]
+  },
+  "Q1b_player_multi_typical": {
+    "median_ms": 0.067,
+    "min_ms": 0.066,
+    "max_ms": 0.067,
+    "rows": 23.0,
+    "shared_hit": 325,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:game_player_history",
+      "Index Scan:games_pkey"
+    ]
+  },
+  "Q1c_player_colour_page": {
+    "median_ms": 1.47,
+    "min_ms": 1.437,
+    "max_ms": 2.749,
+    "rows": 50.0,
+    "shared_hit": 7679,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:game_player_history",
+      "Index Scan:games_pkey"
+    ]
+  },
+  "Q2a_tc_latest_common": {
+    "median_ms": 0.016,
+    "min_ms": 0.016,
+    "max_ms": 0.018,
+    "rows": 50.0,
+    "shared_hit": 33,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:games_date_page"
+    ]
+  },
+  "Q2b_tc_latest_rare": {
+    "median_ms": 0.562,
+    "min_ms": 0.515,
+    "max_ms": 0.925,
+    "rows": 50.0,
+    "shared_hit": 1858,
+    "shared_read": 0,
+    "access": [
+      "Bitmap Index Scan:games_time_control_lookup"
+    ]
+  },
+  "Q3a_tc_date_page": {
+    "median_ms": 0.204,
+    "min_ms": 0.203,
+    "max_ms": 0.216,
+    "rows": 50.0,
+    "shared_hit": 506,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:games_date_page"
+    ]
+  },
+  "Q3b_tc_date_count": {
+    "median_ms": 2027.919,
+    "min_ms": 1904.707,
+    "max_ms": 2899.72,
+    "rows": 1.0,
+    "shared_hit": 37,
+    "shared_read": 183853,
+    "access": [
+      "Bitmap Index Scan:games_time_control_lookup"
+    ]
+  },
+  "Q4a_speed_latest_bullet": {
+    "median_ms": 0.039,
+    "min_ms": 0.038,
+    "max_ms": 0.047,
+    "rows": 50.0,
+    "shared_hit": 66,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:games_date_page",
+      "Index Scan:time_control_pkey"
+    ]
+  },
+  "Q4b_speed_latest_classical": {
+    "median_ms": 1.545,
+    "min_ms": 1.525,
+    "max_ms": 1.589,
+    "rows": 50.0,
+    "shared_hit": 1612,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:games_date_page",
+      "Index Scan:time_control_pkey"
+    ]
+  },
+  "Q5_tc_opening_latest": {
+    "median_ms": 0.048,
+    "min_ms": 0.047,
+    "max_ms": 0.058,
+    "rows": 50.0,
+    "shared_hit": 230,
+    "shared_read": 0,
+    "access": [
+      "Index Scan:games_opening_date"
+    ]
+  },
+  "Q6a_results_one_tc": {
+    "median_ms": 1592.883,
+    "min_ms": 1514.807,
+    "max_ms": 1775.156,
+    "rows": 4.0,
+    "shared_hit": 52,
+    "shared_read": 183854,
+    "access": [
+      "Bitmap Index Scan:games_time_control_lookup"
+    ]
+  },
+  "Q6b_results_all_tc": {
+    "median_ms": 1357.851,
+    "min_ms": 1337.948,
+    "max_ms": 1408.004,
+    "rows": 2041.0,
+    "shared_hit": 16010,
+    "shared_read": 246512,
+    "access": [
+      "Seq Scan:games",
+      "Seq Scan:time_control"
+    ]
+  }
+}
