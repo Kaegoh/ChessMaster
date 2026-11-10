@@ -1,0 +1,177 @@
+{
+  "description": "Query 7 opening score: original versus materialized CTE rewrite",
+  "source": "Values transcribed from Levl's pgAdmin and loader outputs shared in the project chat on 2026-11-08 and 2026-11-09; this is a summary, not raw EXPLAIN JSON.",
+  "database": "local chessmaster_bench, PostgreSQL 18",
+  "pgn": "lichess-2025-01-10m.pgn",
+  "sql_file": "queries/levl_postgres_baselines.sql",
+  "method": "EXPLAIN (ANALYZE, BUFFERS); initial plans are recorded separately from repeated paired runs; medians use only paired runs when available",
+  "query_parameters": {
+    "time_control": "180+0",
+    "white_rating_min": 1500,
+    "white_rating_max": 1999,
+    "minimum_games_per_opening": 2
+  },
+  "time_control_spread_full_sample": {
+    "finished_60_plus_0": 2822102,
+    "finished_180_plus_0": 1894304,
+    "finished_480_plus_3": 1902
+  },
+  "additional_filter_cases": [
+    {
+      "time_control": "480+3",
+      "white_rating_min": 1500,
+      "white_rating_max": 1999,
+      "finished_games": 1902,
+      "original_initial_execution_ms": 1096.536,
+      "original_output_rows": 145,
+      "candidate_initial_execution_ms": 4549.855,
+      "candidate_output_rows": 145,
+      "direct_id_original_plan_example": {
+        "time_control_id": 109,
+        "estimated_games": 727,
+        "actual_games": 1902,
+        "execution_ms": 25.767,
+        "output_rows": 145
+      },
+      "repeated_execution_ms": {
+        "original": [12.105, 11.345, 14.771],
+        "candidate": [4864.697, 4428.184, 4469.977]
+      },
+      "median_execution_ms": {
+        "original": 12.105,
+        "candidate": 4469.977
+      },
+      "candidate_slowdown_x": 369.27,
+      "note": "These are three original runs followed by three candidate runs, not interleaved pairs. Original used 1,902 game_player index searches, all shared-buffer hits in the repeated plans. Candidate scanned all 19,947,748 game_player rows to find 4,615,261 rated White rows, materialized them to temporary disk, then joined the 1,902 games. The large difference is clear, but the ratio is specific to this local cache and dataset."
+    }
+  ],
+  "parameterized_plan_check": {
+    "query": "PREPARE levl_q7_param_test(bigint, integer, integer); EXPLAIN EXECUTE with time_control_id 1 and 109",
+    "common_id_1_plan": "custom plan substituted time_control_id 1 and chose a parallel hash join",
+    "rare_id_109_plan": "custom plan substituted time_control_id 109 and chose an indexed bitmap scan plus nested-loop player lookups",
+    "generic_plan_checked": true,
+    "generic_plan_note": "With plan_cache_mode=force_generic_plan, EXPLAIN EXECUTE showed placeholders $1/$2/$3, a parallel scan of game_player, and a nested-loop games_pkey lookup for each rated White row. This plan was not executed with ANALYZE because it could be very slow on 10M games. Do not infer an execution time for it. After RESET to auto, pg_prepared_statements showed 1 generic plan and 3 custom plans; repeated pgAdmin clicks did not yield four registered plan checks, so automatic long-run plan choice remains unverified."
+  },
+  "samples": [
+    {
+      "pgn_records_processed": 100000,
+      "games_accepted": 99825,
+      "games_skipped_no_moves": 175,
+      "finished_games": 99817,
+      "finished_180_plus_0_games": 19544,
+      "finished_white_rating_1500_to_1999_games": 46320,
+      "finished_180_plus_0_white_rating_1500_to_1999_with_opening_games": 10396,
+      "opening_result_rows_original": 735,
+      "opening_result_rows_candidate": 735,
+      "initial_plan_execution_ms": {
+        "original": 163.274,
+        "candidate": 78.996
+      },
+      "paired_execution_ms": {
+        "original": [154.882, 138.666, 123.027],
+        "candidate": [56.411, 55.023, 56.885]
+      },
+      "median_execution_ms": {
+        "original": 138.666,
+        "candidate": 56.411
+      },
+      "candidate_speedup_x": 2.46,
+      "candidate_time_reduction_pct": 59.3,
+      "plan_note": "Original used 19,544 game_player index searches and 10,396 opening index searches; candidate scanned/filter-hashed game_player and joined opening once. Initial plans reported 112,217 versus 4,347 shared buffer hits, respectively."
+    },
+    {
+      "pgn_records_processed": 1000000,
+      "games_accepted": 998317,
+      "games_skipped_no_moves": 1683,
+      "finished_180_plus_0_games_from_original_plan": 190513,
+      "eligible_games_from_candidate_plan": 100987,
+      "opening_result_rows_original": 1547,
+      "opening_result_rows_candidate": 1547,
+      "initial_plan_execution_ms": {
+        "original": 4405.544,
+        "candidate": 1035.284
+      },
+      "paired_execution_ms": {
+        "original": [4322.774, 4291.398, 4304.085],
+        "candidate": [1005.384, 1097.731, 987.641]
+      },
+      "median_execution_ms": {
+        "original": 4304.085,
+        "candidate": 1005.384
+      },
+      "candidate_speedup_x": 4.28,
+      "candidate_time_reduction_pct": 76.6,
+      "plan_note": "Original performed 190,513 game_player index searches. Candidate used a hash join and materialized CTEs; its CTE/hash data spilled to temporary disk in the initial plan."
+    },
+    {
+      "pgn_records_processed": 10000000,
+      "games_accepted": 9973874,
+      "games_skipped_no_moves": 26126,
+      "filter_funnel_games": {
+        "ready": 9973874,
+        "finished_ready": 9963635,
+        "finished_180_plus_0": 1894304,
+        "plus_white_rating_1500_to_1999": 1001488,
+        "plus_known_opening": 1001488
+      },
+      "finished_180_plus_0_games_from_original_plan": 1894304,
+      "eligible_games_from_candidate_plan": 1001488,
+      "white_rating_1500_to_1999_player_rows_from_candidate_plan": 4615261,
+      "opening_result_rows_original": 2331,
+      "opening_result_rows_candidate": 2331,
+      "exact_output_differences": 0,
+      "initial_plan_execution_ms": {
+        "original": 107689.901,
+        "candidate": 14382.588
+      },
+      "direct_time_control_id_trial": {
+        "local_time_control_id": 1,
+        "notation": "180+0",
+        "initial_execution_ms": 3445.698,
+        "repeated_execution_ms": [3030.852, 2987.474, 3040.779],
+        "median_execution_ms": 3030.852,
+        "output_rows": 2331,
+        "plan_note": "Filtering games.time_control_id directly let PostgreSQL estimate the common value and choose a parallel hash join with 2 workers. This run is preliminary and local ID 1 is not portable to other databases."
+      },
+      "paired_execution_ms": {
+        "original": [88231.059, 90137.065, 90188.475],
+        "candidate": [12252.730, 12247.892, 11747.683]
+      },
+      "median_execution_ms": {
+        "original": 90137.065,
+        "candidate": 12247.892
+      },
+      "candidate_speedup_x": 7.36,
+      "candidate_time_reduction_pct": 86.4,
+      "plan_note": "Original made 1,894,304 game_player index searches and spilled an opening_id sort to disk. Candidate scanned game_player once and used hash joins, but its materialized CTEs and hash join also spilled to temporary disk. Both plans used a lossy bitmap heap scan for the 180+0 games. Initial runs had different cache conditions and are not a fair final speedup measurement."
+    }
+  ],
+  "later_load_checkpoints": [
+    {
+      "pgn_records_processed": 3000000,
+      "games_accepted": 2994757,
+      "games_skipped_no_moves": 5243,
+      "new_games_inserted_in_this_run": 1996440,
+      "elapsed_minutes_approx": 15,
+      "query_timings_recorded": false
+    },
+    {
+      "pgn_records_processed": 10000000,
+      "games_accepted": 9973874,
+      "games_skipped_no_moves": 26126,
+      "new_games_inserted_in_this_run": 6979117,
+      "verified_ready_games": 9973874,
+      "verified_player_rows": 19947748,
+      "verified_first_utc_day": "2025-01-01",
+      "verified_last_utc_day": "2025-01-31",
+      "query_timings_recorded": true
+    }
+  ],
+  "limitations": [
+    "The 100,000 and 1,000,000 record runs are prefix samples; the 10,000,000 record run covers the full PGN sample supplied by the team.",
+    "The initial plan runs had different cache conditions and are excluded from the medians.",
+    "Full result-set equality was checked on the 10-million-record benchmark data only; the comparison returned 0 differing openings.",
+    "The materialized CTE candidate was substantially slower for rare 480+3 games; do not claim it is a universal replacement for the original query.",
+    "The benchmark-only loader does not populate MongoDB or replay chess moves."
+  ]
+}
