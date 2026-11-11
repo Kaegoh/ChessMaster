@@ -16,6 +16,27 @@
     "finished_180_plus_0": 1894304,
     "finished_480_plus_3": 1902
   },
+  "filter_distribution_full_sample": {
+    "ready_games": 9973874,
+    "game_results": {
+      "white_wins": 4961162,
+      "black_wins": 4610660,
+      "draws": 391813,
+      "unfinished": 10239
+    },
+    "games_with_recorded_time_control": 9964707,
+    "games_with_known_opening": 9973874,
+    "player_rows": {
+      "white": 9973874,
+      "black": 9973874
+    },
+    "white_rating_bands": {
+      "below_1500": 3457823,
+      "1500_to_1999": 4615261,
+      "2000_or_above": 1900790,
+      "missing": 0
+    }
+  },
   "additional_filter_cases": [
     {
       "time_control": "480+3",
@@ -51,6 +72,14 @@
     "rare_id_109_plan": "custom plan substituted time_control_id 109 and chose an indexed bitmap scan plus nested-loop player lookups",
     "generic_plan_checked": true,
     "generic_plan_note": "With plan_cache_mode=force_generic_plan, EXPLAIN EXECUTE showed placeholders $1/$2/$3, a parallel scan of game_player, and a nested-loop games_pkey lookup for each rated White row. This plan was not executed with ANALYZE because it could be very slow on 10M games. Do not infer an execution time for it. After RESET to auto, pg_prepared_statements showed 1 generic plan and 3 custom plans; repeated pgAdmin clicks did not yield four registered plan checks, so automatic long-run plan choice remains unverified."
+  },
+  "any_time_control_case": {
+    "white_rating_min": 1500,
+    "white_rating_max": 1999,
+    "time_control_filter_applied": false,
+    "output_rows": 2760,
+    "single_execution_ms": 5717.417,
+    "plan_note": "The no-time-control-filter query used parallel aggregation on the full eligible data. This is a single illustrative run, not a three-run median and not an optimization comparison."
   },
   "samples": [
     {
