@@ -56,6 +56,20 @@ try{
  $('#lDel [data-a="ask"]').click();$('#lDel [data-a="yes"]').click();ok('delete list',S.lists.length===1);
  $('#signOut').click();location.hash='#/upload';route();ok('upload wall after sign out',/Sign in or create/.test($('#vUpload').textContent));
  location.hash='#explorer';route();ok('back home',!$('#vHome').hidden);
+ // API log
+ const has=(m,re,st)=>LOG.some(e=>e.method===m&&re.test(e.path)&&(!st||e.status===st));
+ ok('log explorer',has('GET',/^\/api\/explorer\?fen=/,200));
+ ok('log games + count',has('GET',/^\/api\/games\/count\?/)&&has('GET',/^\/api\/games\?.*sort=/));
+ ok('log game detail',has('GET',/^\/api\/games\/[A-Za-z0-9]+$/));
+ ok('log players',has('GET',/^\/api\/players\?/)&&has('GET',/^\/api\/players\/nobody_here$/,404));
+ ok('log auth',has('POST',/\/auth\/register$/,201)&&has('POST',/\/auth\/register$/,409)&&has('POST',/\/auth\/login$/,401)&&has('POST',/\/auth\/login$/,200)&&has('POST',/\/auth\/logout$/,204));
+ ok('log password masked',LOG.every(e=>!JSON.stringify(e.req||'').includes('password1')));
+ ok('log playlists crud',has('POST',/\/playlists$/,201)&&has('GET',/\/playlists$/)&&has('PATCH',/\/playlists\/l/)&&has('PUT',/\/playlists\/l\w+\/games\//)&&has('DELETE',/\/playlists\/l\w+\/games\//,204)&&has('DELETE',/\/playlists\/l\w+$/,204));
+ ok('log uploads crud',has('POST',/\/uploads$/,200)&&has('POST',/\/uploads$/,201)&&has('PATCH',/\/games\/u/)&&has('DELETE',/\/games\/u/,204));
+ $('#logBtn').click();ok('log drawer opens',$('#logd').classList.contains('open')&&$$('#logB .lrow').length===LOG.length&&/calls · average/.test($('#logSum').textContent),LOG.length+' entries');
+ $('#logF [data-v="DELETE"]').click();renderLog();ok('log filter',$$('#logB .lrow').length>0&&$$('#logB .lrow').every(r=>r.textContent.includes('DELETE')),$$('#logB .lrow').length);
+ $('#logB .lrow').click();ok('log row expands',!!$('#logB .ldet'));
+ $('#logClear').click();ok('log clear',LOG.length===0&&/No calls yet/.test($('#logB').textContent));
  setTimeout(()=>{ok('note autosaved',noteItem.note==='Watch the f7 sacrifice',noteItem.note);fin()},700);return;
 }catch(e){R.push('ERROR '+e.stack)}
 fin()});

@@ -26,7 +26,7 @@ throwaway HTML file. It is the visual and behavioural reference, not code to kee
 
 - Every screen in the mockup, built as a real app: home with search, opening explorer,
   game search and results, game viewer, players list, player page, sign in and
-  registration, playlists with notes, PGN upload.
+  registration, playlists with notes, PGN upload, and an API log.
 - Runs fully against built-in mock data after `npm install && npm run dev`.
 - One typed API contract (section 6) that the mock and the real backend both satisfy.
   Switching is a config change, per feature area.
@@ -245,6 +245,35 @@ Email and password only.
 - "Your uploads": table with View, Edit (white, black, result, date; inline) and Delete
   (inline confirm). Uploaded games are public and appear in search and the explorer.
   Only the uploader sees Edit and Delete.
+
+### 5.10 API log
+
+A Postman-style console for the whole app, so the team and the markers can see which
+calls each action makes and how long they take.
+
+- An "API log" button in the top bar shows the number of calls so far and opens a
+  drawer docked to the bottom of the window. It stays open across pages.
+- Every call made through the `Api` client is recorded, newest first: time, method
+  (GET / POST / PUT / PATCH / DELETE as a coloured badge), path with query string,
+  which database served it, HTTP status (errors in red) and response time.
+- Clicking a row expands the request (method, path, body) and the response body.
+  Passwords are masked in the log and never stored in it.
+- Filter by method, Clear, and a summary line: number of calls, average time, slowest
+  call.
+- The log keeps the latest 300 calls in memory only.
+- Each row is marked "sample data" or "live" according to which implementation served
+  it (section 7), so mock timings are never mistaken for database timings.
+
+Response time is measured in the client around the whole call. For the database
+breakdown, the backend should send a standard `Server-Timing` response header, for
+example `Server-Timing: pg;dur=3.2, mongo;dur=11.8`. When present, the log shows those
+figures beside the total and uses them for the "database" column; when absent, the
+column falls back to a static map of which store each endpoint is expected to use.
+This gives the SQL versus MongoDB comparison for the report directly from the running
+app.
+
+Recording happens in one place: a wrapper around the `Api` interface, so the HTTP and
+mock implementations are both logged without either knowing about it.
 
 ## 6. API contract
 

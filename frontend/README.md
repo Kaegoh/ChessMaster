@@ -7,7 +7,7 @@ Status: design and mockup only. The React app described in `docs/design.md` is n
 | Path | What it is |
 |---|---|
 | `docs/design.md` | The frontend design: every page, the fields each one needs, and the API contract (section 6) the backend needs to provide. |
-| `docs/mockup/chessmaster-mockup.html` | A working single-file mockup. Open it in a browser. It runs on 1,359 real Lichess games embedded in the file, with no server. |
+| `docs/mockup/chessmaster-mockup.html` | A working single-file mockup. Open it in a browser. It runs on 1,359 real Lichess games embedded in the file, with no server. The "API log" button shows every backend call each action would make. |
 | `docs/mockup/mockup-checks.js` | The behaviour checks that were run against the mockup. |
 | `tools/sample-data/gen.py` | Builds the mockup's embedded sample data from a PGN file (needs `python-chess`, the Lichess `chess-openings` TSV files and piece SVGs). |
 
