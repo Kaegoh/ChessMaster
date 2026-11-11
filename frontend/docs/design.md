@@ -47,7 +47,7 @@ throwaway HTML file. It is the visual and behavioural reference, not code to kee
 
 ## 3. How it gets made (decided)
 
-Scope: frontend only; email and password accounts; the page set above.
+Scope: frontend only; username and password accounts; the page set above.
 
 Stack decisions:
 
@@ -214,12 +214,15 @@ games" runs a game search for the player. Unknown player shows a clear empty sta
 
 ### 5.7 Accounts
 
-Email and password only.
+Username and password only. No email is collected.
 
-- Register: email, password (8+ characters), confirm password.
-- Sign in: email, password. Sign out from the top bar, which shows the email.
-- Inline errors: invalid email, short password, mismatch, email already registered,
-  wrong email or password.
+- Register: username (3 to 20 characters: letters, numbers, `_` or `-`), password
+  (8+ characters), confirm password.
+- Sign in: username, password. Sign out from the top bar, which shows the username.
+- Usernames are unique ignoring case (`Carl_K` and `carl_k` are the same account) and
+  are shown as first typed.
+- Inline errors: invalid username, short password, mismatch, username already taken,
+  wrong username or password.
 - Playlists and Upload show a "sign in or create an account" panel when signed out.
   "Save to playlist" when signed out opens sign-in, then continues the save.
 - The frontend never stores the password or a token in `localStorage`. See 6.2.
@@ -306,7 +309,7 @@ interface GameSummary {
   finalFen: string;           // board part is enough; used for the thumbnail
   lastMove: string | null;    // UCI, e.g. "h3h7"
   hasAnalysis: boolean;
-  uploadedBy: string | null;  // null for imported games; never an email
+  uploadedBy: string | null;  // username of the uploader; null for imported games
   isMine: boolean;            // true if the signed-in user uploaded it
 }
 
@@ -323,17 +326,18 @@ interface Page<T> { items: T[]; total: number; nextCursor: string | null; }
 
 | Call | Body | Returns |
 |---|---|---|
-| `POST /auth/register` | `{ email, password }` | `{ user }`, and signs in |
-| `POST /auth/login` | `{ email, password }` | `{ user }` |
+| `POST /auth/register` | `{ username, password }` | `{ user }`, and signs in |
+| `POST /auth/login` | `{ username, password }` | `{ user }` |
 | `POST /auth/logout` | none | `204` |
 | `GET /auth/me` | none | `{ user }` or `401` |
 
-`user` is `{ id, email, role: 'user' | 'superuser' }`. The session is an **httpOnly
+`user` is `{ id, username, role: 'user' | 'superuser' }`. The session is an **httpOnly
 cookie** set by the server; the frontend sends `credentials: 'include'` and holds no
-token. Error codes used by the UI: `email_taken`, `invalid_credentials`, `validation`.
+token. Error codes used by the UI: `username_taken`, `invalid_credentials`, `validation`.
 
-Schema note for the relational owner: the current `users` table has `username` and
-`password_hash` but no email. This login needs a unique, case-insensitive `email`.
+Schema note for the relational owner: this uses the existing `users` table as it is
+(`username`, `password_hash`, and the unique index on `lower(username)`). No schema
+change is needed.
 
 ### 6.3 Explorer
 

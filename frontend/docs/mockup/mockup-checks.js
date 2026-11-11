@@ -23,14 +23,14 @@ try{
  // auth
  location.hash='#/playlists';route();ok('playlists wall',/Sign in or create/.test($('#vLists').textContent));
  $('#wallIn').click();ok('auth opens',$('#authModal').classList.contains('open'));
- $('#auUser').value='nope';$('#auPass').value='password1';$('#auGo').click();ok('bad email',/valid email/.test($('#auErr').textContent));
- $('#auUser').value='carl@example.com';$('#auGo').click();ok('unknown account',/Wrong email/.test($('#auErr').textContent));
+ $('#auUser').value='no';$('#auPass').value='password1';$('#auGo').click();ok('short username',/3 to 20/.test($('#auErr').textContent));$('#auUser').value='carl@example.com';$('#auGo').click();ok('bad username chars',/3 to 20/.test($('#auErr').textContent));
+ $('#auUser').value='carl_k';$('#auGo').click();ok('unknown account',/Wrong username/.test($('#auErr').textContent));
  $('#authTabs [data-v="up"]').click();$('#auPass').value='short';$('#auGo').click();ok('short pw',/8 characters/.test($('#auErr').textContent));
  $('#auPass').value='password1';$('#auConf').value='password2';$('#auGo').click();ok('mismatch',/match/.test($('#auErr').textContent));
- $('#auConf').value='password1';$('#auGo').click();ok('registered + signed in',S.user&&S.user.name==='carl@example.com'&&!$('#authModal').classList.contains('open')&&/Sign out/.test($('#authSlot').textContent));
+ $('#auConf').value='password1';$('#auGo').click();ok('registered + signed in',S.user&&S.user.name==='carl_k'&&!$('#authModal').classList.contains('open')&&/Sign out/.test($('#authSlot').textContent));
  $('#signOut').click();ok('signed out',!S.user&&/Sign in/.test($('#authSlot').textContent));
- $('#signIn').click();$('#authTabs [data-v="up"]').click();$('#auUser').value='Carl@Example.com';$('#auPass').value=$('#auConf').value='password1';$('#auGo').click();ok('duplicate email',/already exists/.test($('#auErr').textContent));
- $('#authTabs [data-v="in"]').click();$('#auPass').value='wrongpass1';$('#auGo').click();ok('wrong pw',/Wrong email/.test($('#auErr').textContent));
+ $('#signIn').click();$('#authTabs [data-v="up"]').click();$('#auUser').value='Carl_K';$('#auPass').value=$('#auConf').value='password1';$('#auGo').click();ok('duplicate username',/is taken/.test($('#auErr').textContent));
+ $('#authTabs [data-v="in"]').click();$('#auPass').value='wrongpass1';$('#auGo').click();ok('wrong pw',/Wrong username/.test($('#auErr').textContent));
  $('#auPass').value='password1';$('#auGo').click();ok('login works',!!S.user);
  // playlists CRUD
  location.hash='#/playlists';route();ok('empty lists',/No playlists yet/.test($('#vLists').textContent));
@@ -64,6 +64,7 @@ try{
  ok('log players',has('GET',/^\/api\/players\?/)&&has('GET',/^\/api\/players\/nobody_here$/,404));
  ok('log auth',has('POST',/\/auth\/register$/,201)&&has('POST',/\/auth\/register$/,409)&&has('POST',/\/auth\/login$/,401)&&has('POST',/\/auth\/login$/,200)&&has('POST',/\/auth\/logout$/,204));
  ok('log password masked',LOG.every(e=>!JSON.stringify(e.req||'').includes('password1')));
+ ok('log auth body',LOG.some(e=>/register$/.test(e.path)&&e.req&&e.req.username==='carl_k'&&!('email' in e.req)));
  ok('log playlists crud',has('POST',/\/playlists$/,201)&&has('GET',/\/playlists$/)&&has('PATCH',/\/playlists\/l/)&&has('PUT',/\/playlists\/l\w+\/games\//)&&has('DELETE',/\/playlists\/l\w+\/games\//,204)&&has('DELETE',/\/playlists\/l\w+$/,204));
  ok('log uploads crud',has('POST',/\/uploads$/,200)&&has('POST',/\/uploads$/,201)&&has('PATCH',/\/games\/u/)&&has('DELETE',/\/games\/u/,204));
  $('#logBtn').click();ok('log drawer opens',$('#logd').classList.contains('open')&&$$('#logB .lrow').length===LOG.length&&/calls · average/.test($('#logSum').textContent),LOG.length+' entries');

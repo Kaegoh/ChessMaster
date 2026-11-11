@@ -371,7 +371,7 @@ textarea.in{resize:vertical;min-height:84px;font:inherit;border:0;outline:0;disp
 </head>
 <body>
 
-<div class="note" id="note"><b>Mockup v6.</b> New: “API log” in the top bar. It lists every call the page would make to the backend, with method, status and time.<button id="noteX">Hide</button></div>
+<div class="note" id="note"><b>Mockup v7.</b> Sign in now uses a username and password instead of an email.<button id="noteX">Hide</button></div>
 
 <nav class="wrap">
   <a class="brand" href="#top"><span class="tile"><i class="p-bN"></i></span>ChessMaster</a>
@@ -502,7 +502,7 @@ textarea.in{resize:vertical;min-height:84px;font:inherit;border:0;outline:0;disp
   <div class="body">
     <div class="tabs" id="authTabs"><button class="on" data-v="in">Sign in</button><button data-v="up">Create account</button></div>
     <div id="authWhy" style="color:var(--muted);margin-bottom:14px" hidden></div>
-    <div class="f"><label>Email</label><input class="in" id="auUser" type="email" autocomplete="off" placeholder="you@example.com"></div>
+    <div class="f"><label>Username</label><input class="in" id="auUser" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="3 to 20 letters, numbers, _ or -"></div>
     <div class="f"><label>Password</label><input class="in" id="auPass" type="password" placeholder="At least 8 characters"></div>
     <div class="f" id="auConfWrap" hidden><label>Confirm password</label><input class="in" id="auConf" type="password"></div>
     <div class="err" id="auErr"></div>
@@ -879,12 +879,12 @@ function closeAuth(){$('#authModal').classList.remove('open')}
 function setAuthMode(m){authMode=m;$$('#authTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===m));$('#auConfWrap').hidden=m!=='up';
   $('#auGo').textContent=$('#authTitle').textContent=m==='up'?'Create account':'Sign in';$('#auErr').textContent=''}
 function submitAuth(){const u=$('#auUser').value.trim(),p=$('#auPass').value,k=u.toLowerCase(),err=m=>{$('#auErr').textContent=m;return false};
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u))return err('Enter a valid email address.');
+  if(!/^[A-Za-z0-9_-]{3,20}$/.test(u))return err('Username must be 3 to 20 letters, numbers, _ or -.');
   if(p.length<8)return err('Password must be at least 8 characters.');
-  const AP='/auth/'+(authMode==='up'?'register':'login'),AB={email:u,password:'••••••••'},t0=performance.now();
-  if(authMode==='up'){if(S.accounts.has(k)){logCall('POST',AP,409,t0,AB,{error:{code:'email_taken',message:'Email already registered'}});return err('An account with that email already exists. Sign in instead.')}if(p!==$('#auConf').value)return err('Passwords don’t match.');S.accounts.set(k,{name:u,pw:p,role:'user'})}
-  else{const a=S.accounts.get(k);if(!a||a.pw!==p){logCall('POST',AP,401,t0,AB,{error:{code:'invalid_credentials',message:'Wrong email or password'}});return err('Wrong email or password. New here? Create an account.')}}
-  logCall('POST',AP,authMode==='up'?201:200,t0,AB,{user:{email:S.accounts.get(k).name,role:'user'}});
+  const AP='/auth/'+(authMode==='up'?'register':'login'),AB={username:u,password:'••••••••'},t0=performance.now();
+  if(authMode==='up'){if(S.accounts.has(k)){logCall('POST',AP,409,t0,AB,{error:{code:'username_taken',message:'Username already taken'}});return err('That username is taken. Sign in instead, or pick another.')}if(p!==$('#auConf').value)return err('Passwords don’t match.');S.accounts.set(k,{name:u,pw:p,role:'user'})}
+  else{const a=S.accounts.get(k);if(!a||a.pw!==p){logCall('POST',AP,401,t0,AB,{error:{code:'invalid_credentials',message:'Wrong username or password'}});return err('Wrong username or password. New here? Create an account.')}}
+  logCall('POST',AP,authMode==='up'?201:200,t0,AB,{user:{username:S.accounts.get(k).name,role:'user'}});
   S.user={name:S.accounts.get(k).name};closeAuth();renderAuth();toast(`Signed in as ${S.user.name}`);const f=S.after;S.after=null;if(f)f();else route();return true}
 $('#authTabs').onclick=e=>{const b=e.target.closest('button');if(b)setAuthMode(b.dataset.v)};
 $('#auGo').onclick=submitAuth;$('#authClose').onclick=closeAuth;$('#authModal').addEventListener('click',e=>{if(e.target.id==='authModal')closeAuth()});

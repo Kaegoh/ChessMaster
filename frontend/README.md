@@ -14,7 +14,7 @@ Status: design and mockup only. The React app described in `docs/design.md` is n
 ## For the backend, SQL and NoSQL owners
 
 - Section 6 of `docs/design.md` lists every API call the frontend will make, with request and response shapes. Please review it and change what does not fit.
-- Login is email and password. The `users` table needs a unique, case-insensitive `email` column.
+- Login is username and password, using the existing `users` table (`username`, `password_hash`, unique on `lower(username)`). No schema change is needed.
 - The explorer matches games by position. Section 6.3 states the position key and the en passant rule the frontend will send; please confirm it matches the importer.
 
 ## Credits
