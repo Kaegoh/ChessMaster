@@ -54,6 +54,15 @@ class ImportValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             importer.prepare(self.game, self.raw, max_moves=1)
 
+    def test_empty_mainline_is_kept(self):
+        headers = self.raw.strip('\n').split('\n\n')[0]
+        raw = headers + '\n\n1-0\n'
+        game = chess.pgn.read_game(io.StringIO(raw), Visitor=importer.SourceBuilder)
+        prepared = importer.prepare(game, raw)
+        self.assertEqual(prepared[0]['result'], '1-0')
+        self.assertEqual(prepared[4]['moves'], [])
+        self.assertIsNone(prepared[5])
+
     def test_missing_observations_remain_missing(self):
         prepared = importer.prepare(self.game, self.raw)
         self.assertIsNone(prepared[1][0]['country_code'])

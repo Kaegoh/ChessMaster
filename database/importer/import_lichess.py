@@ -169,8 +169,7 @@ def prepare(game, raw, max_moves=10000):
             white = score.white()
             evaluations.append({'ply': ply, 'mate': white.mate()} if white.is_mate()
                                else {'ply': ply, 'cp': white.score()})
-    if not moves:
-        raise ValueError('Empty mainlines are unsupported in dataset imports')
+    # Games without moves are kept for results and win rates
     control = optional(headers, 'TimeControl')
 
     numeric = re.fullmatch(
