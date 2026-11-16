@@ -1,4 +1,4 @@
-DROP VIEW IF EXISTS v_opening_stats;
+DROP MATERIALIZED VIEW IF EXISTS v_opening_stats;
 
 CREATE MATERIALIZED VIEW v_opening_stats AS
 SELECT 
@@ -17,10 +17,10 @@ SELECT
 
 FROM opening o
 JOIN games g ON o.opening_id = g.opening_id
-WHERE g.import_state = 'ready'
+WHERE g.import_state = 'ready' 
+  AND g.result IN ('1-0', '0-1', '1/2-1/2') -- Exclude unfinished/aborted games
 GROUP BY o.opening_id, o.eco, o.name;
 
--- CREATE THE INDEXES ON THE MATERIALIZED VIEW
 CREATE UNIQUE INDEX idx_v_opening_stats_pk ON v_opening_stats (opening_id);
 CREATE INDEX idx_v_opening_stats_eco ON v_opening_stats (eco);
 CREATE INDEX idx_v_opening_stats_name ON v_opening_stats (lower(name));

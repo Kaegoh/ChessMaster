@@ -197,7 +197,7 @@ def main():
     parser.add_argument("--batch-size", type=int, default=10000)
     parser.add_argument("--load", action="store_true", help="write to chessmaster_bench; otherwise parse only")
     parser.add_argument("--password-prompt", action="store_true")
-    parser.add_argument("--pg-dsn", default="host=localhost port=5432 dbname=chessmaster_bench user=chessmaster_app")
+    parser.add_argument("--pg-dsn", default="host=localhost port=5432 dbname=chessmaster user=chessmaster_app")
     args = parser.parse_args()
     if args.limit < 1 or args.batch_size < 1 or not args.pgn.is_file():
         parser.error("provide an existing PGN file and positive limit/batch size")
@@ -213,7 +213,7 @@ def main():
             options["password"] = getpass.getpass("PostgreSQL password: ")
         options["connect_timeout"] = 10
         conn = psycopg.connect(**options, autocommit=True)
-        if conn.execute("SELECT current_database()").fetchone()[0] != "chessmaster_bench":
+        if conn.execute("SELECT current_database()").fetchone()[0] != "chessmaster":
             conn.close()
             parser.error("loads are allowed only in the separate chessmaster_bench database")
         conn.execute("SET search_path = public, pg_catalog")

@@ -1,0 +1,1 @@
+EXPLAIN (ANALYZE, BUFFERS) EXECUTE search_opening('Sicilian', 50, 0, 'newest');

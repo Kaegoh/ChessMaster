@@ -1,4 +1,4 @@
-DROP VIEW IF EXISTS v_player_stats;
+DROP MATERIALIZED VIEW IF EXISTS v_player_stats;
 
 CREATE MATERIALIZED VIEW v_player_stats AS
 SELECT 
@@ -6,7 +6,6 @@ SELECT
     p.username,
     p.country_code,
     
-    -- Group by a derived time control category
     CASE 
         WHEN tc.base_seconds IS NULL THEN 'Unknown'
         WHEN tc.base_seconds < 180 THEN 'Bullet'
@@ -31,6 +30,7 @@ JOIN game_player gp ON p.player_id = gp.player_id
 JOIN games g ON gp.game_id = g.game_id
 LEFT JOIN time_control tc ON g.time_control_id = tc.time_control_id
 WHERE g.import_state = 'ready'
+  AND g.result IN ('1-0', '0-1', '1/2-1/2') -- Exclude unfinished/aborted games
 GROUP BY 
     p.player_id, 
     p.username, 
@@ -43,6 +43,5 @@ GROUP BY
         ELSE 'Classical'
     END;
 
--- CREATE THE INDEXES ON THE MATERIALIZED VIEW
 CREATE UNIQUE INDEX idx_v_player_stats_pk ON v_player_stats (player_id, time_control_category);
 CREATE INDEX idx_v_player_stats_username ON v_player_stats (lower(username));

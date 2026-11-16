@@ -1,0 +1,38 @@
+-- TEST FILE: Rating Range Search
+DEALLOCATE ALL;
+
+-- 1. Prepare the query
+PREPARE search_rating (text, integer, integer, integer, integer, text) AS
+SELECT 
+    g.game_id, g.result, g.termination, g.played_at, g.analysis_available,
+    o.eco, o.name AS opening_name, tc.notation AS time_control,
+    wp.username AS white_username, gpw.rating AS white_rating,
+    bp.username AS black_username, gpb.rating AS black_rating
+FROM games g
+JOIN game_player gpw ON g.game_id = gpw.game_id AND gpw.color = 'white'
+JOIN players wp ON gpw.player_id = wp.player_id
+JOIN game_player gpb ON g.game_id = gpb.game_id AND gpb.color = 'black'
+JOIN players bp ON gpb.player_id = bp.player_id
+LEFT JOIN opening o ON g.opening_id = o.opening_id
+LEFT JOIN time_control tc ON g.time_control_id = tc.time_control_id
+WHERE g.import_state = 'ready' AND g.result != '*' 
+  AND gpw.rating IS NOT NULL AND gpb.rating IS NOT NULL
+  AND (
+      ($1 = 'white' AND gpw.rating BETWEEN $2 AND $3) OR
+      ($1 = 'black' AND gpb.rating BETWEEN $2 AND $3) OR
+      ($1 = 'average' AND ((gpw.rating + gpb.rating) / 2) BETWEEN $2 AND $3)
+  )
+ORDER BY 
+    CASE WHEN $6 = 'newest' THEN g.played_at END DESC,
+    CASE WHEN $6 = 'highest_rated' THEN GREATEST(gpw.rating, gpb.rating) END DESC,
+    g.game_id DESC
+LIMIT $4 OFFSET $5;
+
+-- 2. Execute and check results
+EXECUTE search_rating('white', 2000, 2200, 10, 0, 'newest');
+EXECUTE search_rating('black', 2000, 2200, 10, 0, 'highest_rated');
+EXECUTE search_rating('average', 1800, 1900, 10, 0, 'newest');
+
+-- 3. Check performance
+EXPLAIN (ANALYZE, BUFFERS) 
+EXECUTE search_rating('white', 2000, 2200, 10, 0, 'newest');
