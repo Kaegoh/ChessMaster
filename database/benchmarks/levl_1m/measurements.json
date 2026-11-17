@@ -1,0 +1,336 @@
+{
+  "description": "Levl tasks 4, 11, 15: first 1M ChessMaster dataset evidence",
+  "provenance": {
+    "postgresql": "pgAdmin EXPLAIN (ANALYZE, BUFFERS) plans and results supplied by Levl in project chat; ranked-list and per-colour openings rechecked in connected pgAdmin session",
+    "mongodb": "Read-only mongosh benchmarks run directly against chessmaster_1m using scripts in this directory",
+    "dataset": "First 1,000,000 records from lichess-2025-01-10m.pgn loaded with Zhi Nuo's bulk_import.py; includes no-move games",
+    "database": "Local chessmaster_1m; PostgreSQL 18 and MongoDB 8.0.32"
+  },
+  "import": {
+    "processed": 1000000,
+    "imported": 1000000,
+    "ready_games": 1000000,
+    "player_rows": 2000000,
+    "mongo_game_moves": 1000000,
+    "mongo_game_analysis": 97254,
+    "empty_mainline": 1683,
+    "moves": 67012519,
+    "analysis_games": 97254,
+    "evaluations": 6393074,
+    "elapsed_seconds": 2795,
+    "games_per_second": 358
+  },
+  "query7": {
+    "description": "Opening score, finished ready 180+0 games, White rating 1500-1999, at least two games per opening",
+    "original": {
+      "runs_ms": [
+        4454.719,
+        4263.631,
+        4199.16
+      ],
+      "min_ms": 4199.16,
+      "max_ms": 4454.719,
+      "mean_ms": 4305.837,
+      "median_ms": 4263.631
+    },
+    "materialized_cte_candidate": {
+      "runs_ms": [
+        987.977,
+        989.037,
+        951.825
+      ],
+      "min_ms": 951.825,
+      "max_ms": 989.037,
+      "mean_ms": 976.28,
+      "median_ms": 987.977
+    },
+    "opening_rows_each": 1547,
+    "exact_output_differences": 0,
+    "median_speedup_x": 4.316,
+    "plan": "Original made about 190,513 game_player index probes. Candidate scanned game_player once and hash-joined. Candidate is specific to this common-filter case; the old 10M rare 480+3 case was much slower with the CTE."
+  },
+  "player_queries": {
+    "ranking_rule": "Most ready games played",
+    "ranked_prefix_mai": {
+      "first_player_id": 2907,
+      "first_username": "maia1",
+      "first_games": 214,
+      "page_size": 10
+    },
+    "test_player": {
+      "player_id": 2907,
+      "username": "maia1",
+      "total_games": 214,
+      "finished_games": 214,
+      "wins": 105,
+      "draws": 24,
+      "losses": 85,
+      "score_pct": 54.7,
+      "latest_reported_title": "BOT",
+      "time_categories": {
+        "Rapid": 88,
+        "Blitz": 87,
+        "Bullet": 26,
+        "Classical": 13
+      }
+    },
+    "suggestions_prefix_mai": {
+      "same_ten_ids_and_order": true,
+      "original_like": {
+        "runs_ms": [
+          331.803,
+          312.194,
+          318.427
+        ],
+        "min_ms": 312.194,
+        "max_ms": 331.803,
+        "mean_ms": 320.808,
+        "median_ms": 318.427
+      },
+      "fixed_range_candidate": {
+        "runs_ms": [
+          1.291,
+          0.796,
+          0.814
+        ],
+        "min_ms": 0.796,
+        "max_ms": 1.291,
+        "mean_ms": 0.967,
+        "median_ms": 0.814
+      },
+      "median_speedup_x": 391.188,
+      "caveat": "The tested range ['mai','maj') is only a fixed-prefix experiment; a general literal-prefix strategy and index need team review."
+    }
+  },
+  "postgres_search_1m": {
+    "player_maia1_newest_page": {
+      "matches": 214,
+      "page_size": 10,
+      "execution": {
+        "runs_ms": [
+          3.931,
+          3.919,
+          4.067
+        ],
+        "min_ms": 3.919,
+        "max_ms": 4.067,
+        "mean_ms": 3.972,
+        "median_ms": 3.931
+      }
+    },
+    "player_maia1_live_count": {
+      "matches": 214,
+      "execution": {
+        "runs_ms": [
+          3.808,
+          5.37,
+          3.281
+        ],
+        "min_ms": 3.281,
+        "max_ms": 5.37,
+        "mean_ms": 4.153,
+        "median_ms": 3.808
+      }
+    },
+    "player_maia1_vs_chris31700_highest_rated_page": {
+      "matches": 4,
+      "execution": {
+        "runs_ms": [
+          4.184,
+          2.779,
+          2.765
+        ],
+        "min_ms": 2.765,
+        "max_ms": 4.184,
+        "mean_ms": 3.243,
+        "median_ms": 2.779
+      }
+    },
+    "sicilian": {
+      "live_count": 107702,
+      "page_eligible_with_time_control": 107624,
+      "excluded_by_inner_time_control_join": 78,
+      "newest_page": {
+        "page_size": 10,
+        "execution": {
+          "runs_ms": [
+            0.714,
+            0.835,
+            0.476
+          ],
+          "min_ms": 0.476,
+          "max_ms": 0.835,
+          "mean_ms": 0.675,
+          "median_ms": 0.714
+        },
+        "plan": "Backward games_date_page index scan; about 66 games checked for first 10 matches"
+      },
+      "live_count_execution": {
+        "runs_ms": [
+          149.976,
+          135.634,
+          140.4
+        ],
+        "min_ms": 135.634,
+        "max_ms": 149.976,
+        "mean_ms": 142.003,
+        "median_ms": 140.4
+      },
+      "highest_rated_page": {
+        "page_size": 10,
+        "execution": {
+          "runs_ms": [
+            640.62,
+            660.244,
+            690.681
+          ],
+          "min_ms": 640.62,
+          "max_ms": 690.681,
+          "mean_ms": 663.848,
+          "median_ms": 660.244
+        },
+        "plan": "Ranks about 107,624 games; two worker sorts spilled to disk"
+      }
+    }
+  },
+  "postgres_additional_filters_1m": {
+    "method": "Fixed-parameter equivalents of teammate newest-first page (limit 10) and live count queries; one warmup then three EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) executions in pgAdmin. PostgreSQL execution time excludes planning and UI.",
+    "rating_white_1500_1999": {
+      "matches": 466462,
+      "newest_page": { "runs_ms": [2.228, 2.413, 2.811], "min_ms": 2.228, "max_ms": 2.811, "mean_ms": 2.484, "median_ms": 2.413 },
+      "live_count": { "runs_ms": [819.114, 867.636, 801.370], "min_ms": 801.370, "max_ms": 867.636, "mean_ms": 829.373, "median_ms": 819.114 }
+    },
+    "rating_average_1500_1999": {
+      "matches": 469518,
+      "newest_page": { "runs_ms": [0.749, 0.777, 0.793], "min_ms": 0.749, "max_ms": 0.793, "mean_ms": 0.773, "median_ms": 0.777 },
+      "live_count": { "runs_ms": [2307.658, 2235.261, 2613.607], "min_ms": 2235.261, "max_ms": 2613.607, "mean_ms": 2385.509, "median_ms": 2307.658 }
+    },
+    "date_2025_01_01_utc": {
+      "matches": 303385,
+      "newest_page": { "runs_ms": [0.409, 0.333, 0.370], "min_ms": 0.333, "max_ms": 0.409, "mean_ms": 0.371, "median_ms": 0.370 },
+      "live_count": { "runs_ms": [77.850, 83.661, 84.759], "min_ms": 77.850, "max_ms": 84.759, "mean_ms": 82.090, "median_ms": 83.661 }
+    },
+    "result_white_wins": {
+      "matches": 498068,
+      "newest_page": { "runs_ms": [3.749, 3.596, 3.555], "min_ms": 3.555, "max_ms": 3.749, "mean_ms": 3.633, "median_ms": 3.596 },
+      "live_count": { "runs_ms": [133.361, 136.591, 130.145], "min_ms": 130.145, "max_ms": 136.591, "mean_ms": 133.366, "median_ms": 133.361 }
+    },
+    "termination_time_forfeit": {
+      "matches": 326964,
+      "newest_page": { "runs_ms": [0.675, 0.614, 0.648], "min_ms": 0.614, "max_ms": 0.675, "mean_ms": 0.646, "median_ms": 0.648 },
+      "live_count": { "runs_ms": [218.498, 264.557, 228.337], "min_ms": 218.498, "max_ms": 264.557, "mean_ms": 237.131, "median_ms": 228.337 }
+    },
+    "exact_time_180_0": {
+      "matches": 190946,
+      "newest_page": { "runs_ms": [0.520, 0.528, 0.578], "min_ms": 0.520, "max_ms": 0.578, "mean_ms": 0.542, "median_ms": 0.528 },
+      "live_count": { "runs_ms": [66.379, 65.870, 74.498], "min_ms": 65.870, "max_ms": 74.498, "mean_ms": 68.916, "median_ms": 66.379 }
+    },
+    "eco_B20_B29": {
+      "matches": 49719,
+      "newest_page": { "runs_ms": [1.008, 0.973, 0.986], "min_ms": 0.973, "max_ms": 1.008, "mean_ms": 0.989, "median_ms": 0.986 },
+      "live_count": { "runs_ms": [136.715, 168.185, 135.168], "min_ms": 135.168, "max_ms": 168.185, "mean_ms": 146.689, "median_ms": 136.715 }
+    },
+    "has_analysis": {
+      "matches": 97254,
+      "newest_page": { "runs_ms": [0.592, 0.567, 1.308], "min_ms": 0.567, "max_ms": 1.308, "mean_ms": 0.822, "median_ms": 0.592 },
+      "live_count": { "runs_ms": [155.002, 114.745, 114.934], "min_ms": 114.745, "max_ms": 155.002, "mean_ms": 128.227, "median_ms": 114.934 }
+    }
+  },
+  "mongo_move_filters_1m": {
+    "indexes": [
+      "_id_",
+      "position_before_lookup",
+      "turn_move_lookup"
+    ],
+    "first_three_moves_d4_d5_Nc3": {
+      "page_size": 10,
+      "matches_total": 7884,
+      "page_docs_examined": 1579,
+      "page_keys_examined": 0,
+      "page_plan": "COLLSCAN",
+      "page_execution": {
+        "runs_ms": [
+          24,
+          26,
+          18
+        ],
+        "min_ms": 18,
+        "max_ms": 26,
+        "mean_ms": 22.667,
+        "median_ms": 24
+      },
+      "count_elapsed_ms": 38663
+    },
+    "turn_three_black_Nf6": {
+      "page_size": 10,
+      "matches_total": 134454,
+      "default": {
+        "page_docs_examined": 374274,
+        "page_keys_examined": 374274,
+        "page_plan": "IXSCAN + FETCH",
+        "page_execution": {
+          "runs_ms": [
+            18015,
+            12564,
+            10085
+          ],
+          "min_ms": 10085,
+          "max_ms": 18015,
+          "mean_ms": 13554.667,
+          "median_ms": 12564
+        },
+        "count_elapsed_ms": 42344
+      },
+      "natural_scan_hint": {
+        "page_docs_examined": 96,
+        "page_keys_examined": 0,
+        "page_plan": "COLLSCAN",
+        "page_execution": {
+          "runs_ms": [
+            0,
+            1,
+            1
+          ],
+          "min_ms": 0,
+          "max_ms": 1,
+          "mean_ms": 0.667,
+          "median_ms": 1
+        },
+        "count_elapsed_ms": 23373
+      }
+    },
+    "length_pipeline_single_runs": [
+      {
+        "case": "shortest_any_length",
+        "elapsed_ms": 33006,
+        "result_move_count": 0,
+        "returned": 5
+      },
+      {
+        "case": "shortest_18_to_22",
+        "elapsed_ms": 33627,
+        "result_move_count": 18,
+        "returned": 5
+      },
+      {
+        "case": "longest_18_to_22",
+        "elapsed_ms": 32657,
+        "result_move_count": 22,
+        "returned": 5
+      },
+      {
+        "case": "combined_line_turn_length_19",
+        "elapsed_ms": 40373,
+        "result_move_count": 19,
+        "returned": 5
+      }
+    ]
+  },
+  "limitations": [
+    "PostgreSQL repeated timings are warm-cache EXPLAIN execution times, excluding planning, pgAdmin, transport, and frontend time.",
+    "Mongo page timing is MongoDB executionTimeMillis with 1 ms resolution; 0 ms means below that resolution, not zero work.",
+    "Mongo live-count and length timings are single wall-clock runs, so no median is claimed.",
+    "The old chessmaster_bench loader skipped no-move games; its 1M/10M measurements are separate exploratory evidence, not directly comparable to the new importer.",
+    "No teammate SQL, migrations, indexes, or database data were modified for these measurements."
+  ]
+}
