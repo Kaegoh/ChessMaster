@@ -5,9 +5,6 @@
 -- $3 = offset
 -- $4 = sort_by ('newest' or 'highest_rated')
 
--- ==============================================================================
--- QUERY A: Fetch the paginated results
--- ==============================================================================
 SELECT 
     g.game_id,
     g.result,
@@ -15,18 +12,14 @@ SELECT
     g.played_at,
     g.analysis_available,
     
-    -- Opening Data
     o.eco,
     o.name AS opening_name,
     
-    -- Time Control Data
     tc.notation AS time_control,
     
-    -- White Player Data
     wp.username AS white_username,
     gpw.rating AS white_rating,
     
-    -- Black Player Data
     bp.username AS black_username,
     gpb.rating AS black_rating
 
@@ -40,7 +33,6 @@ LEFT JOIN time_control tc ON g.time_control_id = tc.time_control_id
 
 WHERE g.import_state = 'ready' 
   AND g.result != '*' 
-  -- Using ILIKE to prevent case-sensitivity issues from the frontend
   AND g.termination ILIKE $1
 ORDER BY 
     CASE WHEN $4 = 'newest' THEN g.played_at END DESC,
@@ -48,10 +40,8 @@ ORDER BY
     g.game_id DESC
 LIMIT $2 OFFSET $3;
 
+-- SPLIT --
 
--- ==============================================================================
--- QUERY B: Live Match Count
--- ==============================================================================
 SELECT COUNT(*) AS total_matches
 FROM games g
 WHERE g.import_state = 'ready' 

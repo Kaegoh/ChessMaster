@@ -6,9 +6,6 @@
 -- $4 = offset
 -- $5 = sort_by ('newest' or 'highest_rated')
 
--- ==============================================================================
--- QUERY A: Fetch the paginated results
--- ==============================================================================
 SELECT 
     g.game_id,
     g.result,
@@ -16,18 +13,14 @@ SELECT
     g.played_at,
     g.analysis_available,
     
-    -- Opening Data
     o.eco,
     o.name AS opening_name,
     
-    -- Time Control Data
     tc.notation AS time_control,
     
-    -- White Player Data
     wp.username AS white_username,
     gpw.rating AS white_rating,
     
-    -- Black Player Data
     bp.username AS black_username,
     gpb.rating AS black_rating
 
@@ -49,12 +42,8 @@ ORDER BY
     g.game_id DESC
 LIMIT $3 OFFSET $4;
 
+-- SPLIT --
 
--- ==============================================================================
--- QUERY B: Live Match Count
--- ==============================================================================
--- Notice we only join the 'games' table here. Because 'played_at' is on the 
--- 'games' table, we don't need to join the players unless the filters require it.
 SELECT COUNT(*) AS total_matches
 FROM games g
 WHERE g.import_state = 'ready' 
