@@ -28,6 +28,11 @@ The `mai` autocomplete experiment is in [`measurements.json`](measurements.json)
 | Query 7 materialized CTE candidate, same filter and output | median 987.977 ms; 4.316× faster |
 | Query 7 correctness | 1,547 opening rows each; 0 differing openings |
 
+| Query 7 execution time | Min | Max | Average | Median |
+|---|---:|---:|---:|---:|
+| Original | 4,199.160 ms | 4,454.719 ms | 4,305.837 ms | 4,263.631 ms |
+| Materialized CTE candidate | 951.825 ms | 989.037 ms | 976.280 ms | 987.977 ms |
+
 The original Query 7 plan made about 190,513 individual `game_player` index lookups. The candidate scanned eligible White player rows once and joined them to games in bulk. This helps the tested common `180+0` choice. On the older 10M test with rare `480+3`, that same candidate was slower. It should **not** replace the original for every filter combination without a broader selection strategy.
 
 Zhi Nuo's separate [time-control index benchmark](../index-benchmark-log.md) is also relevant team evidence. Its 10M data, loader, sampling, and machine differ from this 1M load, so the times must not be compared directly. The new 1M load keeps no-move games; that older 10M benchmark skipped them.
@@ -52,6 +57,25 @@ The next table shows PostgreSQL **median execution time** for a ten-result page 
 Other cases: `maia1` versus `chris31700`, sorted by highest rated, returned four games with a 2.779 ms median for the page. The broad `Sicilian` highest-rated page took a 660.244 ms median because it sorted roughly 107,624 games. The opening count found 107,702 games, but the teammate page uses an inner time-control join and can only see 107,624 of them; 78 have no time-control ID. The page and count should use consistent inclusion rules.
 
 For a person using the site, the **page and count are separate work**. For example, the first ten average-rating matches arrived quickly in the database, but counting all 469,518 matches took about 2.3 seconds. A fast first page does not prove the whole search feels fast.
+
+### Min, max, average, median, and what to prioritise
+
+These four statistics describe **execution time across three measured runs** of each live-count query, in milliseconds. `Min` is the fastest run, `max` the slowest, `average` the arithmetic mean, and `median` the middle run. The matching percentage is the fraction of the 1,000,000 ready games selected by this one example filter; it is not a timing statistic.
+
+| Example filter | Matching games | Share of 1M | Min | Max | Average | Median |
+|---|---:|---:|---:|---:|---:|---:|
+| Average rating 1500–1999 | 469,518 | 46.95% | 2,235.261 | 2,613.607 | 2,385.509 | **2,307.658** |
+| White rating 1500–1999 | 466,462 | 46.65% | 801.370 | 867.636 | 829.373 | **819.114** |
+| Time forfeit | 326,964 | 32.70% | 218.498 | 264.557 | 237.131 | **228.337** |
+| ECO `B20`–`B29` | 49,719 | 4.97% | 135.168 | 168.185 | 146.689 | **136.715** |
+| White wins | 498,068 | 49.81% | 130.145 | 136.591 | 133.366 | **133.361** |
+| Has analysis | 97,254 | 9.73% | 114.745 | 155.002 | 128.227 | **114.934** |
+| 1 January 2025 UTC | 303,385 | 30.34% | 77.850 | 84.759 | 82.090 | **83.661** |
+| Exact time `180+0` | 190,946 | 19.09% | 65.870 | 74.498 | 68.916 | **66.379** |
+
+**Priority from these measurements:** investigate the average-rating live count first, then the White-rating live count. The average-rating count took the longest even though it matched about the same number of games as White rating. Fewer matches alone does not guarantee a faster query; the work needed to calculate and join data matters. The MongoDB move-filter issues below are slower still and should be prioritised with the team. Actual implementation priority also depends on which filters users use most often, which we have not measured.
+
+The [older filter-analysis SQL](../../../queries/levl_filter_analysis.sql) shows how to count games surviving each condition of Query 7 on the separate `chessmaster_bench` dataset. Its filter funnel explains *selectivity* (how much the candidate set shrinks). The table above uses the new shared 1M dataset and measures *query cost*. They answer different questions.
 
 ### MongoDB move filters
 
