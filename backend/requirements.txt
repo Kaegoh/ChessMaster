@@ -1,0 +1,9 @@
+# Importer packages are shared so uploads can reuse its parser
+-r ../database/importer/requirements.txt
+argon2-cffi==25.1.0
+fastapi==0.162.0
+httpx==0.28.1
+psycopg-pool==3.3.3
+pytest==9.2.0
+python-dotenv==1.2.4
+uvicorn==0.54.0

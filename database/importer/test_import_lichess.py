@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 import chess.pgn
+import endgames
 import import_lichess as importer
 
 
@@ -62,6 +63,41 @@ class ImportValidationTests(unittest.TestCase):
         self.assertEqual(prepared[0]['result'], '1-0')
         self.assertEqual(prepared[4]['moves'], [])
         self.assertIsNone(prepared[5])
+
+    def test_ending_flag_follows_the_final_position(self):
+        headers = self.raw.strip('\n').split('\n\n')[0]
+        headers = '\n'.join(line for line in headers.split('\n') if not line.startswith('[Result '))
+        # Fool's mate played out, and the same mate given as a custom start with no moves
+        mate_fen = 'rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3'
+        cases = [
+            (headers + '\n[Result "0-1"]\n\n1. f3 e5 2. g4 Qh4# 0-1\n', True),
+            (headers + f'\n[Result "0-1"]\n[SetUp "1"]\n[FEN "{mate_fen}"]\n\n0-1\n', True),
+            (headers + '\n[Result "1-0"]\n\n1-0\n', False),
+        ]
+        for raw, expected in cases:
+            game = chess.pgn.read_game(io.StringIO(raw), Visitor=importer.SourceBuilder)
+            self.assertIs(importer.prepare(game, raw)[7]['ends_in_mate'], expected)
+
+    def test_move_documents_are_version_2_with_an_endgame(self):
+        # Every record of the sample: schema_version 2, and the stored endgame (from the replayed board) equals
+        # what the backfill derives from the last move alone
+        labelled = 0
+        for game, raw in importer.read_records(self.sample, 200, 1024 * 1024):
+            doc = importer.prepare(game, raw)[4]
+            self.assertEqual(doc['schema_version'], 2)
+            last = doc['moves'][-1] if doc['moves'] else None
+            self.assertEqual(doc['endgame'], endgames.game_endgame(doc['initial_fen'], last))
+            if doc['endgame'] is not None:
+                self.assertIn(doc['endgame']['family'], endgames.FAMILIES)
+                labelled += 1
+        self.assertGreater(labelled, 0)
+
+    def test_stored_version_1_document_is_not_a_conflict(self):
+        new = importer.prepare(self.game, self.raw)[4]
+        old = {key: value for key, value in new.items() if key != 'endgame'}
+        old['schema_version'] = 1
+        self.assertTrue(importer.same_document(old, new))
+        self.assertFalse(importer.same_document(dict(old, original_pgn='x'), new))
 
     def test_missing_observations_remain_missing(self):
         prepared = importer.prepare(self.game, self.raw)

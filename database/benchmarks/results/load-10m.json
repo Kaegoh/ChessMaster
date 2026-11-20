@@ -1,0 +1,13 @@
+{
+  "source_games_read": 10000000,
+  "games_loaded": 9973874,
+  "rejected": {
+    "empty mainline": 26126
+  },
+  "players": 1433283,
+  "openings": 3062,
+  "tournaments": 41786,
+  "time_controls": 863,
+  "stream_and_copy_seconds": 304,
+  "total_seconds": 311
+}
