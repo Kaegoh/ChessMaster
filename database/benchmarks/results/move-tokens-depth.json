@@ -1,0 +1,5941 @@
+{
+ "run_at": "2026-11-18T10:53:19+00:00",
+ "dataset": "1M demo dataset (local chessmaster)",
+ "build": {
+  "games": 1000000,
+  "tokens_early": 19639238,
+  "tokens_late": 46931604,
+  "longest_game_plies": 600,
+  "backfill_pass_s": 115.4,
+  "early": {
+   "gin_build_s": 2.85,
+   "heap_bytes": 140378112,
+   "total_bytes": 231751680,
+   "pk_bytes": 39436288,
+   "gin_bytes": 51863552
+  },
+  "late": {
+   "gin_build_s": 9.0,
+   "heap_bytes": 256507904,
+   "total_bytes": 530415616,
+   "pk_bytes": 39436288,
+   "gin_bytes": 234323968
+  },
+  "all": {
+   "gin_build_s": 13.07,
+   "heap_bytes": 338821120,
+   "total_bytes": 676724736,
+   "pk_bytes": 39436288,
+   "gin_bytes": 298287104
+  },
+  "ready_games_without_row": 0
+ },
+ "searches": {
+  "settings": {
+   "page": 8,
+   "gin_max": 20000,
+   "budget_s": 5.0,
+   "early_plies": 20
+  },
+  "regression": [
+   {
+    "case": "line e4 c5 + blitz + rating 2000+, newest",
+    "V2": {
+     "live_count": {
+      "ms": 151.5,
+      "cold_ms": 1409.7,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 153.9,
+      "cold_ms": 195.6,
+      "n": 11023
+     },
+     "page_rule2": {
+      "ms": 9.8,
+      "cold_ms": 41.2,
+      "ids": [
+       "JEUYLUmV",
+       "dBJfMzVD",
+       "RhuQjEjS",
+       "5PsWGqaG",
+       "NH95RKGs",
+       "u0niDVsB",
+       "FsGIH3RA",
+       "r7deCFG0"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 286.4,
+      "cold_ms": 651.8,
+      "ids": [
+       "JEUYLUmV",
+       "dBJfMzVD",
+       "RhuQjEjS",
+       "5PsWGqaG",
+       "NH95RKGs",
+       "u0niDVsB",
+       "FsGIH3RA",
+       "r7deCFG0"
+      ]
+     },
+     "page_planner": {
+      "ms": 1.0,
+      "cold_ms": 2.0,
+      "ids": [
+       "JEUYLUmV",
+       "dBJfMzVD",
+       "RhuQjEjS",
+       "5PsWGqaG",
+       "NH95RKGs",
+       "u0niDVsB",
+       "FsGIH3RA",
+       "r7deCFG0"
+      ]
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 158.2,
+       "shared_hit": 391543,
+       "shared_read": 73320,
+       "exact_heap_blocks": 10452,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Hash Join",
+        "          Index Only Scan(games_time_control_ready) on .games",
+        "          Hash",
+        "            Bitmap Heap Scan on .move_tokens",
+        "              Bitmap Index Scan(early_gin)",
+        "        Nested Loop",
+        "          Index Scan(game_player_pkey) on .game_player",
+        "          Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.7,
+       "shared_hit": 1132,
+       "shared_read": 236,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Index Scan(games_date_page) on .games",
+        "      Index Scan(move_tokens_pkey) on .move_tokens",
+        "    Nested Loop",
+        "      Index Scan(game_player_pkey) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 146.2,
+      "cold_ms": 145.0,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 173.7,
+      "cold_ms": 414.0,
+      "n": 11023
+     },
+     "page_rule2": {
+      "ms": 12.2,
+      "cold_ms": 41.1,
+      "ids": [
+       "JEUYLUmV",
+       "dBJfMzVD",
+       "RhuQjEjS",
+       "5PsWGqaG",
+       "NH95RKGs",
+       "u0niDVsB",
+       "FsGIH3RA",
+       "r7deCFG0"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 300.2,
+      "cold_ms": 386.5,
+      "ids": [
+       "JEUYLUmV",
+       "dBJfMzVD",
+       "RhuQjEjS",
+       "5PsWGqaG",
+       "NH95RKGs",
+       "u0niDVsB",
+       "FsGIH3RA",
+       "r7deCFG0"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.9,
+      "cold_ms": 1.9,
+      "ids": [
+       "JEUYLUmV",
+       "dBJfMzVD",
+       "RhuQjEjS",
+       "5PsWGqaG",
+       "NH95RKGs",
+       "u0niDVsB",
+       "FsGIH3RA",
+       "r7deCFG0"
+      ]
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 560.2,
+       "shared_hit": 390673,
+       "shared_read": 94552,
+       "exact_heap_blocks": 21699,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Hash Join",
+        "          Index Only Scan(games_time_control_ready) on .games",
+        "          Hash",
+        "            Bitmap Heap Scan on .move_tokens_all",
+        "              Bitmap Index Scan(all_gin)",
+        "        Nested Loop",
+        "          Index Scan(game_player_pkey) on .game_player",
+        "          Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 2.5,
+       "shared_hit": 1115,
+       "shared_read": 253,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Index Scan(games_date_page) on .games",
+        "      Index Scan(move_tokens_all_pkey) on .move_tokens_all",
+        "    Nested Loop",
+        "      Index Scan(game_player_pkey) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "agree": true
+   },
+   {
+    "case": "line e4 c5 + blitz + rating 2000+, top rated",
+    "V2": {
+     "live_count": {
+      "ms": 129.4,
+      "cold_ms": 130.8,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 151.6,
+      "cold_ms": 158.7,
+      "n": 11023
+     },
+     "page_rule2": {
+      "ms": 62.9,
+      "cold_ms": 203.5,
+      "ids": [
+       "TdML89BI",
+       "pb1XUaWS",
+       "OF6HY2iT",
+       "64LIZAGz",
+       "bCPI5NVi",
+       "XObXmGwC",
+       "S4d6Sj3m",
+       "DxphhFSb"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 309.2,
+      "cold_ms": 313.1,
+      "ids": [
+       "TdML89BI",
+       "pb1XUaWS",
+       "OF6HY2iT",
+       "64LIZAGz",
+       "bCPI5NVi",
+       "XObXmGwC",
+       "S4d6Sj3m",
+       "DxphhFSb"
+      ]
+     },
+     "page_planner": {
+      "ms": 52.4,
+      "cold_ms": 56.8,
+      "ids": [
+       "TdML89BI",
+       "pb1XUaWS",
+       "OF6HY2iT",
+       "64LIZAGz",
+       "bCPI5NVi",
+       "XObXmGwC",
+       "S4d6Sj3m",
+       "DxphhFSb"
+      ]
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 159.1,
+       "shared_hit": 393398,
+       "shared_read": 71464,
+       "exact_heap_blocks": 10407,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Hash Join",
+        "          Index Only Scan(games_time_control_ready) on .games",
+        "          Hash",
+        "            Bitmap Heap Scan on .move_tokens",
+        "              Bitmap Index Scan(early_gin)",
+        "        Nested Loop",
+        "          Index Scan(game_player_pkey) on .game_player",
+        "          Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 54.8,
+       "shared_hit": 88640,
+       "shared_read": 30422,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Gather Merge",
+        "        Nested Loop",
+        "          Nested Loop",
+        "            Index Scan(game_player_rating_order) on .game_player",
+        "            Index Scan(move_tokens_pkey) on .move_tokens",
+        "          Index Scan(games_pkey) on .games",
+        "      Index Scan(game_player_pkey) on .game_player",
+        "    Nested Loop",
+        "      Index Scan(game_player_pkey) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 147.5,
+      "cold_ms": 149.0,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 163.8,
+      "cold_ms": 164.2,
+      "n": 11023
+     },
+     "page_rule2": {
+      "ms": 71.7,
+      "cold_ms": 201.2,
+      "ids": [
+       "TdML89BI",
+       "pb1XUaWS",
+       "OF6HY2iT",
+       "64LIZAGz",
+       "bCPI5NVi",
+       "XObXmGwC",
+       "S4d6Sj3m",
+       "DxphhFSb"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 323.5,
+      "cold_ms": 328.3,
+      "ids": [
+       "TdML89BI",
+       "pb1XUaWS",
+       "OF6HY2iT",
+       "64LIZAGz",
+       "bCPI5NVi",
+       "XObXmGwC",
+       "S4d6Sj3m",
+       "DxphhFSb"
+      ]
+     },
+     "page_planner": {
+      "ms": 56.5,
+      "cold_ms": 63.6,
+      "ids": [
+       "TdML89BI",
+       "pb1XUaWS",
+       "OF6HY2iT",
+       "64LIZAGz",
+       "bCPI5NVi",
+       "XObXmGwC",
+       "S4d6Sj3m",
+       "DxphhFSb"
+      ]
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 238.8,
+       "shared_hit": 391676,
+       "shared_read": 93537,
+       "exact_heap_blocks": 22016,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Hash Join",
+        "          Index Only Scan(games_time_control_ready) on .games",
+        "          Hash",
+        "            Bitmap Heap Scan on .move_tokens_all",
+        "              Bitmap Index Scan(all_gin)",
+        "        Nested Loop",
+        "          Index Scan(game_player_pkey) on .game_player",
+        "          Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 58.3,
+       "shared_hit": 85767,
+       "shared_read": 32645,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Gather Merge",
+        "        Nested Loop",
+        "          Nested Loop",
+        "            Index Scan(game_player_rating_order) on .game_player",
+        "            Index Scan(move_tokens_all_pkey) on .move_tokens_all",
+        "          Index Scan(games_pkey) on .games",
+        "      Index Scan(game_player_pkey) on .game_player",
+        "    Nested Loop",
+        "      Index Scan(game_player_pkey) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "agree": true
+   },
+   {
+    "case": "line d4 d5 Nc3 + bullet, top rated",
+    "V2": {
+     "live_count": {
+      "ms": 25.1,
+      "cold_ms": 35.9,
+      "n": 2236
+     },
+     "exact_total": {
+      "ms": 25.0,
+      "cold_ms": 25.9,
+      "n": 2236
+     },
+     "page_rule2": {
+      "ms": 55.6,
+      "cold_ms": 370.5,
+      "ids": [
+       "fC9zRlQ3",
+       "kpECksYG",
+       "NSPPIMXU",
+       "JOmu2gSm",
+       "fwnDm2Cd",
+       "0SjLVY0w",
+       "8aFWlF5U",
+       "hfxk2erh"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 54.2,
+      "cold_ms": 54.0,
+      "ids": [
+       "fC9zRlQ3",
+       "kpECksYG",
+       "NSPPIMXU",
+       "JOmu2gSm",
+       "fwnDm2Cd",
+       "0SjLVY0w",
+       "8aFWlF5U",
+       "hfxk2erh"
+      ]
+     },
+     "page_planner": {
+      "ms": 435.2,
+      "cold_ms": 636.5,
+      "ids": [
+       "fC9zRlQ3",
+       "kpECksYG",
+       "NSPPIMXU",
+       "JOmu2gSm",
+       "fwnDm2Cd",
+       "0SjLVY0w",
+       "8aFWlF5U",
+       "hfxk2erh"
+      ]
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 26.3,
+       "shared_hit": 22801,
+       "shared_read": 17203,
+       "exact_heap_blocks": 2581,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens",
+        "          Bitmap Index Scan(early_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 39.9,
+       "shared_hit": 40089,
+       "shared_read": 14030,
+       "exact_heap_blocks": 6612,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens",
+        "    Bitmap Index Scan(early_gin)",
+        "  Sort",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Index Scan(games_pkey) on .games",
+        "        Index Scan(game_player_game_id_player_id_key) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 27.2,
+      "cold_ms": 32.5,
+      "n": 2236
+     },
+     "exact_total": {
+      "ms": 26.4,
+      "cold_ms": 26.7,
+      "n": 2236
+     },
+     "page_rule2": {
+      "ms": 56.1,
+      "cold_ms": 50.8,
+      "ids": [
+       "fC9zRlQ3",
+       "kpECksYG",
+       "NSPPIMXU",
+       "JOmu2gSm",
+       "fwnDm2Cd",
+       "0SjLVY0w",
+       "8aFWlF5U",
+       "hfxk2erh"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 55.9,
+      "cold_ms": 55.9,
+      "ids": [
+       "fC9zRlQ3",
+       "kpECksYG",
+       "NSPPIMXU",
+       "JOmu2gSm",
+       "fwnDm2Cd",
+       "0SjLVY0w",
+       "8aFWlF5U",
+       "hfxk2erh"
+      ]
+     },
+     "page_planner": {
+      "ms": 506.5,
+      "cold_ms": 492.5,
+      "ids": [
+       "fC9zRlQ3",
+       "kpECksYG",
+       "NSPPIMXU",
+       "JOmu2gSm",
+       "fwnDm2Cd",
+       "0SjLVY0w",
+       "8aFWlF5U",
+       "hfxk2erh"
+      ]
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 29.1,
+       "shared_hit": 22273,
+       "shared_read": 18679,
+       "exact_heap_blocks": 2954,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_all",
+        "          Bitmap Index Scan(all_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 152.0,
+       "shared_hit": 40277,
+       "shared_read": 14790,
+       "exact_heap_blocks": 7546,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Index Scan(games_pkey) on .games",
+        "        Index Scan(game_player_game_id_player_id_key) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "agree": true
+   },
+   {
+    "case": "line e4, no other filter, newest",
+    "V2": {
+     "live_count": {
+      "ms": 24.7,
+      "cold_ms": 44.6,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 118.0,
+      "cold_ms": 122.3,
+      "n": 582218
+     },
+     "page_rule2": {
+      "ms": 4.1,
+      "cold_ms": 5.4,
+      "ids": [
+       "YXrmIso4",
+       "fQoFGeCk",
+       "tmZRn64t",
+       "hh1C44ak",
+       "ru9sUqW9",
+       "Y1rs4jOU",
+       "sqVuTl8P",
+       "keWIYbJq"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 373.1,
+      "cold_ms": 382.7,
+      "ids": [
+       "YXrmIso4",
+       "fQoFGeCk",
+       "tmZRn64t",
+       "hh1C44ak",
+       "ru9sUqW9",
+       "Y1rs4jOU",
+       "sqVuTl8P",
+       "keWIYbJq"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.3,
+      "cold_ms": 0.9,
+      "ids": [
+       "YXrmIso4",
+       "fQoFGeCk",
+       "tmZRn64t",
+       "hh1C44ak",
+       "ru9sUqW9",
+       "Y1rs4jOU",
+       "sqVuTl8P",
+       "keWIYbJq"
+      ]
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 130.8,
+       "shared_hit": 15360,
+       "shared_read": 31123,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Hash Join",
+        "        Seq Scan on .games",
+        "        Hash",
+        "          Seq Scan on .move_tokens"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.0,
+       "shared_hit": 84,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Index Only Scan(games_date_page) on .games",
+        "    Index Scan(move_tokens_pkey) on .move_tokens"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 34.2,
+      "cold_ms": 40.3,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 155.5,
+      "cold_ms": 154.2,
+      "n": 582218
+     },
+     "page_rule2": {
+      "ms": 16.6,
+      "cold_ms": 8.1,
+      "ids": [
+       "YXrmIso4",
+       "fQoFGeCk",
+       "tmZRn64t",
+       "hh1C44ak",
+       "ru9sUqW9",
+       "Y1rs4jOU",
+       "sqVuTl8P",
+       "keWIYbJq"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 398.0,
+      "cold_ms": 399.6,
+      "ids": [
+       "YXrmIso4",
+       "fQoFGeCk",
+       "tmZRn64t",
+       "hh1C44ak",
+       "ru9sUqW9",
+       "Y1rs4jOU",
+       "sqVuTl8P",
+       "keWIYbJq"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.3,
+      "cold_ms": 1.0,
+      "ids": [
+       "YXrmIso4",
+       "fQoFGeCk",
+       "tmZRn64t",
+       "hh1C44ak",
+       "ru9sUqW9",
+       "Y1rs4jOU",
+       "sqVuTl8P",
+       "keWIYbJq"
+      ]
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 157.1,
+       "shared_hit": 15438,
+       "shared_read": 55314,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Hash Join",
+        "        Seq Scan on .games",
+        "        Hash",
+        "          Seq Scan on .move_tokens_all"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.0,
+       "shared_hit": 84,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Index Only Scan(games_date_page) on .games",
+        "    Index Scan(move_tokens_all_pkey) on .move_tokens_all"
+       ]
+      }
+     ]
+    },
+    "agree": true
+   },
+   {
+    "case": "line Ruy 10 plies + date 2025-01-10, newest",
+    "V2": {
+     "live_count": {
+      "ms": 5.8,
+      "cold_ms": 21.8,
+      "n": 10
+     },
+     "exact_total": {
+      "ms": 5.8,
+      "cold_ms": 6.0,
+      "n": 10
+     },
+     "page_rule2": {
+      "ms": 11.4,
+      "cold_ms": 11.5,
+      "ids": [
+       "SAFbIqWk",
+       "tu6OFoC4",
+       "UqWQePda",
+       "3JuR3lm2",
+       "4Rb9xJJf",
+       "Ruc8QqBH",
+       "ZiMrRuEz",
+       "pCTmlCZI"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 11.3,
+      "cold_ms": 11.3,
+      "ids": [
+       "SAFbIqWk",
+       "tu6OFoC4",
+       "UqWQePda",
+       "3JuR3lm2",
+       "4Rb9xJJf",
+       "Ruc8QqBH",
+       "ZiMrRuEz",
+       "pCTmlCZI"
+      ]
+     },
+     "page_planner": {
+      "ms": 5.9,
+      "cold_ms": 5.9,
+      "ids": [
+       "SAFbIqWk",
+       "tu6OFoC4",
+       "UqWQePda",
+       "3JuR3lm2",
+       "4Rb9xJJf",
+       "Ruc8QqBH",
+       "ZiMrRuEz",
+       "pCTmlCZI"
+      ]
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 5.5,
+       "shared_hit": 1965,
+       "shared_read": 0,
+       "exact_heap_blocks": 289,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Nested Loop",
+        "    Bitmap Heap Scan on .move_tokens",
+        "      Bitmap Index Scan(early_gin)",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 5.5,
+       "shared_hit": 1932,
+       "shared_read": 0,
+       "exact_heap_blocks": 289,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens",
+        "    Bitmap Index Scan(early_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 6.4,
+      "cold_ms": 23.2,
+      "n": 10
+     },
+     "exact_total": {
+      "ms": 6.3,
+      "cold_ms": 6.4,
+      "n": 10
+     },
+     "page_rule2": {
+      "ms": 12.4,
+      "cold_ms": 12.5,
+      "ids": [
+       "SAFbIqWk",
+       "tu6OFoC4",
+       "UqWQePda",
+       "3JuR3lm2",
+       "4Rb9xJJf",
+       "Ruc8QqBH",
+       "ZiMrRuEz",
+       "pCTmlCZI"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 12.4,
+      "cold_ms": 12.4,
+      "ids": [
+       "SAFbIqWk",
+       "tu6OFoC4",
+       "UqWQePda",
+       "3JuR3lm2",
+       "4Rb9xJJf",
+       "Ruc8QqBH",
+       "ZiMrRuEz",
+       "pCTmlCZI"
+      ]
+     },
+     "page_planner": {
+      "ms": 6.5,
+      "cold_ms": 6.5,
+      "ids": [
+       "SAFbIqWk",
+       "tu6OFoC4",
+       "UqWQePda",
+       "3JuR3lm2",
+       "4Rb9xJJf",
+       "Ruc8QqBH",
+       "ZiMrRuEz",
+       "pCTmlCZI"
+      ]
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 6.0,
+       "shared_hit": 2008,
+       "shared_read": 0,
+       "exact_heap_blocks": 292,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Nested Loop",
+        "    Bitmap Heap Scan on .move_tokens_all",
+        "      Bitmap Index Scan(all_gin)",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 6.0,
+       "shared_hit": 1975,
+       "shared_read": 0,
+       "exact_heap_blocks": 292,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    },
+    "agree": true
+   },
+   {
+    "case": "turn 3... Nf6 + classical, newest",
+    "V2": {
+     "live_count": {
+      "ms": 18.2,
+      "cold_ms": 30.0,
+      "n": 886
+     },
+     "exact_total": {
+      "ms": 17.9,
+      "cold_ms": 18.1,
+      "n": 886
+     },
+     "page_rule2": {
+      "ms": 11.7,
+      "cold_ms": 22.7,
+      "ids": [
+       "xFCh3Bdj",
+       "FioZdV5W",
+       "lwaHtBjS",
+       "SiEf4sMm",
+       "wH6SOcrK",
+       "eKYpAlsY",
+       "IRlLq0Qg",
+       "cFUU6ksh"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 189.9,
+      "cold_ms": 188.6,
+      "ids": [
+       "xFCh3Bdj",
+       "FioZdV5W",
+       "lwaHtBjS",
+       "SiEf4sMm",
+       "wH6SOcrK",
+       "eKYpAlsY",
+       "IRlLq0Qg",
+       "cFUU6ksh"
+      ]
+     },
+     "page_planner": {
+      "ms": 6.2,
+      "cold_ms": 7.5,
+      "ids": [
+       "xFCh3Bdj",
+       "FioZdV5W",
+       "lwaHtBjS",
+       "SiEf4sMm",
+       "wH6SOcrK",
+       "eKYpAlsY",
+       "IRlLq0Qg",
+       "cFUU6ksh"
+      ]
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 19.4,
+       "shared_hit": 542,
+       "shared_read": 17438,
+       "exact_heap_blocks": 17122,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Hash Join",
+        "    Bitmap Heap Scan on .move_tokens",
+        "      Bitmap Index Scan(early_gin)",
+        "    Hash",
+        "      Index Only Scan(games_time_control_ready) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 6.0,
+       "shared_hit": 12755,
+       "shared_read": 349,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Index Scan(games_date_page) on .games",
+        "    Index Scan(move_tokens_pkey) on .move_tokens"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 29.2,
+      "cold_ms": 33.3,
+      "n": 886
+     },
+     "exact_total": {
+      "ms": 29.2,
+      "cold_ms": 29.4,
+      "n": 886
+     },
+     "page_rule2": {
+      "ms": 14.5,
+      "cold_ms": 17.1,
+      "ids": [
+       "xFCh3Bdj",
+       "FioZdV5W",
+       "lwaHtBjS",
+       "SiEf4sMm",
+       "wH6SOcrK",
+       "eKYpAlsY",
+       "IRlLq0Qg",
+       "cFUU6ksh"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 203.3,
+      "cold_ms": 201.0,
+      "ids": [
+       "xFCh3Bdj",
+       "FioZdV5W",
+       "lwaHtBjS",
+       "SiEf4sMm",
+       "wH6SOcrK",
+       "eKYpAlsY",
+       "IRlLq0Qg",
+       "cFUU6ksh"
+      ]
+     },
+     "page_planner": {
+      "ms": 6.3,
+      "cold_ms": 7.5,
+      "ids": [
+       "xFCh3Bdj",
+       "FioZdV5W",
+       "lwaHtBjS",
+       "SiEf4sMm",
+       "wH6SOcrK",
+       "eKYpAlsY",
+       "IRlLq0Qg",
+       "cFUU6ksh"
+      ]
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 30.3,
+       "shared_hit": 465,
+       "shared_read": 40408,
+       "exact_heap_blocks": 40012,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Hash Join",
+        "    Bitmap Heap Scan on .move_tokens_all",
+        "      Bitmap Index Scan(all_gin)",
+        "    Hash",
+        "      Index Only Scan(games_time_control_ready) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 6.2,
+       "shared_hit": 12478,
+       "shared_read": 626,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Index Scan(games_date_page) on .games",
+        "    Index Scan(move_tokens_all_pkey) on .move_tokens_all"
+       ]
+      }
+     ]
+    },
+    "agree": true
+   },
+   {
+    "case": "turn 1. e4 + rating 2500+, top rated",
+    "V2": {
+     "live_count": {
+      "ms": 176.0,
+      "cold_ms": 182.2,
+      "n": 4961
+     },
+     "exact_total": {
+      "ms": 181.8,
+      "cold_ms": 179.5,
+      "n": 4961
+     },
+     "page_rule2": {
+      "ms": 15.3,
+      "cold_ms": 18.8,
+      "ids": [
+       "KitgCfet",
+       "7CMucUP8",
+       "PijZeXYA",
+       "utU4OYqC",
+       "r9RyTkHG",
+       "9KqcxSCu",
+       "O00mZkY7",
+       "4aCIHOvD"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 2694.8,
+      "cold_ms": 3513.0,
+      "ids": [
+       "KitgCfet",
+       "7CMucUP8",
+       "PijZeXYA",
+       "utU4OYqC",
+       "r9RyTkHG",
+       "9KqcxSCu",
+       "O00mZkY7",
+       "4aCIHOvD"
+      ]
+     },
+     "page_planner": {
+      "ms": 1.5,
+      "cold_ms": 2.3,
+      "ids": [
+       "KitgCfet",
+       "7CMucUP8",
+       "PijZeXYA",
+       "utU4OYqC",
+       "r9RyTkHG",
+       "9KqcxSCu",
+       "O00mZkY7",
+       "4aCIHOvD"
+      ]
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 227.3,
+       "shared_hit": 60097,
+       "shared_read": 49910,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Hash Join",
+        "          Seq Scan on .games",
+        "          Hash",
+        "            Hash Join",
+        "              Seq Scan on .game_player",
+        "              Hash",
+        "                Seq Scan on .game_player",
+        "        Index Scan(move_tokens_pkey) on .move_tokens"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.2,
+       "shared_hit": 209,
+       "shared_read": 37,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Nested Loop",
+        "          Index Scan(game_player_rating_order) on .game_player",
+        "          Index Scan(game_player_pkey) on .game_player",
+        "        Index Scan(move_tokens_pkey) on .move_tokens",
+        "      Index Scan(games_pkey) on .games",
+        "    Nested Loop",
+        "      Index Scan(game_player_pkey) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 189.4,
+      "cold_ms": 183.2,
+      "n": 4961
+     },
+     "exact_total": {
+      "ms": 190.7,
+      "cold_ms": 181.4,
+      "n": 4961
+     },
+     "page_rule2": {
+      "ms": 8.8,
+      "cold_ms": 10.1,
+      "ids": [
+       "KitgCfet",
+       "7CMucUP8",
+       "PijZeXYA",
+       "utU4OYqC",
+       "r9RyTkHG",
+       "9KqcxSCu",
+       "O00mZkY7",
+       "4aCIHOvD"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 2716.4,
+      "cold_ms": 2683.4,
+      "ids": [
+       "KitgCfet",
+       "7CMucUP8",
+       "PijZeXYA",
+       "utU4OYqC",
+       "r9RyTkHG",
+       "9KqcxSCu",
+       "O00mZkY7",
+       "4aCIHOvD"
+      ]
+     },
+     "page_planner": {
+      "ms": 1.6,
+      "cold_ms": 2.3,
+      "ids": [
+       "KitgCfet",
+       "7CMucUP8",
+       "PijZeXYA",
+       "utU4OYqC",
+       "r9RyTkHG",
+       "9KqcxSCu",
+       "O00mZkY7",
+       "4aCIHOvD"
+      ]
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 207.8,
+       "shared_hit": 57801,
+       "shared_read": 52208,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Hash Join",
+        "          Seq Scan on .games",
+        "          Hash",
+        "            Hash Join",
+        "              Seq Scan on .game_player",
+        "              Hash",
+        "                Seq Scan on .game_player",
+        "        Index Scan(move_tokens_all_pkey) on .move_tokens_all"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.2,
+       "shared_hit": 191,
+       "shared_read": 55,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Nested Loop",
+        "          Index Scan(game_player_rating_order) on .game_player",
+        "          Index Scan(game_player_pkey) on .game_player",
+        "        Index Scan(move_tokens_all_pkey) on .move_tokens_all",
+        "      Index Scan(games_pkey) on .games",
+        "    Nested Loop",
+        "      Index Scan(game_player_pkey) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "agree": true
+   },
+   {
+    "case": "turn 5. O-O + result 1-0 + date 2025-01-20, newest",
+    "V2": {
+     "live_count": {
+      "ms": 13.8,
+      "cold_ms": 33.7,
+      "n": 711
+     },
+     "exact_total": {
+      "ms": 13.4,
+      "cold_ms": 13.6,
+      "n": 711
+     },
+     "page_rule2": {
+      "ms": 4.6,
+      "cold_ms": 10.5,
+      "ids": [
+       "78HHaWgD",
+       "eona8eCr",
+       "mADtxbef",
+       "JkCcGWgU",
+       "EnFK2b0t",
+       "YP017YDD",
+       "nAvuaMSG",
+       "TFsJMhyQ"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 82.3,
+      "cold_ms": 79.5,
+      "ids": [
+       "78HHaWgD",
+       "eona8eCr",
+       "mADtxbef",
+       "JkCcGWgU",
+       "EnFK2b0t",
+       "YP017YDD",
+       "nAvuaMSG",
+       "TFsJMhyQ"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.5,
+      "cold_ms": 1.2,
+      "ids": [
+       "78HHaWgD",
+       "eona8eCr",
+       "mADtxbef",
+       "JkCcGWgU",
+       "EnFK2b0t",
+       "YP017YDD",
+       "nAvuaMSG",
+       "TFsJMhyQ"
+      ]
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 15.4,
+       "shared_hit": 476,
+       "shared_read": 16545,
+       "exact_heap_blocks": 15993,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Hash Join",
+        "    Bitmap Heap Scan on .move_tokens",
+        "      Bitmap Index Scan(early_gin)",
+        "    Hash",
+        "      Index Only Scan(games_time_control_ready) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.2,
+       "shared_hit": 847,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Index Scan(games_date_page) on .games",
+        "    Index Scan(move_tokens_pkey) on .move_tokens"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 21.3,
+      "cold_ms": 25.5,
+      "n": 711
+     },
+     "exact_total": {
+      "ms": 21.3,
+      "cold_ms": 21.3,
+      "n": 711
+     },
+     "page_rule2": {
+      "ms": 6.3,
+      "cold_ms": 11.7,
+      "ids": [
+       "78HHaWgD",
+       "eona8eCr",
+       "mADtxbef",
+       "JkCcGWgU",
+       "EnFK2b0t",
+       "YP017YDD",
+       "nAvuaMSG",
+       "TFsJMhyQ"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 92.7,
+      "cold_ms": 86.0,
+      "ids": [
+       "78HHaWgD",
+       "eona8eCr",
+       "mADtxbef",
+       "JkCcGWgU",
+       "EnFK2b0t",
+       "YP017YDD",
+       "nAvuaMSG",
+       "TFsJMhyQ"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.6,
+      "cold_ms": 1.2,
+      "ids": [
+       "78HHaWgD",
+       "eona8eCr",
+       "mADtxbef",
+       "JkCcGWgU",
+       "EnFK2b0t",
+       "YP017YDD",
+       "nAvuaMSG",
+       "TFsJMhyQ"
+      ]
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 22.0,
+       "shared_hit": 482,
+       "shared_read": 28338,
+       "exact_heap_blocks": 27790,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Hash Join",
+        "    Bitmap Heap Scan on .move_tokens_all",
+        "      Bitmap Index Scan(all_gin)",
+        "    Hash",
+        "      Index Only Scan(games_time_control_ready) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.5,
+       "shared_hit": 639,
+       "shared_read": 208,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Index Scan(games_date_page) on .games",
+        "    Index Scan(move_tokens_all_pkey) on .move_tokens_all"
+       ]
+      }
+     ]
+    },
+    "agree": true
+   },
+   {
+    "case": "turn 2... Ke7, newest",
+    "V2": {
+     "live_count": {
+      "ms": 1.9,
+      "cold_ms": 3.4,
+      "n": 129
+     },
+     "exact_total": {
+      "ms": 1.7,
+      "cold_ms": 1.9,
+      "n": 129
+     },
+     "page_rule2": {
+      "ms": 0.6,
+      "cold_ms": 0.7,
+      "ids": [
+       "gsjAA90h",
+       "5HdXHrny",
+       "zI8u2mnJ",
+       "FcZn9ztN",
+       "RZ1gkYMo",
+       "ZoSzCN4L",
+       "NfxOkSFT",
+       "dxFDs6Ad"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 0.6,
+      "cold_ms": 0.6,
+      "ids": [
+       "gsjAA90h",
+       "5HdXHrny",
+       "zI8u2mnJ",
+       "FcZn9ztN",
+       "RZ1gkYMo",
+       "ZoSzCN4L",
+       "NfxOkSFT",
+       "dxFDs6Ad"
+      ]
+     },
+     "page_planner": {
+      "ms": 113.9,
+      "cold_ms": 174.2,
+      "ids": [
+       "gsjAA90h",
+       "5HdXHrny",
+       "zI8u2mnJ",
+       "FcZn9ztN",
+       "RZ1gkYMo",
+       "ZoSzCN4L",
+       "NfxOkSFT",
+       "dxFDs6Ad"
+      ]
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 1.9,
+       "shared_hit": 669,
+       "shared_read": 0,
+       "exact_heap_blocks": 129,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens",
+        "          Bitmap Index Scan(early_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.1,
+       "shared_hit": 649,
+       "shared_read": 0,
+       "exact_heap_blocks": 129,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens",
+        "    Bitmap Index Scan(early_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 2.0,
+      "cold_ms": 3.2,
+      "n": 129
+     },
+     "exact_total": {
+      "ms": 2.0,
+      "cold_ms": 2.0,
+      "n": 129
+     },
+     "page_rule2": {
+      "ms": 0.6,
+      "cold_ms": 0.8,
+      "ids": [
+       "gsjAA90h",
+       "5HdXHrny",
+       "zI8u2mnJ",
+       "FcZn9ztN",
+       "RZ1gkYMo",
+       "ZoSzCN4L",
+       "NfxOkSFT",
+       "dxFDs6Ad"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 0.6,
+      "cold_ms": 0.6,
+      "ids": [
+       "gsjAA90h",
+       "5HdXHrny",
+       "zI8u2mnJ",
+       "FcZn9ztN",
+       "RZ1gkYMo",
+       "ZoSzCN4L",
+       "NfxOkSFT",
+       "dxFDs6Ad"
+      ]
+     },
+     "page_planner": {
+      "ms": 99.3,
+      "cold_ms": 122.0,
+      "ids": [
+       "gsjAA90h",
+       "5HdXHrny",
+       "zI8u2mnJ",
+       "FcZn9ztN",
+       "RZ1gkYMo",
+       "ZoSzCN4L",
+       "NfxOkSFT",
+       "dxFDs6Ad"
+      ]
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 3.0,
+       "shared_hit": 410,
+       "shared_read": 279,
+       "exact_heap_blocks": 129,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_all",
+        "          Bitmap Index Scan(all_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.2,
+       "shared_hit": 649,
+       "shared_read": 0,
+       "exact_heap_blocks": 129,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    },
+    "agree": true
+   },
+   {
+    "case": "player maia1 + line e4, newest",
+    "V2": {
+     "live_count": {
+      "ms": 0.7,
+      "cold_ms": 2.7,
+      "n": 135
+     },
+     "exact_total": {
+      "ms": 0.6,
+      "cold_ms": 0.7,
+      "n": 135
+     },
+     "page_rule2": {
+      "ms": 13.3,
+      "cold_ms": 14.3,
+      "ids": [
+       "Nh7avlye",
+       "STKlm2yH",
+       "TfXzAGim",
+       "XsWJGw5P",
+       "i3OW0EQ8",
+       "aASfobtl",
+       "DE39qaoh",
+       "D9G5L0Zq"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 2398.3,
+      "cold_ms": 2403.7,
+      "ids": [
+       "Nh7avlye",
+       "STKlm2yH",
+       "TfXzAGim",
+       "XsWJGw5P",
+       "i3OW0EQ8",
+       "aASfobtl",
+       "DE39qaoh",
+       "D9G5L0Zq"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.8,
+      "cold_ms": 2.3,
+      "ids": [
+       "Nh7avlye",
+       "STKlm2yH",
+       "TfXzAGim",
+       "XsWJGw5P",
+       "i3OW0EQ8",
+       "aASfobtl",
+       "DE39qaoh",
+       "D9G5L0Zq"
+      ]
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 0.3,
+       "shared_hit": 1413,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Aggregate",
+        "        Index Only Scan(game_player_history) on .game_player",
+        "      Index Scan(move_tokens_pkey) on .move_tokens",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.4,
+       "shared_hit": 1413,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Sort",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Aggregate",
+        "          Index Only Scan(game_player_history) on .game_player",
+        "        Index Scan(move_tokens_pkey) on .move_tokens",
+        "      Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 0.6,
+      "cold_ms": 1.6,
+      "n": 135
+     },
+     "exact_total": {
+      "ms": 0.6,
+      "cold_ms": 0.7,
+      "n": 135
+     },
+     "page_rule2": {
+      "ms": 16.3,
+      "cold_ms": 17.0,
+      "ids": [
+       "Nh7avlye",
+       "STKlm2yH",
+       "TfXzAGim",
+       "XsWJGw5P",
+       "i3OW0EQ8",
+       "aASfobtl",
+       "DE39qaoh",
+       "D9G5L0Zq"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 2414.4,
+      "cold_ms": 2412.2,
+      "ids": [
+       "Nh7avlye",
+       "STKlm2yH",
+       "TfXzAGim",
+       "XsWJGw5P",
+       "i3OW0EQ8",
+       "aASfobtl",
+       "DE39qaoh",
+       "D9G5L0Zq"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.8,
+      "cold_ms": 2.6,
+      "ids": [
+       "Nh7avlye",
+       "STKlm2yH",
+       "TfXzAGim",
+       "XsWJGw5P",
+       "i3OW0EQ8",
+       "aASfobtl",
+       "DE39qaoh",
+       "D9G5L0Zq"
+      ]
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 0.3,
+       "shared_hit": 1413,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Aggregate",
+        "        Index Only Scan(game_player_history) on .game_player",
+        "      Index Scan(move_tokens_all_pkey) on .move_tokens_all",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.5,
+       "shared_hit": 1413,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Sort",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Aggregate",
+        "          Index Only Scan(game_player_history) on .game_player",
+        "        Index Scan(move_tokens_all_pkey) on .move_tokens_all",
+        "      Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    },
+    "agree": true
+   },
+   {
+    "case": "line e4 c5 Nf3 + turn 3... d6 + blitz, top rated",
+    "V2": {
+     "live_count": {
+      "ms": 9.5,
+      "cold_ms": 19.8,
+      "n": 1239
+     },
+     "exact_total": {
+      "ms": 8.9,
+      "cold_ms": 9.1,
+      "n": 1239
+     },
+     "page_rule2": {
+      "ms": 19.2,
+      "cold_ms": 25.1,
+      "ids": [
+       "25NDDqsW",
+       "xvPyTVnq",
+       "ZCvMacps",
+       "CZzCPvna",
+       "HXZ16CTY",
+       "lsvnQj3o",
+       "fVym3Tvp",
+       "i7iGAItm"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 18.5,
+      "cold_ms": 18.6,
+      "ids": [
+       "25NDDqsW",
+       "xvPyTVnq",
+       "ZCvMacps",
+       "CZzCPvna",
+       "HXZ16CTY",
+       "lsvnQj3o",
+       "fVym3Tvp",
+       "i7iGAItm"
+      ]
+     },
+     "page_planner": {
+      "ms": 10.9,
+      "cold_ms": 10.9,
+      "ids": [
+       "25NDDqsW",
+       "xvPyTVnq",
+       "ZCvMacps",
+       "CZzCPvna",
+       "HXZ16CTY",
+       "lsvnQj3o",
+       "fVym3Tvp",
+       "i7iGAItm"
+      ]
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 8.5,
+       "shared_hit": 11938,
+       "shared_read": 0,
+       "exact_heap_blocks": 1560,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens",
+        "          Bitmap Index Scan(early_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 12.4,
+       "shared_hit": 25390,
+       "shared_read": 0,
+       "exact_heap_blocks": 2186,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens",
+        "    Bitmap Index Scan(early_gin)",
+        "  Sort",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Index Scan(games_pkey) on .games",
+        "        Index Scan(game_player_game_id_player_id_key) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 9.6,
+      "cold_ms": 19.1,
+      "n": 1239
+     },
+     "exact_total": {
+      "ms": 9.2,
+      "cold_ms": 9.2,
+      "n": 1239
+     },
+     "page_rule2": {
+      "ms": 20.2,
+      "cold_ms": 21.0,
+      "ids": [
+       "25NDDqsW",
+       "xvPyTVnq",
+       "ZCvMacps",
+       "CZzCPvna",
+       "HXZ16CTY",
+       "lsvnQj3o",
+       "fVym3Tvp",
+       "i7iGAItm"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 19.9,
+      "cold_ms": 20.1,
+      "ids": [
+       "25NDDqsW",
+       "xvPyTVnq",
+       "ZCvMacps",
+       "CZzCPvna",
+       "HXZ16CTY",
+       "lsvnQj3o",
+       "fVym3Tvp",
+       "i7iGAItm"
+      ]
+     },
+     "page_planner": {
+      "ms": 11.4,
+      "cold_ms": 13.3,
+      "ids": [
+       "25NDDqsW",
+       "xvPyTVnq",
+       "ZCvMacps",
+       "CZzCPvna",
+       "HXZ16CTY",
+       "lsvnQj3o",
+       "fVym3Tvp",
+       "i7iGAItm"
+      ]
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 9.3,
+       "shared_hit": 12061,
+       "shared_read": 0,
+       "exact_heap_blocks": 1618,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_all",
+        "          Bitmap Index Scan(all_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 13.5,
+       "shared_hit": 25513,
+       "shared_read": 0,
+       "exact_heap_blocks": 2288,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Index Scan(games_pkey) on .games",
+        "        Index Scan(game_player_game_id_player_id_key) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "agree": true
+   },
+   {
+    "case": "line h4 a5 h5 a4 h6 a3 hxg7 axb2 (rare or none), newest",
+    "V2": {
+     "live_count": {
+      "ms": 0.2,
+      "cold_ms": 3.0,
+      "n": 0
+     },
+     "exact_total": {
+      "ms": 0.1,
+      "cold_ms": 0.2,
+      "n": 0
+     },
+     "page_rule2": {
+      "ms": 0.4,
+      "cold_ms": 0.5,
+      "ids": [],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 0.4,
+      "cold_ms": 0.4,
+      "ids": []
+     },
+     "page_planner": {
+      "ms": 0.3,
+      "cold_ms": 0.3,
+      "ids": []
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 0.0,
+       "shared_hit": 27,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Nested Loop",
+        "    Bitmap Heap Scan on .move_tokens",
+        "      Bitmap Index Scan(early_gin)",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.0,
+       "shared_hit": 27,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens",
+        "    Bitmap Index Scan(early_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      },
+      {
+       "exec_ms": 0.0,
+       "shared_hit": 27,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens",
+        "    Bitmap Index Scan(early_gin)",
+        "  Sort",
+        "    Index Only Scan(games_date_page) on .games"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 0.1,
+      "cold_ms": 3.6,
+      "n": 0
+     },
+     "exact_total": {
+      "ms": 0.1,
+      "cold_ms": 0.2,
+      "n": 0
+     },
+     "page_rule2": {
+      "ms": 0.4,
+      "cold_ms": 0.4,
+      "ids": [],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 0.4,
+      "cold_ms": 0.4,
+      "ids": []
+     },
+     "page_planner": {
+      "ms": 0.3,
+      "cold_ms": 0.4,
+      "ids": []
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 0.0,
+       "shared_hit": 27,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Nested Loop",
+        "    Bitmap Heap Scan on .move_tokens_all",
+        "      Bitmap Index Scan(all_gin)",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.0,
+       "shared_hit": 27,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      },
+      {
+       "exec_ms": 0.0,
+       "shared_hit": 27,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Index Only Scan(games_date_page) on .games"
+       ]
+      }
+     ]
+    },
+    "agree": true
+   }
+  ],
+  "late": [
+   {
+    "case": "11. O-O, newest",
+    "reference": {
+     "mongo_ids": 50897,
+     "total": 50897
+    },
+    "agree": {
+     "V2": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     },
+     "V1": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     }
+    },
+    "V2": {
+     "live_count": {
+      "ms": 13.2,
+      "cold_ms": 57.7,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 55.1,
+      "cold_ms": 381.2,
+      "n": 50897
+     },
+     "page_rule2": {
+      "ms": 6.1,
+      "cold_ms": 39.1,
+      "ids": [
+       "qtlxnmau",
+       "Xvk7yHo3",
+       "HPBOcGQa",
+       "RRMkoeLM",
+       "Q77jaGmr",
+       "HpWpGpkA",
+       "of9mQ0K0",
+       "HKeCzC9J"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 95.8,
+      "cold_ms": 95.1,
+      "ids": [
+       "qtlxnmau",
+       "Xvk7yHo3",
+       "HPBOcGQa",
+       "RRMkoeLM",
+       "Q77jaGmr",
+       "HpWpGpkA",
+       "of9mQ0K0",
+       "HKeCzC9J"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.6,
+      "cold_ms": 1.3,
+      "ids": [
+       "qtlxnmau",
+       "Xvk7yHo3",
+       "HPBOcGQa",
+       "RRMkoeLM",
+       "Q77jaGmr",
+       "HpWpGpkA",
+       "of9mQ0K0",
+       "HKeCzC9J"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 5.8,
+       "cold_ms": 29.0,
+       "ids": [
+        "mTI8NbOP",
+        "RthjMMXT",
+        "9myvNGn0",
+        "wkuexI1T",
+        "YisC7wlT",
+        "abh26TE1",
+        "nwlb5NTc",
+        "oa02GAEs"
+       ],
+       "method": "planner"
+      },
+      "page_gin": {
+       "ms": 96.8,
+       "cold_ms": 92.1,
+       "ids": [
+        "mTI8NbOP",
+        "RthjMMXT",
+        "9myvNGn0",
+        "wkuexI1T",
+        "YisC7wlT",
+        "abh26TE1",
+        "nwlb5NTc",
+        "oa02GAEs"
+       ]
+      },
+      "page_planner": {
+       "ms": 0.6,
+       "cold_ms": 1.3,
+       "ids": [
+        "mTI8NbOP",
+        "RthjMMXT",
+        "9myvNGn0",
+        "wkuexI1T",
+        "YisC7wlT",
+        "abh26TE1",
+        "nwlb5NTc",
+        "oa02GAEs"
+       ]
+      }
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 65.6,
+       "shared_hit": 726,
+       "shared_read": 53743,
+       "exact_heap_blocks": 12504,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Hash Join",
+        "        Seq Scan on .games",
+        "        Hash",
+        "          Bitmap Heap Scan on .move_tokens_late",
+        "            Bitmap Index Scan(late_gin)"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.6,
+       "shared_hit": 777,
+       "shared_read": 233,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Index Only Scan(games_date_page) on .games",
+        "    Index Scan(move_tokens_late_pkey) on .move_tokens_late"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 13.8,
+      "cold_ms": 32.4,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 61.8,
+      "cold_ms": 60.7,
+      "n": 50897
+     },
+     "page_rule2": {
+      "ms": 7.4,
+      "cold_ms": 12.4,
+      "ids": [
+       "qtlxnmau",
+       "Xvk7yHo3",
+       "HPBOcGQa",
+       "RRMkoeLM",
+       "Q77jaGmr",
+       "HpWpGpkA",
+       "of9mQ0K0",
+       "HKeCzC9J"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 106.1,
+      "cold_ms": 99.2,
+      "ids": [
+       "qtlxnmau",
+       "Xvk7yHo3",
+       "HPBOcGQa",
+       "RRMkoeLM",
+       "Q77jaGmr",
+       "HpWpGpkA",
+       "of9mQ0K0",
+       "HKeCzC9J"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.5,
+      "cold_ms": 1.3,
+      "ids": [
+       "qtlxnmau",
+       "Xvk7yHo3",
+       "HPBOcGQa",
+       "RRMkoeLM",
+       "Q77jaGmr",
+       "HpWpGpkA",
+       "of9mQ0K0",
+       "HKeCzC9J"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 7.0,
+       "cold_ms": 11.5,
+       "ids": [
+        "mTI8NbOP",
+        "RthjMMXT",
+        "9myvNGn0",
+        "wkuexI1T",
+        "YisC7wlT",
+        "abh26TE1",
+        "nwlb5NTc",
+        "oa02GAEs"
+       ],
+       "method": "planner"
+      },
+      "page_gin": {
+       "ms": 101.3,
+       "cold_ms": 97.4,
+       "ids": [
+        "mTI8NbOP",
+        "RthjMMXT",
+        "9myvNGn0",
+        "wkuexI1T",
+        "YisC7wlT",
+        "abh26TE1",
+        "nwlb5NTc",
+        "oa02GAEs"
+       ]
+      },
+      "page_planner": {
+       "ms": 0.5,
+       "cold_ms": 1.3,
+       "ids": [
+        "mTI8NbOP",
+        "RthjMMXT",
+        "9myvNGn0",
+        "wkuexI1T",
+        "YisC7wlT",
+        "abh26TE1",
+        "nwlb5NTc",
+        "oa02GAEs"
+       ]
+      }
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 68.6,
+       "shared_hit": 394,
+       "shared_read": 58358,
+       "exact_heap_blocks": 11334,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Hash Join",
+        "        Seq Scan on .games",
+        "        Hash",
+        "          Bitmap Heap Scan on .move_tokens_all",
+        "            Bitmap Index Scan(all_gin)"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.6,
+       "shared_hit": 767,
+       "shared_read": 243,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Index Only Scan(games_date_page) on .games",
+        "    Index Scan(move_tokens_all_pkey) on .move_tokens_all"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "case": "11. O-O + blitz, top rated",
+    "reference": {
+     "mongo_ids": 50897,
+     "total": 24005
+    },
+    "agree": {
+     "V2": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     },
+     "V1": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     }
+    },
+    "V2": {
+     "live_count": {
+      "ms": 34.0,
+      "cold_ms": 37.4,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 48.2,
+      "cold_ms": 48.6,
+      "n": 24005
+     },
+     "page_rule2": {
+      "ms": 16.6,
+      "cold_ms": 184.0,
+      "ids": [
+       "Swu2LIa2",
+       "U0ZZMlkX",
+       "ms7iS1ka",
+       "KcUTbWmG",
+       "ZRBALT8x",
+       "cIMBdiRG",
+       "saFNUxp8",
+       "hL8IFtYa"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 219.9,
+      "cold_ms": 1237.7,
+      "ids": [
+       "Swu2LIa2",
+       "U0ZZMlkX",
+       "ms7iS1ka",
+       "KcUTbWmG",
+       "ZRBALT8x",
+       "cIMBdiRG",
+       "saFNUxp8",
+       "hL8IFtYa"
+      ]
+     },
+     "page_planner": {
+      "ms": 4.9,
+      "cold_ms": 26.8,
+      "ids": [
+       "Swu2LIa2",
+       "U0ZZMlkX",
+       "ms7iS1ka",
+       "KcUTbWmG",
+       "ZRBALT8x",
+       "cIMBdiRG",
+       "saFNUxp8",
+       "hL8IFtYa"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 14.9,
+       "cold_ms": 283.0,
+       "ids": [
+        "WaiwglWu",
+        "6pSCti75",
+        "o5dzLHo8",
+        "hi5g7jtz",
+        "KOYHNYGI",
+        "sB2rxNBh",
+        "HYpbCOtz",
+        "Do7MEvkE"
+       ],
+       "method": "planner"
+      },
+      "page_gin": {
+       "ms": 351.9,
+       "cold_ms": 305.5,
+       "ids": [
+        "WaiwglWu",
+        "6pSCti75",
+        "o5dzLHo8",
+        "hi5g7jtz",
+        "KOYHNYGI",
+        "sB2rxNBh",
+        "HYpbCOtz",
+        "Do7MEvkE"
+       ]
+      },
+      "page_planner": {
+       "ms": 4.9,
+       "cold_ms": 15.6,
+       "ids": [
+        "WaiwglWu",
+        "6pSCti75",
+        "o5dzLHo8",
+        "hi5g7jtz",
+        "KOYHNYGI",
+        "sB2rxNBh",
+        "HYpbCOtz",
+        "Do7MEvkE"
+       ]
+      }
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 259.0,
+       "shared_hit": 49051,
+       "shared_read": 32248,
+       "exact_heap_blocks": 14264,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Hash Join",
+        "        Index Only Scan(games_time_control_ready) on .games",
+        "        Hash",
+        "          Bitmap Heap Scan on .move_tokens_late",
+        "            Bitmap Index Scan(late_gin)"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 12.9,
+       "shared_hit": 11234,
+       "shared_read": 5588,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Index Scan(game_player_rating_order) on .game_player",
+        "        Index Scan(move_tokens_late_pkey) on .move_tokens_late",
+        "      Index Scan(game_player_pkey) on .game_player",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 37.9,
+      "cold_ms": 92.4,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 54.0,
+      "cold_ms": 64.5,
+      "n": 24005
+     },
+     "page_rule2": {
+      "ms": 20.3,
+      "cold_ms": 206.3,
+      "ids": [
+       "Swu2LIa2",
+       "U0ZZMlkX",
+       "ms7iS1ka",
+       "KcUTbWmG",
+       "ZRBALT8x",
+       "cIMBdiRG",
+       "saFNUxp8",
+       "hL8IFtYa"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 246.2,
+      "cold_ms": 387.4,
+      "ids": [
+       "Swu2LIa2",
+       "U0ZZMlkX",
+       "ms7iS1ka",
+       "KcUTbWmG",
+       "ZRBALT8x",
+       "cIMBdiRG",
+       "saFNUxp8",
+       "hL8IFtYa"
+      ]
+     },
+     "page_planner": {
+      "ms": 4.9,
+      "cold_ms": 14.4,
+      "ids": [
+       "Swu2LIa2",
+       "U0ZZMlkX",
+       "ms7iS1ka",
+       "KcUTbWmG",
+       "ZRBALT8x",
+       "cIMBdiRG",
+       "saFNUxp8",
+       "hL8IFtYa"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 24.0,
+       "cold_ms": 159.9,
+       "ids": [
+        "WaiwglWu",
+        "6pSCti75",
+        "o5dzLHo8",
+        "hi5g7jtz",
+        "KOYHNYGI",
+        "sB2rxNBh",
+        "HYpbCOtz",
+        "Do7MEvkE"
+       ],
+       "method": "planner"
+      },
+      "page_gin": {
+       "ms": 221.7,
+       "cold_ms": 405.2,
+       "ids": [
+        "WaiwglWu",
+        "6pSCti75",
+        "o5dzLHo8",
+        "hi5g7jtz",
+        "KOYHNYGI",
+        "sB2rxNBh",
+        "HYpbCOtz",
+        "Do7MEvkE"
+       ]
+      },
+      "page_planner": {
+       "ms": 5.0,
+       "cold_ms": 15.7,
+       "ids": [
+        "WaiwglWu",
+        "6pSCti75",
+        "o5dzLHo8",
+        "hi5g7jtz",
+        "KOYHNYGI",
+        "sB2rxNBh",
+        "HYpbCOtz",
+        "Do7MEvkE"
+       ]
+      }
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 75.8,
+       "shared_hit": 48575,
+       "shared_read": 36915,
+       "exact_heap_blocks": 16481,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Hash Join",
+        "        Index Only Scan(games_time_control_ready) on .games",
+        "        Hash",
+        "          Bitmap Heap Scan on .move_tokens_all",
+        "            Bitmap Index Scan(all_gin)"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 13.2,
+       "shared_hit": 11104,
+       "shared_read": 5718,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Index Scan(game_player_rating_order) on .game_player",
+        "        Index Scan(move_tokens_all_pkey) on .move_tokens_all",
+        "      Index Scan(game_player_pkey) on .game_player",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "case": "11. O-O + rating 2500+, top rated",
+    "reference": {
+     "mongo_ids": 50897,
+     "total": 679
+    },
+    "agree": {
+     "V2": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     },
+     "V1": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     }
+    },
+    "V2": {
+     "live_count": {
+      "ms": 118.1,
+      "cold_ms": 131.7,
+      "n": 679
+     },
+     "exact_total": {
+      "ms": 125.2,
+      "cold_ms": 122.6,
+      "n": 679
+     },
+     "page_rule2": {
+      "ms": 44.0,
+      "cold_ms": 105.3,
+      "ids": [
+       "3CEhX77V",
+       "jQ7NQ3y5",
+       "dorv2y7W",
+       "3aNCzdh6",
+       "bZPVBocT",
+       "NuqOMrXZ",
+       "Mf7YjJe5",
+       "6j0PosiS"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 254.9,
+      "cold_ms": 259.6,
+      "ids": [
+       "3CEhX77V",
+       "jQ7NQ3y5",
+       "dorv2y7W",
+       "3aNCzdh6",
+       "bZPVBocT",
+       "NuqOMrXZ",
+       "Mf7YjJe5",
+       "6j0PosiS"
+      ]
+     },
+     "page_planner": {
+      "ms": 24.2,
+      "cold_ms": 35.2,
+      "ids": [
+       "3CEhX77V",
+       "jQ7NQ3y5",
+       "dorv2y7W",
+       "3aNCzdh6",
+       "bZPVBocT",
+       "NuqOMrXZ",
+       "Mf7YjJe5",
+       "6j0PosiS"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 41.5,
+       "cold_ms": 39.8,
+       "ids": [
+        "987ucmFh",
+        "GmXKaqmI",
+        "vHoMdzR0",
+        "byck2cQ0",
+        "pLvcnmSn",
+        "ZC4V68Ra",
+        "1i8AA6Dx",
+        "GulBEiD7"
+       ],
+       "method": "planner"
+      },
+      "page_gin": {
+       "ms": 241.5,
+       "cold_ms": 246.7,
+       "ids": [
+        "987ucmFh",
+        "GmXKaqmI",
+        "vHoMdzR0",
+        "byck2cQ0",
+        "pLvcnmSn",
+        "ZC4V68Ra",
+        "1i8AA6Dx",
+        "GulBEiD7"
+       ]
+      },
+      "page_planner": {
+       "ms": 25.8,
+       "cold_ms": 35.6,
+       "ids": [
+        "987ucmFh",
+        "GmXKaqmI",
+        "vHoMdzR0",
+        "byck2cQ0",
+        "pLvcnmSn",
+        "ZC4V68Ra",
+        "1i8AA6Dx",
+        "GulBEiD7"
+       ]
+      }
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 126.1,
+       "shared_hit": 383409,
+       "shared_read": 78238,
+       "exact_heap_blocks": 9727,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Hash Join",
+        "          Seq Scan on .games",
+        "          Hash",
+        "            Bitmap Heap Scan on .move_tokens_late",
+        "              Bitmap Index Scan(late_gin)",
+        "        Nested Loop",
+        "          Index Scan(game_player_pkey) on .game_player",
+        "          Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 37.0,
+       "shared_hit": 44796,
+       "shared_read": 15601,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Gather Merge",
+        "          Nested Loop",
+        "            Index Scan(game_player_rating_order) on .game_player",
+        "            Index Scan(move_tokens_late_pkey) on .move_tokens_late",
+        "        Index Scan(game_player_pkey) on .game_player",
+        "      Index Scan(games_pkey) on .games",
+        "    Nested Loop",
+        "      Index Scan(game_player_pkey) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 131.7,
+      "cold_ms": 156.1,
+      "n": 679
+     },
+     "exact_total": {
+      "ms": 135.4,
+      "cold_ms": 132.7,
+      "n": 679
+     },
+     "page_rule2": {
+      "ms": 47.4,
+      "cold_ms": 141.8,
+      "ids": [
+       "3CEhX77V",
+       "jQ7NQ3y5",
+       "dorv2y7W",
+       "3aNCzdh6",
+       "bZPVBocT",
+       "NuqOMrXZ",
+       "Mf7YjJe5",
+       "6j0PosiS"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 268.8,
+      "cold_ms": 272.1,
+      "ids": [
+       "3CEhX77V",
+       "jQ7NQ3y5",
+       "dorv2y7W",
+       "3aNCzdh6",
+       "bZPVBocT",
+       "NuqOMrXZ",
+       "Mf7YjJe5",
+       "6j0PosiS"
+      ]
+     },
+     "page_planner": {
+      "ms": 28.0,
+      "cold_ms": 41.9,
+      "ids": [
+       "3CEhX77V",
+       "jQ7NQ3y5",
+       "dorv2y7W",
+       "3aNCzdh6",
+       "bZPVBocT",
+       "NuqOMrXZ",
+       "Mf7YjJe5",
+       "6j0PosiS"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 45.1,
+       "cold_ms": 48.0,
+       "ids": [
+        "987ucmFh",
+        "GmXKaqmI",
+        "vHoMdzR0",
+        "byck2cQ0",
+        "pLvcnmSn",
+        "ZC4V68Ra",
+        "1i8AA6Dx",
+        "GulBEiD7"
+       ],
+       "method": "planner"
+      },
+      "page_gin": {
+       "ms": 249.5,
+       "cold_ms": 260.6,
+       "ids": [
+        "987ucmFh",
+        "GmXKaqmI",
+        "vHoMdzR0",
+        "byck2cQ0",
+        "pLvcnmSn",
+        "ZC4V68Ra",
+        "1i8AA6Dx",
+        "GulBEiD7"
+       ]
+      },
+      "page_planner": {
+       "ms": 25.3,
+       "cold_ms": 36.8,
+       "ids": [
+        "987ucmFh",
+        "GmXKaqmI",
+        "vHoMdzR0",
+        "byck2cQ0",
+        "pLvcnmSn",
+        "ZC4V68Ra",
+        "1i8AA6Dx",
+        "GulBEiD7"
+       ]
+      }
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 158.2,
+       "shared_hit": 382853,
+       "shared_read": 83077,
+       "exact_heap_blocks": 11250,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Hash Join",
+        "          Seq Scan on .games",
+        "          Hash",
+        "            Bitmap Heap Scan on .move_tokens_all",
+        "              Bitmap Index Scan(all_gin)",
+        "        Nested Loop",
+        "          Index Scan(game_player_pkey) on .game_player",
+        "          Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 35.6,
+       "shared_hit": 44119,
+       "shared_read": 15949,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Gather Merge",
+        "          Nested Loop",
+        "            Index Scan(game_player_rating_order) on .game_player",
+        "            Index Scan(move_tokens_all_pkey) on .move_tokens_all",
+        "        Index Scan(game_player_pkey) on .game_player",
+        "      Index Scan(games_pkey) on .games",
+        "    Nested Loop",
+        "      Index Scan(game_player_pkey) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "case": "11. O-O + player maia1, newest",
+    "reference": {
+     "mongo_ids": 50897,
+     "total": 11
+    },
+    "agree": {
+     "V2": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     },
+     "V1": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     }
+    },
+    "V2": {
+     "live_count": {
+      "ms": 0.5,
+      "cold_ms": 10.9,
+      "n": 11
+     },
+     "exact_total": {
+      "ms": 0.6,
+      "cold_ms": 0.6,
+      "n": 11
+     },
+     "page_rule2": {
+      "ms": 6.1,
+      "cold_ms": 16.9,
+      "ids": [
+       "BO1w7HNx",
+       "HmRUOzyi",
+       "t7sf9uRe",
+       "iKjm6b9h",
+       "cUNIGK9u",
+       "7WNcqI92",
+       "IS0qkWUy",
+       "61KY2AbJ"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 275.9,
+      "cold_ms": 281.8,
+      "ids": [
+       "BO1w7HNx",
+       "HmRUOzyi",
+       "t7sf9uRe",
+       "iKjm6b9h",
+       "cUNIGK9u",
+       "7WNcqI92",
+       "IS0qkWUy",
+       "61KY2AbJ"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.6,
+      "cold_ms": 1.8,
+      "ids": [
+       "BO1w7HNx",
+       "HmRUOzyi",
+       "t7sf9uRe",
+       "iKjm6b9h",
+       "cUNIGK9u",
+       "7WNcqI92",
+       "IS0qkWUy",
+       "61KY2AbJ"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 6.6,
+       "cold_ms": 10.9,
+       "ids": [
+        "BrFTYjHI",
+        "6WeGC98Y",
+        "quA8UodY"
+       ],
+       "method": "planner"
+      },
+      "page_gin": {
+       "ms": 195.2,
+       "cold_ms": 192.4,
+       "ids": [
+        "BrFTYjHI",
+        "6WeGC98Y",
+        "quA8UodY"
+       ]
+      },
+      "page_planner": {
+       "ms": 0.9,
+       "cold_ms": 2.4,
+       "ids": [
+        "BrFTYjHI",
+        "6WeGC98Y",
+        "quA8UodY"
+       ]
+      }
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 0.5,
+       "shared_hit": 762,
+       "shared_read": 153,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Aggregate",
+        "        Index Only Scan(game_player_history) on .game_player",
+        "      Index Scan(move_tokens_late_pkey) on .move_tokens_late",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.3,
+       "shared_hit": 915,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Sort",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Aggregate",
+        "          Index Only Scan(game_player_history) on .game_player",
+        "        Index Scan(move_tokens_late_pkey) on .move_tokens_late",
+        "      Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 0.5,
+      "cold_ms": 9.7,
+      "n": 11
+     },
+     "exact_total": {
+      "ms": 0.5,
+      "cold_ms": 0.5,
+      "n": 11
+     },
+     "page_rule2": {
+      "ms": 6.9,
+      "cold_ms": 28.9,
+      "ids": [
+       "BO1w7HNx",
+       "HmRUOzyi",
+       "t7sf9uRe",
+       "iKjm6b9h",
+       "cUNIGK9u",
+       "7WNcqI92",
+       "IS0qkWUy",
+       "61KY2AbJ"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 281.1,
+      "cold_ms": 303.0,
+      "ids": [
+       "BO1w7HNx",
+       "HmRUOzyi",
+       "t7sf9uRe",
+       "iKjm6b9h",
+       "cUNIGK9u",
+       "7WNcqI92",
+       "IS0qkWUy",
+       "61KY2AbJ"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.6,
+      "cold_ms": 1.8,
+      "ids": [
+       "BO1w7HNx",
+       "HmRUOzyi",
+       "t7sf9uRe",
+       "iKjm6b9h",
+       "cUNIGK9u",
+       "7WNcqI92",
+       "IS0qkWUy",
+       "61KY2AbJ"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 7.2,
+       "cold_ms": 12.6,
+       "ids": [
+        "BrFTYjHI",
+        "6WeGC98Y",
+        "quA8UodY"
+       ],
+       "method": "planner"
+      },
+      "page_gin": {
+       "ms": 203.1,
+       "cold_ms": 197.6,
+       "ids": [
+        "BrFTYjHI",
+        "6WeGC98Y",
+        "quA8UodY"
+       ]
+      },
+      "page_planner": {
+       "ms": 1.0,
+       "cold_ms": 2.4,
+       "ids": [
+        "BrFTYjHI",
+        "6WeGC98Y",
+        "quA8UodY"
+       ]
+      }
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 0.5,
+       "shared_hit": 737,
+       "shared_read": 178,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Nested Loop",
+        "    Nested Loop",
+        "      Aggregate",
+        "        Index Only Scan(game_player_history) on .game_player",
+        "      Index Scan(move_tokens_all_pkey) on .move_tokens_all",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.4,
+       "shared_hit": 915,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Sort",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Aggregate",
+        "          Index Only Scan(game_player_history) on .game_player",
+        "        Index Scan(move_tokens_all_pkey) on .move_tokens_all",
+        "      Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "case": "11. h3, newest",
+    "reference": {
+     "mongo_ids": 19817,
+     "total": 19817
+    },
+    "agree": {
+     "V2": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     },
+     "V1": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     }
+    },
+    "V2": {
+     "live_count": {
+      "ms": 23.7,
+      "cold_ms": 57.5,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 37.4,
+      "cold_ms": 36.8,
+      "n": 19817
+     },
+     "page_rule2": {
+      "ms": 59.2,
+      "cold_ms": 53.4,
+      "ids": [
+       "NTcQ1xff",
+       "sUkeEPcK",
+       "54kWYfvl",
+       "u9YDglO5",
+       "XlXGoGhz",
+       "QUjomRdT",
+       "FIXw6Z2q",
+       "cHIpVJuW"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 59.0,
+      "cold_ms": 58.9,
+      "ids": [
+       "NTcQ1xff",
+       "sUkeEPcK",
+       "54kWYfvl",
+       "u9YDglO5",
+       "XlXGoGhz",
+       "QUjomRdT",
+       "FIXw6Z2q",
+       "cHIpVJuW"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.6,
+      "cold_ms": 11.0,
+      "ids": [
+       "NTcQ1xff",
+       "sUkeEPcK",
+       "54kWYfvl",
+       "u9YDglO5",
+       "XlXGoGhz",
+       "QUjomRdT",
+       "FIXw6Z2q",
+       "cHIpVJuW"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 59.0,
+       "cold_ms": 59.4,
+       "ids": [
+        "d1yY6DUV",
+        "lJq1k20K",
+        "Bhvrn1Eu",
+        "4YPV9tEE",
+        "dRmugauj",
+        "Xbqu5WXj",
+        "Fk9ysI7B",
+        "K3VmzpSI"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 58.8,
+       "cold_ms": 59.3,
+       "ids": [
+        "d1yY6DUV",
+        "lJq1k20K",
+        "Bhvrn1Eu",
+        "4YPV9tEE",
+        "dRmugauj",
+        "Xbqu5WXj",
+        "Fk9ysI7B",
+        "K3VmzpSI"
+       ]
+      },
+      "page_planner": {
+       "ms": 0.8,
+       "cold_ms": 11.7,
+       "ids": [
+        "d1yY6DUV",
+        "lJq1k20K",
+        "Bhvrn1Eu",
+        "4YPV9tEE",
+        "dRmugauj",
+        "Xbqu5WXj",
+        "Fk9ysI7B",
+        "K3VmzpSI"
+       ]
+      }
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 53.4,
+       "shared_hit": 1389,
+       "shared_read": 42549,
+       "exact_heap_blocks": 6072,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Hash Join",
+        "        Seq Scan on .games",
+        "        Hash",
+        "          Bitmap Heap Scan on .move_tokens_late",
+        "            Bitmap Index Scan(late_gin)"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 46.8,
+       "shared_hit": 26499,
+       "shared_read": 19443,
+       "exact_heap_blocks": 14787,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_late",
+        "    Bitmap Index Scan(late_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 30.9,
+      "cold_ms": 94.8,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 44.6,
+      "cold_ms": 43.7,
+      "n": 19817
+     },
+     "page_rule2": {
+      "ms": 68.5,
+      "cold_ms": 58.7,
+      "ids": [
+       "NTcQ1xff",
+       "sUkeEPcK",
+       "54kWYfvl",
+       "u9YDglO5",
+       "XlXGoGhz",
+       "QUjomRdT",
+       "FIXw6Z2q",
+       "cHIpVJuW"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 68.7,
+      "cold_ms": 76.3,
+      "ids": [
+       "NTcQ1xff",
+       "sUkeEPcK",
+       "54kWYfvl",
+       "u9YDglO5",
+       "XlXGoGhz",
+       "QUjomRdT",
+       "FIXw6Z2q",
+       "cHIpVJuW"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.7,
+      "cold_ms": 10.4,
+      "ids": [
+       "NTcQ1xff",
+       "sUkeEPcK",
+       "54kWYfvl",
+       "u9YDglO5",
+       "XlXGoGhz",
+       "QUjomRdT",
+       "FIXw6Z2q",
+       "cHIpVJuW"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 67.9,
+       "cold_ms": 69.1,
+       "ids": [
+        "d1yY6DUV",
+        "lJq1k20K",
+        "Bhvrn1Eu",
+        "4YPV9tEE",
+        "dRmugauj",
+        "Xbqu5WXj",
+        "Fk9ysI7B",
+        "K3VmzpSI"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 67.6,
+       "cold_ms": 76.9,
+       "ids": [
+        "d1yY6DUV",
+        "lJq1k20K",
+        "Bhvrn1Eu",
+        "4YPV9tEE",
+        "dRmugauj",
+        "Xbqu5WXj",
+        "Fk9ysI7B",
+        "K3VmzpSI"
+       ]
+      },
+      "page_planner": {
+       "ms": 0.7,
+       "cold_ms": 10.6,
+       "ids": [
+        "d1yY6DUV",
+        "lJq1k20K",
+        "Bhvrn1Eu",
+        "4YPV9tEE",
+        "dRmugauj",
+        "Xbqu5WXj",
+        "Fk9ysI7B",
+        "K3VmzpSI"
+       ]
+      }
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 55.7,
+       "shared_hit": 1032,
+       "shared_read": 43987,
+       "exact_heap_blocks": 6179,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Hash Join",
+        "        Seq Scan on .games",
+        "        Hash",
+        "          Bitmap Heap Scan on .move_tokens_all",
+        "            Bitmap Index Scan(all_gin)"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 50.1,
+       "shared_hit": 27604,
+       "shared_read": 19419,
+       "exact_heap_blocks": 15868,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "case": "20. Rxe8, newest",
+    "reference": {
+     "mongo_ids": 2177,
+     "total": 2177
+    },
+    "agree": {
+     "V2": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     },
+     "V1": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     }
+    },
+    "V2": {
+     "live_count": {
+      "ms": 7.6,
+      "cold_ms": 18.6,
+      "n": 2177
+     },
+     "exact_total": {
+      "ms": 5.4,
+      "cold_ms": 5.8,
+      "n": 2177
+     },
+     "page_rule2": {
+      "ms": 5.4,
+      "cold_ms": 5.9,
+      "ids": [
+       "pFWXRCUI",
+       "7ycu9FOz",
+       "SDSFpVdn",
+       "cuzCJT86",
+       "o5iDtvYF",
+       "n1S34Klp",
+       "lVnuBu3U",
+       "KFzCvTPc"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 5.3,
+      "cold_ms": 5.3,
+      "ids": [
+       "pFWXRCUI",
+       "7ycu9FOz",
+       "SDSFpVdn",
+       "cuzCJT86",
+       "o5iDtvYF",
+       "n1S34Klp",
+       "lVnuBu3U",
+       "KFzCvTPc"
+      ]
+     },
+     "page_planner": {
+      "ms": 11.1,
+      "cold_ms": 45.3,
+      "ids": [
+       "pFWXRCUI",
+       "7ycu9FOz",
+       "SDSFpVdn",
+       "cuzCJT86",
+       "o5iDtvYF",
+       "n1S34Klp",
+       "lVnuBu3U",
+       "KFzCvTPc"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 3.4,
+       "cold_ms": 5.1,
+       "ids": [
+        "s9XR5cvb",
+        "ctaWGTQg",
+        "USllXma9",
+        "hmZA38Jv",
+        "AaA9sk2w",
+        "ruplpiQi",
+        "ppvVSlFn",
+        "y5qGGXQR"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 2.8,
+       "cold_ms": 3.0,
+       "ids": [
+        "s9XR5cvb",
+        "ctaWGTQg",
+        "USllXma9",
+        "hmZA38Jv",
+        "AaA9sk2w",
+        "ruplpiQi",
+        "ppvVSlFn",
+        "y5qGGXQR"
+       ]
+      },
+      "page_planner": {
+       "ms": 10.1,
+       "cold_ms": 36.8,
+       "ids": [
+        "s9XR5cvb",
+        "ctaWGTQg",
+        "USllXma9",
+        "hmZA38Jv",
+        "AaA9sk2w",
+        "ruplpiQi",
+        "ppvVSlFn",
+        "y5qGGXQR"
+       ]
+      }
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 3.5,
+       "shared_hit": 10848,
+       "shared_read": 0,
+       "exact_heap_blocks": 1596,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_late",
+        "          Bitmap Index Scan(late_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 2.3,
+       "shared_hit": 9638,
+       "shared_read": 0,
+       "exact_heap_blocks": 2108,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_late",
+        "    Bitmap Index Scan(late_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 2.8,
+      "cold_ms": 6.1,
+      "n": 2177
+     },
+     "exact_total": {
+      "ms": 2.7,
+      "cold_ms": 2.9,
+      "n": 2177
+     },
+     "page_rule2": {
+      "ms": 3.0,
+      "cold_ms": 3.2,
+      "ids": [
+       "pFWXRCUI",
+       "7ycu9FOz",
+       "SDSFpVdn",
+       "cuzCJT86",
+       "o5iDtvYF",
+       "n1S34Klp",
+       "lVnuBu3U",
+       "KFzCvTPc"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 2.9,
+      "cold_ms": 3.0,
+      "ids": [
+       "pFWXRCUI",
+       "7ycu9FOz",
+       "SDSFpVdn",
+       "cuzCJT86",
+       "o5iDtvYF",
+       "n1S34Klp",
+       "lVnuBu3U",
+       "KFzCvTPc"
+      ]
+     },
+     "page_planner": {
+      "ms": 2.8,
+      "cold_ms": 25.5,
+      "ids": [
+       "pFWXRCUI",
+       "7ycu9FOz",
+       "SDSFpVdn",
+       "cuzCJT86",
+       "o5iDtvYF",
+       "n1S34Klp",
+       "lVnuBu3U",
+       "KFzCvTPc"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 2.8,
+       "cold_ms": 3.4,
+       "ids": [
+        "s9XR5cvb",
+        "ctaWGTQg",
+        "USllXma9",
+        "hmZA38Jv",
+        "AaA9sk2w",
+        "ruplpiQi",
+        "ppvVSlFn",
+        "y5qGGXQR"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 2.8,
+       "cold_ms": 2.8,
+       "ids": [
+        "s9XR5cvb",
+        "ctaWGTQg",
+        "USllXma9",
+        "hmZA38Jv",
+        "AaA9sk2w",
+        "ruplpiQi",
+        "ppvVSlFn",
+        "y5qGGXQR"
+       ]
+      },
+      "page_planner": {
+       "ms": 4.7,
+       "cold_ms": 23.2,
+       "ids": [
+        "s9XR5cvb",
+        "ctaWGTQg",
+        "USllXma9",
+        "hmZA38Jv",
+        "AaA9sk2w",
+        "ruplpiQi",
+        "ppvVSlFn",
+        "y5qGGXQR"
+       ]
+      }
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 3.4,
+       "shared_hit": 10879,
+       "shared_read": 0,
+       "exact_heap_blocks": 1593,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_all",
+        "          Bitmap Index Scan(all_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 2.3,
+       "shared_hit": 9648,
+       "shared_read": 0,
+       "exact_heap_blocks": 2118,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "case": "20... Kf7 + bullet, top rated",
+    "reference": {
+     "mongo_ids": 3583,
+     "total": 1423
+    },
+    "agree": {
+     "V2": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     },
+     "V1": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     }
+    },
+    "V2": {
+     "live_count": {
+      "ms": 5.5,
+      "cold_ms": 22.4,
+      "n": 1423
+     },
+     "exact_total": {
+      "ms": 4.9,
+      "cold_ms": 5.2,
+      "n": 1423
+     },
+     "page_rule2": {
+      "ms": 9.7,
+      "cold_ms": 188.2,
+      "ids": [
+       "lx3mFuwr",
+       "KIGa4pev",
+       "RCacU0vK",
+       "Vm9M0ioc",
+       "KsOFF8tF",
+       "78x8rOzg",
+       "CnhXZDBr",
+       "3zRceEYL"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 8.6,
+      "cold_ms": 8.8,
+      "ids": [
+       "lx3mFuwr",
+       "KIGa4pev",
+       "RCacU0vK",
+       "Vm9M0ioc",
+       "KsOFF8tF",
+       "78x8rOzg",
+       "CnhXZDBr",
+       "3zRceEYL"
+      ]
+     },
+     "page_planner": {
+      "ms": 600.3,
+      "cold_ms": 607.2,
+      "ids": [
+       "lx3mFuwr",
+       "KIGa4pev",
+       "RCacU0vK",
+       "Vm9M0ioc",
+       "KsOFF8tF",
+       "78x8rOzg",
+       "CnhXZDBr",
+       "3zRceEYL"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 9.7,
+       "cold_ms": 14.3,
+       "ids": [
+        "QqBU0NVD",
+        "0Zx2uQ2y",
+        "UkT4ozn5",
+        "djoiMBDc",
+        "XU6k3iUY",
+        "dz60ThNm",
+        "RSobZBcT",
+        "RH7Z6s2j"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 8.9,
+       "cold_ms": 9.1,
+       "ids": [
+        "QqBU0NVD",
+        "0Zx2uQ2y",
+        "UkT4ozn5",
+        "djoiMBDc",
+        "XU6k3iUY",
+        "dz60ThNm",
+        "RSobZBcT",
+        "RH7Z6s2j"
+       ]
+      },
+      "page_planner": {
+       "ms": 603.7,
+       "cold_ms": 546.7,
+       "ids": [
+        "QqBU0NVD",
+        "0Zx2uQ2y",
+        "UkT4ozn5",
+        "djoiMBDc",
+        "XU6k3iUY",
+        "dz60ThNm",
+        "RSobZBcT",
+        "RH7Z6s2j"
+       ]
+      }
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 5.9,
+       "shared_hit": 17733,
+       "shared_read": 62,
+       "exact_heap_blocks": 2674,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_late",
+        "          Bitmap Index Scan(late_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 10.7,
+       "shared_hit": 30525,
+       "shared_read": 1385,
+       "exact_heap_blocks": 3412,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_late",
+        "    Bitmap Index Scan(late_gin)",
+        "  Sort",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Index Scan(games_pkey) on .games",
+        "        Index Scan(game_player_game_id_player_id_key) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 5.0,
+      "cold_ms": 14.7,
+      "n": 1423
+     },
+     "exact_total": {
+      "ms": 4.5,
+      "cold_ms": 4.7,
+      "n": 1423
+     },
+     "page_rule2": {
+      "ms": 9.5,
+      "cold_ms": 13.9,
+      "ids": [
+       "lx3mFuwr",
+       "KIGa4pev",
+       "RCacU0vK",
+       "Vm9M0ioc",
+       "KsOFF8tF",
+       "78x8rOzg",
+       "CnhXZDBr",
+       "3zRceEYL"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 9.2,
+      "cold_ms": 9.3,
+      "ids": [
+       "lx3mFuwr",
+       "KIGa4pev",
+       "RCacU0vK",
+       "Vm9M0ioc",
+       "KsOFF8tF",
+       "78x8rOzg",
+       "CnhXZDBr",
+       "3zRceEYL"
+      ]
+     },
+     "page_planner": {
+      "ms": 600.3,
+      "cold_ms": 601.6,
+      "ids": [
+       "lx3mFuwr",
+       "KIGa4pev",
+       "RCacU0vK",
+       "Vm9M0ioc",
+       "KsOFF8tF",
+       "78x8rOzg",
+       "CnhXZDBr",
+       "3zRceEYL"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 10.1,
+       "cold_ms": 14.7,
+       "ids": [
+        "QqBU0NVD",
+        "0Zx2uQ2y",
+        "UkT4ozn5",
+        "djoiMBDc",
+        "XU6k3iUY",
+        "dz60ThNm",
+        "RSobZBcT",
+        "RH7Z6s2j"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 9.1,
+       "cold_ms": 9.2,
+       "ids": [
+        "QqBU0NVD",
+        "0Zx2uQ2y",
+        "UkT4ozn5",
+        "djoiMBDc",
+        "XU6k3iUY",
+        "dz60ThNm",
+        "RSobZBcT",
+        "RH7Z6s2j"
+       ]
+      },
+      "page_planner": {
+       "ms": 604.2,
+       "cold_ms": 552.0,
+       "ids": [
+        "QqBU0NVD",
+        "0Zx2uQ2y",
+        "UkT4ozn5",
+        "djoiMBDc",
+        "XU6k3iUY",
+        "dz60ThNm",
+        "RSobZBcT",
+        "RH7Z6s2j"
+       ]
+      }
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 5.7,
+       "shared_hit": 17805,
+       "shared_read": 56,
+       "exact_heap_blocks": 2331,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_all",
+        "          Bitmap Index Scan(all_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 11.1,
+       "shared_hit": 30567,
+       "shared_read": 1385,
+       "exact_heap_blocks": 3454,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Index Scan(games_pkey) on .games",
+        "        Index Scan(game_player_game_id_player_id_key) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "case": "30. Kf2, newest",
+    "reference": {
+     "mongo_ids": 6354,
+     "total": 6354
+    },
+    "agree": {
+     "V2": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     },
+     "V1": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     }
+    },
+    "V2": {
+     "live_count": {
+      "ms": 9.3,
+      "cold_ms": 27.4,
+      "n": 6354
+     },
+     "exact_total": {
+      "ms": 7.9,
+      "cold_ms": 8.3,
+      "n": 6354
+     },
+     "page_rule2": {
+      "ms": 8.1,
+      "cold_ms": 9.9,
+      "ids": [
+       "5qAiwXzc",
+       "5vS1mGgy",
+       "sTLksBVV",
+       "H1R0C1qq",
+       "OvLBTKsi",
+       "dF7pJ4HP",
+       "2x9OSO2L",
+       "DCUsbsLO"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 7.9,
+      "cold_ms": 7.9,
+      "ids": [
+       "5qAiwXzc",
+       "5vS1mGgy",
+       "sTLksBVV",
+       "H1R0C1qq",
+       "OvLBTKsi",
+       "dF7pJ4HP",
+       "2x9OSO2L",
+       "DCUsbsLO"
+      ]
+     },
+     "page_planner": {
+      "ms": 1.2,
+      "cold_ms": 2.9,
+      "ids": [
+       "5qAiwXzc",
+       "5vS1mGgy",
+       "sTLksBVV",
+       "H1R0C1qq",
+       "OvLBTKsi",
+       "dF7pJ4HP",
+       "2x9OSO2L",
+       "DCUsbsLO"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 8.0,
+       "cold_ms": 9.1,
+       "ids": [
+        "6NMrIXH8",
+        "KBGOnkdE",
+        "EEk3rfZ7",
+        "DsbDOghh",
+        "JpalNlPx",
+        "0XCndhmr",
+        "ftOMUqEb",
+        "FG98OJyF"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 8.0,
+       "cold_ms": 7.8,
+       "ids": [
+        "6NMrIXH8",
+        "KBGOnkdE",
+        "EEk3rfZ7",
+        "DsbDOghh",
+        "JpalNlPx",
+        "0XCndhmr",
+        "ftOMUqEb",
+        "FG98OJyF"
+       ]
+      },
+      "page_planner": {
+       "ms": 1.4,
+       "cold_ms": 3.3,
+       "ids": [
+        "6NMrIXH8",
+        "KBGOnkdE",
+        "EEk3rfZ7",
+        "DsbDOghh",
+        "JpalNlPx",
+        "0XCndhmr",
+        "ftOMUqEb",
+        "FG98OJyF"
+       ]
+      }
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 9.5,
+       "shared_hit": 29666,
+       "shared_read": 1633,
+       "exact_heap_blocks": 3958,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_late",
+        "          Bitmap Index Scan(late_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 8.8,
+       "shared_hit": 22543,
+       "shared_read": 519,
+       "exact_heap_blocks": 5794,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_late",
+        "    Bitmap Index Scan(late_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 6.7,
+      "cold_ms": 15.7,
+      "n": 6354
+     },
+     "exact_total": {
+      "ms": 6.3,
+      "cold_ms": 6.3,
+      "n": 6354
+     },
+     "page_rule2": {
+      "ms": 8.2,
+      "cold_ms": 9.2,
+      "ids": [
+       "5qAiwXzc",
+       "5vS1mGgy",
+       "sTLksBVV",
+       "H1R0C1qq",
+       "OvLBTKsi",
+       "dF7pJ4HP",
+       "2x9OSO2L",
+       "DCUsbsLO"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 8.0,
+      "cold_ms": 8.3,
+      "ids": [
+       "5qAiwXzc",
+       "5vS1mGgy",
+       "sTLksBVV",
+       "H1R0C1qq",
+       "OvLBTKsi",
+       "dF7pJ4HP",
+       "2x9OSO2L",
+       "DCUsbsLO"
+      ]
+     },
+     "page_planner": {
+      "ms": 2.1,
+      "cold_ms": 3.1,
+      "ids": [
+       "5qAiwXzc",
+       "5vS1mGgy",
+       "sTLksBVV",
+       "H1R0C1qq",
+       "OvLBTKsi",
+       "dF7pJ4HP",
+       "2x9OSO2L",
+       "DCUsbsLO"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 8.8,
+       "cold_ms": 9.7,
+       "ids": [
+        "6NMrIXH8",
+        "KBGOnkdE",
+        "EEk3rfZ7",
+        "DsbDOghh",
+        "JpalNlPx",
+        "0XCndhmr",
+        "ftOMUqEb",
+        "FG98OJyF"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 8.0,
+       "cold_ms": 9.1,
+       "ids": [
+        "6NMrIXH8",
+        "KBGOnkdE",
+        "EEk3rfZ7",
+        "DsbDOghh",
+        "JpalNlPx",
+        "0XCndhmr",
+        "ftOMUqEb",
+        "FG98OJyF"
+       ]
+      },
+      "page_planner": {
+       "ms": 1.6,
+       "cold_ms": 3.2,
+       "ids": [
+        "6NMrIXH8",
+        "KBGOnkdE",
+        "EEk3rfZ7",
+        "DsbDOghh",
+        "JpalNlPx",
+        "0XCndhmr",
+        "ftOMUqEb",
+        "FG98OJyF"
+       ]
+      }
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 12.4,
+       "shared_hit": 25290,
+       "shared_read": 6145,
+       "exact_heap_blocks": 3502,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_all",
+        "          Bitmap Index Scan(all_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 9.0,
+       "shared_hit": 22791,
+       "shared_read": 407,
+       "exact_heap_blocks": 5930,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "case": "40. Kg2, newest",
+    "reference": {
+     "mongo_ids": 4538,
+     "total": 4538
+    },
+    "agree": {
+     "V2": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     },
+     "V1": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     }
+    },
+    "V2": {
+     "live_count": {
+      "ms": 8.9,
+      "cold_ms": 29.4,
+      "n": 4538
+     },
+     "exact_total": {
+      "ms": 6.4,
+      "cold_ms": 7.4,
+      "n": 4538
+     },
+     "page_rule2": {
+      "ms": 7.5,
+      "cold_ms": 8.0,
+      "ids": [
+       "NmvafXka",
+       "vaOhu9Kl",
+       "xL5uEgix",
+       "CXVfkezX",
+       "sDASqW5O",
+       "XAWYIrB3",
+       "qDPt43d8",
+       "cv5rW628"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 6.3,
+      "cold_ms": 7.1,
+      "ids": [
+       "NmvafXka",
+       "vaOhu9Kl",
+       "xL5uEgix",
+       "CXVfkezX",
+       "sDASqW5O",
+       "XAWYIrB3",
+       "qDPt43d8",
+       "cv5rW628"
+      ]
+     },
+     "page_planner": {
+      "ms": 7.7,
+      "cold_ms": 14.8,
+      "ids": [
+       "NmvafXka",
+       "vaOhu9Kl",
+       "xL5uEgix",
+       "CXVfkezX",
+       "sDASqW5O",
+       "XAWYIrB3",
+       "qDPt43d8",
+       "cv5rW628"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 6.8,
+       "cold_ms": 8.7,
+       "ids": [
+        "0mDXOWMd",
+        "fy38wVVD",
+        "xtNSOxgd",
+        "WTljo9KC",
+        "acvfIat1",
+        "cHcN1x2U",
+        "5hbWCbTW",
+        "ACEoKPqb"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 7.0,
+       "cold_ms": 7.1,
+       "ids": [
+        "0mDXOWMd",
+        "fy38wVVD",
+        "xtNSOxgd",
+        "WTljo9KC",
+        "acvfIat1",
+        "cHcN1x2U",
+        "5hbWCbTW",
+        "ACEoKPqb"
+       ]
+      },
+      "page_planner": {
+       "ms": 5.9,
+       "cold_ms": 9.8,
+       "ids": [
+        "0mDXOWMd",
+        "fy38wVVD",
+        "xtNSOxgd",
+        "WTljo9KC",
+        "acvfIat1",
+        "cHcN1x2U",
+        "5hbWCbTW",
+        "ACEoKPqb"
+       ]
+      }
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 6.4,
+       "shared_hit": 22451,
+       "shared_read": 0,
+       "exact_heap_blocks": 2953,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_late",
+        "          Bitmap Index Scan(late_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 5.1,
+       "shared_hit": 17887,
+       "shared_read": 0,
+       "exact_heap_blocks": 4251,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_late",
+        "    Bitmap Index Scan(late_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 5.3,
+      "cold_ms": 12.1,
+      "n": 4538
+     },
+     "exact_total": {
+      "ms": 5.0,
+      "cold_ms": 5.1,
+      "n": 4538
+     },
+     "page_rule2": {
+      "ms": 6.0,
+      "cold_ms": 6.3,
+      "ids": [
+       "NmvafXka",
+       "vaOhu9Kl",
+       "xL5uEgix",
+       "CXVfkezX",
+       "sDASqW5O",
+       "XAWYIrB3",
+       "qDPt43d8",
+       "cv5rW628"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 5.9,
+      "cold_ms": 6.1,
+      "ids": [
+       "NmvafXka",
+       "vaOhu9Kl",
+       "xL5uEgix",
+       "CXVfkezX",
+       "sDASqW5O",
+       "XAWYIrB3",
+       "qDPt43d8",
+       "cv5rW628"
+      ]
+     },
+     "page_planner": {
+      "ms": 3.8,
+      "cold_ms": 7.8,
+      "ids": [
+       "NmvafXka",
+       "vaOhu9Kl",
+       "xL5uEgix",
+       "CXVfkezX",
+       "sDASqW5O",
+       "XAWYIrB3",
+       "qDPt43d8",
+       "cv5rW628"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 5.8,
+       "cold_ms": 6.9,
+       "ids": [
+        "0mDXOWMd",
+        "fy38wVVD",
+        "xtNSOxgd",
+        "WTljo9KC",
+        "acvfIat1",
+        "cHcN1x2U",
+        "5hbWCbTW",
+        "ACEoKPqb"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 5.8,
+       "cold_ms": 5.8,
+       "ids": [
+        "0mDXOWMd",
+        "fy38wVVD",
+        "xtNSOxgd",
+        "WTljo9KC",
+        "acvfIat1",
+        "cHcN1x2U",
+        "5hbWCbTW",
+        "ACEoKPqb"
+       ]
+      },
+      "page_planner": {
+       "ms": 2.9,
+       "cold_ms": 5.1,
+       "ids": [
+        "0mDXOWMd",
+        "fy38wVVD",
+        "xtNSOxgd",
+        "WTljo9KC",
+        "acvfIat1",
+        "cHcN1x2U",
+        "5hbWCbTW",
+        "ACEoKPqb"
+       ]
+      }
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 4.9,
+       "shared_hit": 22546,
+       "shared_read": 0,
+       "exact_heap_blocks": 2898,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_all",
+        "          Bitmap Index Scan(all_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 4.9,
+       "shared_hit": 17961,
+       "shared_read": 0,
+       "exact_heap_blocks": 4325,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "case": "150. Kf2 (beyond every game), newest",
+    "reference": {
+     "mongo_ids": 0,
+     "total": 0
+    },
+    "agree": {
+     "V2": {
+      "total": true,
+      "page1": true,
+      "page2": null
+     },
+     "V1": {
+      "total": true,
+      "page1": true,
+      "page2": null
+     }
+    },
+    "V2": {
+     "live_count": {
+      "ms": 1.8,
+      "cold_ms": 2.0,
+      "n": 0
+     },
+     "exact_total": {
+      "ms": 1.6,
+      "cold_ms": 1.7,
+      "n": 0
+     },
+     "page_rule2": {
+      "ms": 0.5,
+      "cold_ms": 0.8,
+      "ids": [],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 0.5,
+      "cold_ms": 0.6,
+      "ids": []
+     },
+     "page_planner": {
+      "ms": 450.2,
+      "cold_ms": 611.8,
+      "ids": []
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 2.8,
+       "shared_hit": 18,
+       "shared_read": 6,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_late",
+        "          Bitmap Index Scan(late_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.0,
+       "shared_hit": 4,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_late",
+        "    Bitmap Index Scan(late_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      },
+      {
+       "exec_ms": 0.0,
+       "shared_hit": 4,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_late",
+        "    Bitmap Index Scan(late_gin)",
+        "  Sort",
+        "    Index Only Scan(games_date_page) on .games"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 2.1,
+      "cold_ms": 2.1,
+      "n": 0
+     },
+     "exact_total": {
+      "ms": 2.1,
+      "cold_ms": 2.2,
+      "n": 0
+     },
+     "page_rule2": {
+      "ms": 0.6,
+      "cold_ms": 0.7,
+      "ids": [],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 0.6,
+      "cold_ms": 0.6,
+      "ids": []
+     },
+     "page_planner": {
+      "ms": 1021.3,
+      "cold_ms": 1169.1,
+      "ids": []
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 3.1,
+       "shared_hit": 38,
+       "shared_read": 6,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Bitmap Heap Scan on .move_tokens_all",
+        "          Bitmap Index Scan(all_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 0.0,
+       "shared_hit": 4,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      },
+      {
+       "exec_ms": 0.0,
+       "shared_hit": 4,
+       "shared_read": 0,
+       "exact_heap_blocks": 0,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Index Only Scan(games_date_page) on .games"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "case": "line e4 c5 + 15. h3, newest",
+    "reference": {
+     "mongo_ids": 1106,
+     "total": 1106
+    },
+    "agree": {
+     "V2": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     },
+     "V1": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     }
+    },
+    "V2": {
+     "live_count": {
+      "ms": 32.3,
+      "cold_ms": 177.7,
+      "n": 1106
+     },
+     "exact_total": {
+      "ms": 33.4,
+      "cold_ms": 32.9,
+      "n": 1106
+     },
+     "page_rule2": {
+      "ms": 72.4,
+      "cold_ms": 394.2,
+      "ids": [
+       "wnXgPEHp",
+       "roCdvIgc",
+       "UsFstVfc",
+       "qCand79Z",
+       "W2ZlmppK",
+       "NHFekyaB",
+       "7DLxZcA6",
+       "3uOXfahD"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 72.3,
+      "cold_ms": 72.4,
+      "ids": [
+       "wnXgPEHp",
+       "roCdvIgc",
+       "UsFstVfc",
+       "qCand79Z",
+       "W2ZlmppK",
+       "NHFekyaB",
+       "7DLxZcA6",
+       "3uOXfahD"
+      ]
+     },
+     "page_planner": {
+      "ms": 40.4,
+      "cold_ms": 56.0,
+      "ids": [
+       "wnXgPEHp",
+       "roCdvIgc",
+       "UsFstVfc",
+       "qCand79Z",
+       "W2ZlmppK",
+       "NHFekyaB",
+       "7DLxZcA6",
+       "3uOXfahD"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 72.4,
+       "cold_ms": 76.2,
+       "ids": [
+        "X01C97T8",
+        "NMbodeUj",
+        "67Q6aKiu",
+        "Mtdk94pI",
+        "0lwPCVyD",
+        "myeBYIWZ",
+        "9mvKf1XQ",
+        "j0Zb8c2E"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 72.2,
+       "cold_ms": 72.2,
+       "ids": [
+        "X01C97T8",
+        "NMbodeUj",
+        "67Q6aKiu",
+        "Mtdk94pI",
+        "0lwPCVyD",
+        "myeBYIWZ",
+        "9mvKf1XQ",
+        "j0Zb8c2E"
+       ]
+      },
+      "page_planner": {
+       "ms": 42.1,
+       "cold_ms": 48.6,
+       "ids": [
+        "X01C97T8",
+        "NMbodeUj",
+        "67Q6aKiu",
+        "Mtdk94pI",
+        "0lwPCVyD",
+        "myeBYIWZ",
+        "9mvKf1XQ",
+        "j0Zb8c2E"
+       ]
+      }
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 31.9,
+       "shared_hit": 2985,
+       "shared_read": 27502,
+       "exact_heap_blocks": 10537,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Gather",
+        "    Aggregate",
+        "      Nested Loop",
+        "        Hash Join",
+        "          Bitmap Heap Scan on .move_tokens",
+        "            Bitmap Index Scan(early_gin)",
+        "          Hash",
+        "            Bitmap Heap Scan on .move_tokens_late",
+        "              Bitmap Index Scan(late_gin)",
+        "        Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 54.3,
+       "shared_hit": 47611,
+       "shared_read": 25231,
+       "exact_heap_blocks": 8775,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_late",
+        "    Bitmap Index Scan(late_gin)",
+        "  Sort",
+        "    Nested Loop",
+        "      Index Scan(games_pkey) on .games",
+        "      Index Scan(move_tokens_pkey) on .move_tokens"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 3.8,
+      "cold_ms": 16.3,
+      "n": 1106
+     },
+     "exact_total": {
+      "ms": 3.9,
+      "cold_ms": 3.8,
+      "n": 1106
+     },
+     "page_rule2": {
+      "ms": 13.0,
+      "cold_ms": 7.1,
+      "ids": [
+       "wnXgPEHp",
+       "roCdvIgc",
+       "UsFstVfc",
+       "qCand79Z",
+       "W2ZlmppK",
+       "NHFekyaB",
+       "7DLxZcA6",
+       "3uOXfahD"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 7.0,
+      "cold_ms": 12.1,
+      "ids": [
+       "wnXgPEHp",
+       "roCdvIgc",
+       "UsFstVfc",
+       "qCand79Z",
+       "W2ZlmppK",
+       "NHFekyaB",
+       "7DLxZcA6",
+       "3uOXfahD"
+      ]
+     },
+     "page_planner": {
+      "ms": 15.0,
+      "cold_ms": 21.4,
+      "ids": [
+       "wnXgPEHp",
+       "roCdvIgc",
+       "UsFstVfc",
+       "qCand79Z",
+       "W2ZlmppK",
+       "NHFekyaB",
+       "7DLxZcA6",
+       "3uOXfahD"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 7.1,
+       "cold_ms": 7.8,
+       "ids": [
+        "X01C97T8",
+        "NMbodeUj",
+        "67Q6aKiu",
+        "Mtdk94pI",
+        "0lwPCVyD",
+        "myeBYIWZ",
+        "9mvKf1XQ",
+        "j0Zb8c2E"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 6.9,
+       "cold_ms": 7.0,
+       "ids": [
+        "X01C97T8",
+        "NMbodeUj",
+        "67Q6aKiu",
+        "Mtdk94pI",
+        "0lwPCVyD",
+        "myeBYIWZ",
+        "9mvKf1XQ",
+        "j0Zb8c2E"
+       ]
+      },
+      "page_planner": {
+       "ms": 18.0,
+       "cold_ms": 21.6,
+       "ids": [
+        "X01C97T8",
+        "NMbodeUj",
+        "67Q6aKiu",
+        "Mtdk94pI",
+        "0lwPCVyD",
+        "myeBYIWZ",
+        "9mvKf1XQ",
+        "j0Zb8c2E"
+       ]
+      }
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 4.4,
+       "shared_hit": 5742,
+       "shared_read": 0,
+       "exact_heap_blocks": 1090,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Nested Loop",
+        "    Bitmap Heap Scan on .move_tokens_all",
+        "      Bitmap Index Scan(all_gin)",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 3.8,
+       "shared_hit": 5395,
+       "shared_read": 0,
+       "exact_heap_blocks": 1090,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "case": "11. O-O + 12. h3, top rated",
+    "reference": {
+     "mongo_ids": 2138,
+     "total": 2138
+    },
+    "agree": {
+     "V2": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     },
+     "V1": {
+      "total": true,
+      "page1": true,
+      "page2": true
+     }
+    },
+    "V2": {
+     "live_count": {
+      "ms": 3.2,
+      "cold_ms": 15.1,
+      "n": 2138
+     },
+     "exact_total": {
+      "ms": 2.8,
+      "cold_ms": 2.9,
+      "n": 2138
+     },
+     "page_rule2": {
+      "ms": 11.4,
+      "cold_ms": 211.4,
+      "ids": [
+       "3CEhX77V",
+       "Fp3kr78j",
+       "CYwfKGkI",
+       "qR3L9wFU",
+       "A9sO0G6q",
+       "ehSp1kkX",
+       "3QqDJHOE",
+       "PzrTg71W"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 11.8,
+      "cold_ms": 14.2,
+      "ids": [
+       "3CEhX77V",
+       "Fp3kr78j",
+       "CYwfKGkI",
+       "qR3L9wFU",
+       "A9sO0G6q",
+       "ehSp1kkX",
+       "3QqDJHOE",
+       "PzrTg71W"
+      ]
+     },
+     "page_planner": {
+      "ms": 652.1,
+      "cold_ms": 616.3,
+      "ids": [
+       "3CEhX77V",
+       "Fp3kr78j",
+       "CYwfKGkI",
+       "qR3L9wFU",
+       "A9sO0G6q",
+       "ehSp1kkX",
+       "3QqDJHOE",
+       "PzrTg71W"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 10.2,
+       "cold_ms": 47.3,
+       "ids": [
+        "nR7lbaci",
+        "8QqvbURJ",
+        "PsW3sofy",
+        "okGIgmDN",
+        "DQH25NgR",
+        "JBp1u591",
+        "i9be5wR3",
+        "kVWGkmw4"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 9.9,
+       "cold_ms": 9.6,
+       "ids": [
+        "nR7lbaci",
+        "8QqvbURJ",
+        "PsW3sofy",
+        "okGIgmDN",
+        "DQH25NgR",
+        "JBp1u591",
+        "i9be5wR3",
+        "kVWGkmw4"
+       ]
+      },
+      "page_planner": {
+       "ms": 599.6,
+       "cold_ms": 598.0,
+       "ids": [
+        "nR7lbaci",
+        "8QqvbURJ",
+        "PsW3sofy",
+        "okGIgmDN",
+        "DQH25NgR",
+        "JBp1u591",
+        "i9be5wR3",
+        "kVWGkmw4"
+       ]
+      }
+     }
+    },
+    "V2_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 4.2,
+       "shared_hit": 10647,
+       "shared_read": 17,
+       "exact_heap_blocks": 2069,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Nested Loop",
+        "    Bitmap Heap Scan on .move_tokens_late",
+        "      Bitmap Index Scan(late_gin)",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 12.7,
+       "shared_hit": 33195,
+       "shared_read": 1987,
+       "exact_heap_blocks": 2069,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_late",
+        "    Bitmap Index Scan(late_gin)",
+        "  Sort",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Index Scan(games_pkey) on .games",
+        "        Index Scan(game_player_game_id_player_id_key) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    },
+    "V1": {
+     "live_count": {
+      "ms": 3.0,
+      "cold_ms": 10.2,
+      "n": 2138
+     },
+     "exact_total": {
+      "ms": 3.0,
+      "cold_ms": 2.9,
+      "n": 2138
+     },
+     "page_rule2": {
+      "ms": 10.6,
+      "cold_ms": 11.3,
+      "ids": [
+       "3CEhX77V",
+       "Fp3kr78j",
+       "CYwfKGkI",
+       "qR3L9wFU",
+       "A9sO0G6q",
+       "ehSp1kkX",
+       "3QqDJHOE",
+       "PzrTg71W"
+      ],
+      "method": "gin"
+     },
+     "page_gin": {
+      "ms": 10.3,
+      "cold_ms": 10.5,
+      "ids": [
+       "3CEhX77V",
+       "Fp3kr78j",
+       "CYwfKGkI",
+       "qR3L9wFU",
+       "A9sO0G6q",
+       "ehSp1kkX",
+       "3QqDJHOE",
+       "PzrTg71W"
+      ]
+     },
+     "page_planner": {
+      "ms": 600.0,
+      "cold_ms": 602.7,
+      "ids": [
+       "3CEhX77V",
+       "Fp3kr78j",
+       "CYwfKGkI",
+       "qR3L9wFU",
+       "A9sO0G6q",
+       "ehSp1kkX",
+       "3QqDJHOE",
+       "PzrTg71W"
+      ]
+     },
+     "page2": {
+      "page_rule2": {
+       "ms": 11.1,
+       "cold_ms": 16.2,
+       "ids": [
+        "nR7lbaci",
+        "8QqvbURJ",
+        "PsW3sofy",
+        "okGIgmDN",
+        "DQH25NgR",
+        "JBp1u591",
+        "i9be5wR3",
+        "kVWGkmw4"
+       ],
+       "method": "gin"
+      },
+      "page_gin": {
+       "ms": 10.3,
+       "cold_ms": 10.4,
+       "ids": [
+        "nR7lbaci",
+        "8QqvbURJ",
+        "PsW3sofy",
+        "okGIgmDN",
+        "DQH25NgR",
+        "JBp1u591",
+        "i9be5wR3",
+        "kVWGkmw4"
+       ]
+      },
+      "page_planner": {
+       "ms": 601.0,
+       "cold_ms": 593.0,
+       "ids": [
+        "nR7lbaci",
+        "8QqvbURJ",
+        "PsW3sofy",
+        "okGIgmDN",
+        "DQH25NgR",
+        "JBp1u591",
+        "i9be5wR3",
+        "kVWGkmw4"
+       ]
+      }
+     }
+    },
+    "V1_plans": {
+     "exact_total": [
+      {
+       "exec_ms": 4.1,
+       "shared_hit": 10682,
+       "shared_read": 6,
+       "exact_heap_blocks": 2089,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Aggregate",
+        "  Nested Loop",
+        "    Bitmap Heap Scan on .move_tokens_all",
+        "      Bitmap Index Scan(all_gin)",
+        "    Index Scan(games_pkey) on .games"
+       ]
+      }
+     ],
+     "page_rule2": [
+      {
+       "exec_ms": 13.0,
+       "shared_hit": 33219,
+       "shared_read": 1987,
+       "exact_heap_blocks": 2089,
+       "lossy_heap_blocks": 0,
+       "nodes": [
+        "Limit",
+        "  Bitmap Heap Scan on .move_tokens_all",
+        "    Bitmap Index Scan(all_gin)",
+        "  Sort",
+        "    Nested Loop",
+        "      Nested Loop",
+        "        Index Scan(games_pkey) on .games",
+        "        Index Scan(game_player_game_id_player_id_key) on .game_player",
+        "      Index Scan(game_player_pkey) on .game_player"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "deep": [
+   {
+    "case": "page 25 of 11. O-O, newest",
+    "V2": {
+     "page_rule2": {
+      "ms": 5.9,
+      "cold_ms": 6.1,
+      "ids": [
+       "bRA68wFn",
+       "sJtFp6vF",
+       "YSkml1ni",
+       "ZqKgPkSq",
+       "iru98bMZ",
+       "ttAOe4Lj",
+       "Xy2CzA6y",
+       "LCvJIRE0"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 97.0,
+      "cold_ms": 816.1,
+      "ids": [
+       "bRA68wFn",
+       "sJtFp6vF",
+       "YSkml1ni",
+       "ZqKgPkSq",
+       "iru98bMZ",
+       "ttAOe4Lj",
+       "Xy2CzA6y",
+       "LCvJIRE0"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.5,
+      "cold_ms": 1.4,
+      "ids": [
+       "bRA68wFn",
+       "sJtFp6vF",
+       "YSkml1ni",
+       "ZqKgPkSq",
+       "iru98bMZ",
+       "ttAOe4Lj",
+       "Xy2CzA6y",
+       "LCvJIRE0"
+      ]
+     }
+    },
+    "V1": {
+     "page_rule2": {
+      "ms": 6.7,
+      "cold_ms": 14.2,
+      "ids": [
+       "bRA68wFn",
+       "sJtFp6vF",
+       "YSkml1ni",
+       "ZqKgPkSq",
+       "iru98bMZ",
+       "ttAOe4Lj",
+       "Xy2CzA6y",
+       "LCvJIRE0"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 102.0,
+      "cold_ms": 94.6,
+      "ids": [
+       "bRA68wFn",
+       "sJtFp6vF",
+       "YSkml1ni",
+       "ZqKgPkSq",
+       "iru98bMZ",
+       "ttAOe4Lj",
+       "Xy2CzA6y",
+       "LCvJIRE0"
+      ]
+     },
+     "page_planner": {
+      "ms": 0.5,
+      "cold_ms": 1.4,
+      "ids": [
+       "bRA68wFn",
+       "sJtFp6vF",
+       "YSkml1ni",
+       "ZqKgPkSq",
+       "iru98bMZ",
+       "ttAOe4Lj",
+       "Xy2CzA6y",
+       "LCvJIRE0"
+      ]
+     }
+    },
+    "agree": true
+   },
+   {
+    "case": "page 25 of 11. O-O + blitz, top rated",
+    "V2": {
+     "page_rule2": {
+      "ms": 8.6,
+      "cold_ms": 18.1,
+      "ids": [
+       "t311KRKK",
+       "T0pFnqSO",
+       "FAnmQzIC",
+       "JcAOzGYp",
+       "c5EyAHez",
+       "P7pUBWWW",
+       "bM2g4uQj",
+       "hsdz91sg"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 218.2,
+      "cold_ms": 1465.3,
+      "ids": [
+       "t311KRKK",
+       "T0pFnqSO",
+       "FAnmQzIC",
+       "JcAOzGYp",
+       "c5EyAHez",
+       "P7pUBWWW",
+       "bM2g4uQj",
+       "hsdz91sg"
+      ]
+     },
+     "page_planner": {
+      "ms": 3.6,
+      "cold_ms": 10.6,
+      "ids": [
+       "t311KRKK",
+       "T0pFnqSO",
+       "FAnmQzIC",
+       "JcAOzGYp",
+       "c5EyAHez",
+       "P7pUBWWW",
+       "bM2g4uQj",
+       "hsdz91sg"
+      ]
+     }
+    },
+    "V1": {
+     "page_rule2": {
+      "ms": 13.1,
+      "cold_ms": 22.2,
+      "ids": [
+       "t311KRKK",
+       "T0pFnqSO",
+       "FAnmQzIC",
+       "JcAOzGYp",
+       "c5EyAHez",
+       "P7pUBWWW",
+       "bM2g4uQj",
+       "hsdz91sg"
+      ],
+      "method": "planner"
+     },
+     "page_gin": {
+      "ms": 218.6,
+      "cold_ms": 215.3,
+      "ids": [
+       "t311KRKK",
+       "T0pFnqSO",
+       "FAnmQzIC",
+       "JcAOzGYp",
+       "c5EyAHez",
+       "P7pUBWWW",
+       "bM2g4uQj",
+       "hsdz91sg"
+      ]
+     },
+     "page_planner": {
+      "ms": 3.4,
+      "cold_ms": 10.7,
+      "ids": [
+       "t311KRKK",
+       "T0pFnqSO",
+       "FAnmQzIC",
+       "JcAOzGYp",
+       "c5EyAHez",
+       "P7pUBWWW",
+       "bM2g4uQj",
+       "hsdz91sg"
+      ]
+     }
+    },
+    "agree": true
+   }
+  ]
+ },
+ "uploads": {
+  "early": {
+   "upload_ms_per_game": 0.175,
+   "runs": [
+    0.277,
+    0.175,
+    0.136
+   ]
+  },
+  "late": {
+   "upload_ms_per_game": 0.197,
+   "runs": [
+    0.197,
+    0.162,
+    1.709
+   ]
+  },
+  "all": {
+   "upload_ms_per_game": 0.643,
+   "runs": [
+    0.262,
+    2.07,
+    0.643
+   ]
+  }
+ }
+}

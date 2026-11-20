@@ -1,0 +1,127 @@
+{
+ "warm": {
+  "run_at": "2026-11-18T11:39:51+00:00",
+  "data": {
+   "line=e4": {
+    "ms": 170.4,
+    "total": 582218
+   },
+   "line=e4%20c5&timeClass=blitz&ratingMin=2000&sort=rating": {
+    "ms": 392.6,
+    "total": 11023
+   },
+   "line=d4%20d5%20Nc3&timeClass=bullet&sort=rating": {
+    "ms": 97.9,
+    "total": 2236
+   },
+   "turn=3&turnColor=black&turnMove=Nf6&timeClass=classical": {
+    "ms": 74.5,
+    "total": 886
+   },
+   "turn=11&turnColor=white&turnMove=O-O": {
+    "ms": 95.5,
+    "total": 50897
+   },
+   "turn=11&turnColor=white&turnMove=O-O&ratingMin=2500&sort=rating": {
+    "ms": 313.8,
+    "total": 679
+   },
+   "turn=2&turnColor=black&turnMove=Ke7": {
+    "ms": 4.9,
+    "total": 129
+   },
+   "line=e4%20c5&turn=15&turnColor=white&turnMove=h3": {
+    "ms": 16.4,
+    "total": 1106
+   }
+  }
+ },
+ "method": "Local 1M demo set, real game_move_tokens table. One search = live count (capped), first page and exact total in one transaction, as the API runs them. Times in ms.",
+ "concurrent": {
+  "run_at": "2026-11-18T11:40:24+00:00",
+  "data": {
+   "threads": 8,
+   "searches": 320,
+   "errors": [],
+   "wall_s": 29.9,
+   "searches_per_s": 10.7,
+   "single_p50_ms": 107.0,
+   "single_p95_ms": 515.0,
+   "concurrent_p50_ms": 476.6,
+   "concurrent_p95_ms": 1973.3,
+   "concurrent_max_ms": 3671.6
+  }
+ },
+ "pending": {
+  "run_at": "2026-11-18T11:40:35+00:00",
+  "data": {
+   "before": {
+    "line=e4": 215.7357910182327,
+    "line=e4%20c5&timeClass=blitz&ratingMin=2000&sort=rating": 434.16062503820285,
+    "line=d4%20d5%20Nc3&timeClass=bullet&sort=rating": 111.60599999129772,
+    "turn=3&turnColor=black&turnMove=Nf6&timeClass=classical": 82.47345796553418
+   },
+   "upload_ms_per_game": 0.409,
+   "restored_rows": 2000,
+   "with_pending_list": {
+    "line=e4": 193.1,
+    "line=e4%20c5&timeClass=blitz&ratingMin=2000&sort=rating": 404.9,
+    "line=d4%20d5%20Nc3&timeClass=bullet&sort=rating": 102.4,
+    "turn=3&turnColor=black&turnMove=Nf6&timeClass=classical": 82.5
+   },
+   "pages_cleaned": 343,
+   "clean_ms": 1046.3,
+   "after_clean": {
+    "line=e4": 192.2,
+    "line=e4%20c5&timeClass=blitz&ratingMin=2000&sort=rating": 406.8,
+    "line=d4%20d5%20Nc3&timeClass=bullet&sort=rating": 99.0,
+    "turn=3&turnColor=black&turnMove=Nf6&timeClass=classical": 302.0
+   }
+  }
+ },
+ "first": {
+  "run_at": "2026-11-18T11:40:51+00:00",
+  "data": {
+   "line=e4": {
+    "first_ms": 234.0,
+    "second_ms": 196.3,
+    "total": 582218
+   },
+   "line=e4%20c5&timeClass=blitz&ratingMin=2000&sort=rating": {
+    "first_ms": 915.6,
+    "second_ms": 408.4,
+    "total": 11023
+   },
+   "line=d4%20d5%20Nc3&timeClass=bullet&sort=rating": {
+    "first_ms": 340.0,
+    "second_ms": 107.3,
+    "total": 2236
+   },
+   "turn=3&turnColor=black&turnMove=Nf6&timeClass=classical": {
+    "first_ms": 86.2,
+    "second_ms": 76.0,
+    "total": 886
+   },
+   "turn=11&turnColor=white&turnMove=O-O": {
+    "first_ms": 98.2,
+    "second_ms": 105.7,
+    "total": 50897
+   },
+   "turn=11&turnColor=white&turnMove=O-O&ratingMin=2500&sort=rating": {
+    "first_ms": 308.0,
+    "second_ms": 305.7,
+    "total": 679
+   },
+   "turn=2&turnColor=black&turnMove=Ke7": {
+    "first_ms": 7.3,
+    "second_ms": 5.7,
+    "total": 129
+   },
+   "line=e4%20c5&turn=15&turnColor=white&turnMove=h3": {
+    "first_ms": 23.7,
+    "second_ms": 16.9,
+    "total": 1106
+   }
+  }
+ }
+}

@@ -1,0 +1,303 @@
+{
+ "run_at": "2026-11-18T13:40:19+00:00",
+ "dataset": "1M demo dataset (local chessmaster)",
+ "partition_check": {
+  "single_value_totals": {
+   "checkmate": 249569,
+   "draw": 39159,
+   "other": 4405,
+   "resignation": 386435,
+   "time": 320432
+  },
+  "sum": 1000000,
+  "ready_games": 1000000,
+  "ready_games_without_row": 0
+ },
+ "cases": {
+  "endedBy=checkmate": {
+   "total": 249569,
+   "first_ms": {
+    "live": 113.9,
+    "exact": 81.0,
+    "page": 5.4,
+    "page2": 3.6
+   },
+   "warm_ms": {
+    "live": 12.2,
+    "exact": 69.0,
+    "page": 0.7,
+    "page2": 0.8
+   }
+  },
+  "endedBy=draw": {
+   "total": 39159,
+   "first_ms": {
+    "live": 8.7,
+    "exact": 25.6,
+    "page": 2.5,
+    "page2": 0.9
+   },
+   "warm_ms": {
+    "live": 8.2,
+    "exact": 26.3,
+    "page": 0.3,
+    "page2": 0.3
+   }
+  },
+  "endedBy=other": {
+   "total": 4405,
+   "first_ms": {
+    "live": 294.2,
+    "exact": 46.6,
+    "page": 0.6,
+    "page2": 0.6
+   },
+   "warm_ms": {
+    "live": 102.9,
+    "exact": 46.4,
+    "page": 0.7,
+    "page2": 0.6
+   }
+  },
+  "endedBy=resignation": {
+   "total": 386435,
+   "first_ms": {
+    "live": 16.5,
+    "exact": 107.7,
+    "page": 1.1,
+    "page2": 1.1
+   },
+   "warm_ms": {
+    "live": 8.8,
+    "exact": 101.6,
+    "page": 0.7,
+    "page2": 0.8
+   }
+  },
+  "endedBy=time": {
+   "total": 320432,
+   "first_ms": {
+    "live": 10.9,
+    "exact": 68.3,
+    "page": 0.8,
+    "page2": 0.8
+   },
+   "warm_ms": {
+    "live": 10.6,
+    "exact": 67.1,
+    "page": 0.7,
+    "page2": 0.7
+   }
+  },
+  "endedBy=checkmate,draw": {
+   "total": 288728,
+   "first_ms": {
+    "live": 13.1,
+    "exact": 133.8,
+    "page": 0.9,
+    "page2": 0.9
+   },
+   "warm_ms": {
+    "live": 12.2,
+    "exact": 131.1,
+    "page": 0.6,
+    "page2": 0.5
+   }
+  },
+  "endedBy=checkmate,resignation": {
+   "total": 636004,
+   "first_ms": {
+    "live": 6.1,
+    "exact": 143.7,
+    "page": 0.5,
+    "page2": 0.5
+   },
+   "warm_ms": {
+    "live": 6.4,
+    "exact": 135.0,
+    "page": 0.6,
+    "page2": 0.6
+   }
+  },
+  "endedBy=resignation,time": {
+   "total": 706867,
+   "first_ms": {
+    "live": 5.7,
+    "exact": 115.8,
+    "page": 0.8,
+    "page2": 0.8
+   },
+   "warm_ms": {
+    "live": 5.6,
+    "exact": 114.8,
+    "page": 0.6,
+    "page2": 0.7
+   }
+  },
+  "endedBy=checkmate,resignation,time,other": {
+   "total": 960841,
+   "first_ms": {
+    "live": 1.4,
+    "exact": 34.7,
+    "page": 0.5,
+    "page2": 0.5
+   },
+   "warm_ms": {
+    "live": 1.4,
+    "exact": 34.8,
+    "page": 0.5,
+    "page2": 0.5
+   }
+  },
+  "endedBy=checkmate&sort=rating": {
+   "total": 249569,
+   "first_ms": {
+    "live": 14.7,
+    "exact": 71.2,
+    "page": 13.0,
+    "page2": 4.0
+   },
+   "warm_ms": {
+    "live": 12.4,
+    "exact": 69.9,
+    "page": 1.5,
+    "page2": 1.5
+   }
+  },
+  "endedBy=other&sort=rating": {
+   "total": 4405,
+   "first_ms": {
+    "live": 110.1,
+    "exact": 48.0,
+    "page": 315.6,
+    "page2": 60.3
+   },
+   "warm_ms": {
+    "live": 108.9,
+    "exact": 46.8,
+    "page": 23.5,
+    "page2": 15.7
+   }
+  },
+  "endedBy=other&sort=shortest": {
+   "total": 4405,
+   "first_ms": {
+    "live": 107.1,
+    "exact": 48.0,
+    "page": 3.7,
+    "page2": 1.3
+   },
+   "warm_ms": {
+    "live": 99.2,
+    "exact": 46.8,
+    "page": 1.3,
+    "page2": 1.2
+   }
+  },
+  "endedBy=other&sort=longest": {
+   "total": 4405,
+   "first_ms": {
+    "live": 93.6,
+    "exact": 46.8,
+    "page": 681.6,
+    "page2": 350.1
+   },
+   "warm_ms": {
+    "live": 97.3,
+    "exact": 45.9,
+    "page": 484.0,
+    "page2": 123.4
+   }
+  },
+  "endedBy=checkmate&timeClass=classical&ratingMin=2500&sort=rating": {
+   "total": 9,
+   "first_ms": {
+    "live": 89.3,
+    "exact": 16.3,
+    "page": 537.2,
+    "page2": 730.8
+   },
+   "warm_ms": {
+    "live": 16.3,
+    "exact": 16.2,
+    "page": 41.1,
+    "page2": 62.4
+   }
+  },
+  "endedBy=other&timeClass=classical&ratingMin=2400&sort=longest": {
+   "total": 0,
+   "first_ms": {
+    "live": 11.1,
+    "exact": 9.0,
+    "page": 8.0,
+    "page2": 0.0
+   },
+   "warm_ms": {
+    "live": 3.2,
+    "exact": 3.3,
+    "page": 6.7,
+    "page2": 0.0
+   }
+  },
+  "endedBy=checkmate&line=e4%20c5&sort=shortest": {
+   "total": 20838,
+   "first_ms": {
+    "live": 61.3,
+    "exact": 72.8,
+    "page": 44.2,
+    "page2": 17.8
+   },
+   "warm_ms": {
+    "live": 52.9,
+    "exact": 71.8,
+    "page": 28.4,
+    "page2": 17.0
+   }
+  },
+  "endedBy=resignation&player=maia1": {
+   "total": 61,
+   "first_ms": {
+    "live": 7.6,
+    "exact": 0.8,
+    "page": 0.9,
+    "page2": 1.0
+   },
+   "warm_ms": {
+    "live": 0.6,
+    "exact": 0.5,
+    "page": 0.6,
+    "page2": 0.7
+   }
+  },
+  "endedBy=time&movesMax=10&sort=rating": {
+   "total": 8618,
+   "first_ms": {
+    "live": 59.9,
+    "exact": 59.6,
+    "page": 268.8,
+    "page2": 29.7
+   },
+   "warm_ms": {
+    "live": 61.3,
+    "exact": 57.8,
+    "page": 40.5,
+    "page2": 23.5
+   }
+  },
+  "endedBy=checkmate&fen=rnb1kbnr%2Fpppp1ppp%2F8%2F4p3%2F6Pq%2F5P2%2FPPPPP2P%2FRNBQKBNR%20w%20KQkq%20-": {
+   "total": 5,
+   "first_ms": {
+    "live": 6.7,
+    "exact": 0.4,
+    "page": 1.4,
+    "page2": 0.0
+   },
+   "warm_ms": {
+    "live": 0.4,
+    "exact": 0.3,
+    "page": 0.8,
+    "page2": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,1957 @@
+{
+ "run_at": "2026-11-18T12:09:50+00:00",
+ "dataset": "1M demo dataset (local chessmaster)",
+ "variants_early_plies": [
+  12,
+  20
+ ],
+ "build": {
+  "games": 1000000,
+  "pass_s": 156.2,
+  "early12": {
+   "gin_build_s": 7.2,
+   "heap_bytes": 181534720,
+   "total_bytes": 447594496,
+   "gin_bytes": 226541568
+  },
+  "early20": {
+   "gin_build_s": 16.9,
+   "heap_bytes": 245497856,
+   "total_bytes": 895918080,
+   "gin_bytes": 610885632
+  }
+ },
+ "mongo_ply_index": {
+  "build_s": 71.4,
+  "bytes": 2514034688
+ },
+ "searches": {
+  "fixed_game": "YXrmIso4",
+  "cases": [
+   {
+    "case": "start position, newest",
+    "reference_total": 1000000,
+    "N12": {
+     "late_lookup_ms": 4.4,
+     "late_games": 0,
+     "live_count": {
+      "ms": 5.4,
+      "cold_ms": 908.9,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 169.3,
+      "cold_ms": 206.3,
+      "n": 1000000
+     },
+     "page": {
+      "ms": 9.0,
+      "cold_ms": 10.8,
+      "ids": [
+       "YXrmIso4",
+       "V2lMvMdU",
+       "fQoFGeCk",
+       "tmZRn64t",
+       "o9TE0cdU",
+       "hh1C44ak",
+       "9dFK2oYb",
+       "lxUJFB5s"
+      ],
+      "method": "planner"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 159.3,
+        "shared_hit": 15616,
+        "shared_read": 35885,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Gather",
+         "    Aggregate",
+         "      Hash Join",
+         "        Seq Scan on .pos_early12",
+         "        Hash",
+         "          Seq Scan on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 49,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Nested Loop",
+         "    Index Only Scan(games_date_page) on .games",
+         "    Index Scan(pos_early12_pkey) on .pos_early12"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 0.8,
+     "late_games": 0,
+     "live_count": {
+      "ms": 11.2,
+      "cold_ms": 944.1,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 144.5,
+      "cold_ms": 280.1,
+      "n": 1000000
+     },
+     "page": {
+      "ms": 3.9,
+      "cold_ms": 14.6,
+      "ids": [
+       "YXrmIso4",
+       "V2lMvMdU",
+       "fQoFGeCk",
+       "tmZRn64t",
+       "o9TE0cdU",
+       "hh1C44ak",
+       "9dFK2oYb",
+       "lxUJFB5s"
+      ],
+      "method": "planner"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 161.6,
+        "shared_hit": 15729,
+        "shared_read": 43580,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Gather",
+         "    Aggregate",
+         "      Hash Join",
+         "        Seq Scan on .pos_early20",
+         "        Hash",
+         "          Seq Scan on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 49,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Nested Loop",
+         "    Index Only Scan(games_date_page) on .games",
+         "    Index Scan(pos_early20_pkey) on .pos_early20"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   },
+   {
+    "case": "after 1. e4, newest",
+    "reference_total": 582218,
+    "N12": {
+     "late_lookup_ms": 3.1,
+     "late_games": 0,
+     "live_count": {
+      "ms": 89.3,
+      "cold_ms": 1281.3,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 116.5,
+      "cold_ms": 207.8,
+      "n": 582218
+     },
+     "page": {
+      "ms": 4.5,
+      "cold_ms": 10.0,
+      "ids": [
+       "YXrmIso4",
+       "fQoFGeCk",
+       "tmZRn64t",
+       "hh1C44ak",
+       "ru9sUqW9",
+       "Y1rs4jOU",
+       "sqVuTl8P",
+       "keWIYbJq"
+      ],
+      "method": "planner"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 124.9,
+        "shared_hit": 15850,
+        "shared_read": 35651,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Gather",
+         "    Aggregate",
+         "      Hash Join",
+         "        Seq Scan on .games",
+         "        Hash",
+         "          Seq Scan on .pos_early12"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.1,
+        "shared_hit": 84,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Nested Loop",
+         "    Index Only Scan(games_date_page) on .games",
+         "    Index Scan(pos_early12_pkey) on .pos_early12"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 0.7,
+     "late_games": 0,
+     "live_count": {
+      "ms": 31.8,
+      "cold_ms": 1202.3,
+      "n": 10001
+     },
+     "exact_total": {
+      "ms": 127.2,
+      "cold_ms": 192.3,
+      "n": 582218
+     },
+     "page": {
+      "ms": 5.6,
+      "cold_ms": 10.4,
+      "ids": [
+       "YXrmIso4",
+       "fQoFGeCk",
+       "tmZRn64t",
+       "hh1C44ak",
+       "ru9sUqW9",
+       "Y1rs4jOU",
+       "sqVuTl8P",
+       "keWIYbJq"
+      ],
+      "method": "planner"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 138.8,
+        "shared_hit": 15848,
+        "shared_read": 43461,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Gather",
+         "    Aggregate",
+         "      Hash Join",
+         "        Seq Scan on .games",
+         "        Hash",
+         "          Seq Scan on .pos_early20"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 84,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Nested Loop",
+         "    Index Only Scan(games_date_page) on .games",
+         "    Index Scan(pos_early20_pkey) on .pos_early20"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   },
+   {
+    "case": "Sicilian 1. e4 c5 2. Nf3 + blitz + 2000+, top rated",
+    "reference_total": 6772,
+    "N12": {
+     "late_lookup_ms": 1.9,
+     "late_games": 0,
+     "live_count": {
+      "ms": 105.8,
+      "cold_ms": 412.1,
+      "n": 6772
+     },
+     "exact_total": {
+      "ms": 104.8,
+      "cold_ms": 105.0,
+      "n": 6772
+     },
+     "page": {
+      "ms": 74.1,
+      "cold_ms": 278.3,
+      "ids": [
+       "TdML89BI",
+       "pb1XUaWS",
+       "OF6HY2iT",
+       "64LIZAGz",
+       "XObXmGwC",
+       "S4d6Sj3m",
+       "DxphhFSb",
+       "Hn61KTgS"
+      ],
+      "method": "planner"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 111.1,
+        "shared_hit": 229028,
+        "shared_read": 56323,
+        "exact_heap_blocks": 12265,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Gather",
+         "    Aggregate",
+         "      Nested Loop",
+         "        Hash Join",
+         "          Index Only Scan(games_time_control_ready) on .games",
+         "          Hash",
+         "            Bitmap Heap Scan on .pos_early12",
+         "              Bitmap Index Scan(early12_gin)",
+         "        Nested Loop",
+         "          Index Scan(game_player_pkey) on .game_player",
+         "          Index Scan(game_player_pkey) on .game_player"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 66.5,
+        "shared_hit": 111647,
+        "shared_read": 37842,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Nested Loop",
+         "    Nested Loop",
+         "      Gather Merge",
+         "        Nested Loop",
+         "          Nested Loop",
+         "            Index Scan(game_player_rating_order) on .game_player",
+         "            Index Scan(pos_early12_pkey) on .pos_early12",
+         "          Index Scan(games_pkey) on .games",
+         "      Index Scan(game_player_pkey) on .game_player",
+         "    Nested Loop",
+         "      Index Scan(game_player_pkey) on .game_player",
+         "      Index Scan(game_player_pkey) on .game_player"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 1.2,
+     "late_games": 0,
+     "live_count": {
+      "ms": 120.7,
+      "cold_ms": 127.5,
+      "n": 6772
+     },
+     "exact_total": {
+      "ms": 110.4,
+      "cold_ms": 119.1,
+      "n": 6772
+     },
+     "page": {
+      "ms": 77.5,
+      "cold_ms": 212.1,
+      "ids": [
+       "TdML89BI",
+       "pb1XUaWS",
+       "OF6HY2iT",
+       "64LIZAGz",
+       "XObXmGwC",
+       "S4d6Sj3m",
+       "DxphhFSb",
+       "Hn61KTgS"
+      ],
+      "method": "planner"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 113.9,
+        "shared_hit": 228479,
+        "shared_read": 61292,
+        "exact_heap_blocks": 14111,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Gather",
+         "    Aggregate",
+         "      Nested Loop",
+         "        Hash Join",
+         "          Index Only Scan(games_time_control_ready) on .games",
+         "          Hash",
+         "            Bitmap Heap Scan on .pos_early20",
+         "              Bitmap Index Scan(early20_gin)",
+         "        Nested Loop",
+         "          Index Scan(game_player_pkey) on .game_player",
+         "          Index Scan(game_player_pkey) on .game_player"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 67.4,
+        "shared_hit": 108781,
+        "shared_read": 38413,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Nested Loop",
+         "    Nested Loop",
+         "      Gather Merge",
+         "        Nested Loop",
+         "          Nested Loop",
+         "            Index Scan(game_player_rating_order) on .game_player",
+         "            Index Scan(pos_early20_pkey) on .pos_early20",
+         "          Index Scan(games_pkey) on .games",
+         "      Index Scan(game_player_pkey) on .game_player",
+         "    Nested Loop",
+         "      Index Scan(game_player_pkey) on .game_player",
+         "      Index Scan(game_player_pkey) on .game_player"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   },
+   {
+    "case": "Italian (5 plies) + bullet, newest",
+    "reference_total": 9162,
+    "N12": {
+     "late_lookup_ms": 2.1,
+     "late_games": 0,
+     "live_count": {
+      "ms": 44.8,
+      "cold_ms": 75.2,
+      "n": 9162
+     },
+     "exact_total": {
+      "ms": 50.7,
+      "cold_ms": 46.5,
+      "n": 9162
+     },
+     "page": {
+      "ms": 6.3,
+      "cold_ms": 14.9,
+      "ids": [
+       "hh1C44ak",
+       "I4yl4AAF",
+       "GoUSKsyS",
+       "oa02GAEs",
+       "ps172Z8P",
+       "WNhC7RO8",
+       "m03exku3",
+       "7Zo4vxJ6"
+      ],
+      "method": "planner"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 41.7,
+        "shared_hit": 47846,
+        "shared_read": 15834,
+        "exact_heap_blocks": 12880,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Gather",
+         "    Aggregate",
+         "      Hash Join",
+         "        Index Only Scan(games_time_control_ready) on .games",
+         "        Hash",
+         "          Bitmap Heap Scan on .pos_early12",
+         "            Bitmap Index Scan(early12_gin)"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.8,
+        "shared_hit": 1436,
+        "shared_read": 308,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Nested Loop",
+         "    Index Scan(games_date_page) on .games",
+         "    Index Scan(pos_early12_pkey) on .pos_early12"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 1.0,
+     "late_games": 0,
+     "live_count": {
+      "ms": 46.8,
+      "cold_ms": 59.1,
+      "n": 9162
+     },
+     "exact_total": {
+      "ms": 43.4,
+      "cold_ms": 43.9,
+      "n": 9162
+     },
+     "page": {
+      "ms": 6.6,
+      "cold_ms": 16.3,
+      "ids": [
+       "hh1C44ak",
+       "I4yl4AAF",
+       "GoUSKsyS",
+       "oa02GAEs",
+       "ps172Z8P",
+       "WNhC7RO8",
+       "m03exku3",
+       "7Zo4vxJ6"
+      ],
+      "method": "planner"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 46.4,
+        "shared_hit": 48734,
+        "shared_read": 18591,
+        "exact_heap_blocks": 18190,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Gather",
+         "    Aggregate",
+         "      Hash Join",
+         "        Index Only Scan(games_time_control_ready) on .games",
+         "        Hash",
+         "          Bitmap Heap Scan on .pos_early20",
+         "            Bitmap Index Scan(early20_gin)"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.8,
+        "shared_hit": 1431,
+        "shared_read": 313,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Nested Loop",
+         "    Index Scan(games_date_page) on .games",
+         "    Index Scan(pos_early20_pkey) on .pos_early20"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   },
+   {
+    "case": "QGD by transposition (6 plies) + rapid, top rated",
+    "reference_total": 413,
+    "N12": {
+     "late_lookup_ms": 2.4,
+     "late_games": 0,
+     "live_count": {
+      "ms": 7.1,
+      "cold_ms": 68.0,
+      "n": 413
+     },
+     "exact_total": {
+      "ms": 6.2,
+      "cold_ms": 6.5,
+      "n": 413
+     },
+     "page": {
+      "ms": 9.7,
+      "cold_ms": 71.4,
+      "ids": [
+       "i6pLALxJ",
+       "5jYl15fY",
+       "p8MRTUdR",
+       "mVSHiYck",
+       "2nWrrn1D",
+       "4Oh3NID5",
+       "Y1uk7EcN",
+       "aCn1xfFp"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 5.2,
+        "shared_hit": 18466,
+        "shared_read": 0,
+        "exact_heap_blocks": 2249,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Gather",
+         "    Aggregate",
+         "      Nested Loop",
+         "        Bitmap Heap Scan on .pos_early12",
+         "          Bitmap Index Scan(early12_gin)",
+         "        Index Scan(games_pkey) on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 7.0,
+        "shared_hit": 20166,
+        "shared_read": 0,
+        "exact_heap_blocks": 3421,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early12",
+         "    Bitmap Index Scan(early12_gin)",
+         "  Sort",
+         "    Nested Loop",
+         "      Nested Loop",
+         "        Index Scan(games_pkey) on .games",
+         "        Index Scan(game_player_game_id_player_id_key) on .game_player",
+         "      Index Scan(game_player_pkey) on .game_player"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 0.9,
+     "late_games": 0,
+     "live_count": {
+      "ms": 6.3,
+      "cold_ms": 10.1,
+      "n": 413
+     },
+     "exact_total": {
+      "ms": 6.0,
+      "cold_ms": 6.2,
+      "n": 413
+     },
+     "page": {
+      "ms": 10.4,
+      "cold_ms": 9.9,
+      "ids": [
+       "i6pLALxJ",
+       "5jYl15fY",
+       "p8MRTUdR",
+       "mVSHiYck",
+       "2nWrrn1D",
+       "4Oh3NID5",
+       "Y1uk7EcN",
+       "aCn1xfFp"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 4.7,
+        "shared_hit": 18547,
+        "shared_read": 0,
+        "exact_heap_blocks": 2368,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Gather",
+         "    Aggregate",
+         "      Nested Loop",
+         "        Bitmap Heap Scan on .pos_early20",
+         "          Bitmap Index Scan(early20_gin)",
+         "        Index Scan(games_pkey) on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 6.6,
+        "shared_hit": 20247,
+        "shared_read": 0,
+        "exact_heap_blocks": 3502,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early20",
+         "    Bitmap Index Scan(early20_gin)",
+         "  Sort",
+         "    Nested Loop",
+         "      Nested Loop",
+         "        Index Scan(games_pkey) on .games",
+         "        Index Scan(game_player_game_id_player_id_key) on .game_player",
+         "      Index Scan(game_player_pkey) on .game_player"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   },
+   {
+    "case": "Najdorf (10 plies), newest",
+    "reference_total": 2684,
+    "N12": {
+     "late_lookup_ms": 1.7,
+     "late_games": 4,
+     "live_count": {
+      "ms": 138.1,
+      "cold_ms": 138.9,
+      "n": 2684
+     },
+     "exact_total": {
+      "ms": 142.3,
+      "cold_ms": 143.2,
+      "n": 2684
+     },
+     "page": {
+      "ms": 5.2,
+      "cold_ms": 9.4,
+      "ids": [
+       "5dpsBQer",
+       "wFo70vAF",
+       "EcEpLLRt",
+       "sTLksBVV",
+       "HOA9nQtY",
+       "i3T2OoJr",
+       "boERSPre",
+       "t6UFpXmP"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 135.7,
+        "shared_hit": 8734,
+        "shared_read": 22945,
+        "exact_heap_blocks": 2533,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Seq Scan on .games",
+         "    Bitmap Heap Scan on .pos_early12",
+         "      Bitmap Index Scan(early12_gin)"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 4.2,
+        "shared_hit": 11393,
+        "shared_read": 0,
+        "exact_heap_blocks": 5099,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early12",
+         "    Bitmap Index Scan(early12_gin)",
+         "  Sort",
+         "    Bitmap Heap Scan on .games",
+         "      BitmapOr",
+         "        Bitmap Index Scan(games_pkey)",
+         "        Bitmap Index Scan(games_pkey)"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 0.9,
+     "late_games": 0,
+     "live_count": {
+      "ms": 4.1,
+      "cold_ms": 10.7,
+      "n": 2684
+     },
+     "exact_total": {
+      "ms": 3.7,
+      "cold_ms": 3.8,
+      "n": 2684
+     },
+     "page": {
+      "ms": 4.5,
+      "cold_ms": 4.9,
+      "ids": [
+       "5dpsBQer",
+       "wFo70vAF",
+       "EcEpLLRt",
+       "sTLksBVV",
+       "HOA9nQtY",
+       "i3T2OoJr",
+       "boERSPre",
+       "t6UFpXmP"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 3.1,
+        "shared_hit": 13337,
+        "shared_read": 0,
+        "exact_heap_blocks": 2146,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Gather",
+         "    Aggregate",
+         "      Nested Loop",
+         "        Bitmap Heap Scan on .pos_early20",
+         "          Bitmap Index Scan(early20_gin)",
+         "        Index Scan(games_pkey) on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 2.9,
+        "shared_hit": 11543,
+        "shared_read": 0,
+        "exact_heap_blocks": 2563,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early20",
+         "    Bitmap Index Scan(early20_gin)",
+         "  Sort",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   },
+   {
+    "case": "Najdorf English attack (14 plies), newest",
+    "reference_total": 132,
+    "N12": {
+     "late_lookup_ms": 4.2,
+     "late_games": 132,
+     "live_count": {
+      "ms": 82.0,
+      "cold_ms": 80.5,
+      "n": 132
+     },
+     "exact_total": {
+      "ms": 81.4,
+      "cold_ms": 81.6,
+      "n": 132
+     },
+     "page": {
+      "ms": 3.6,
+      "cold_ms": 5.4,
+      "ids": [
+       "t6UFpXmP",
+       "D2bRWGFB",
+       "KtZXgR36",
+       "EQ970qlQ",
+       "iXTctHbc",
+       "Pa4CYZ2I",
+       "HBvRlf7e",
+       "9SlwZxhM"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 75.0,
+        "shared_hit": 7141,
+        "shared_read": 22004,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Seq Scan on .games",
+         "    Bitmap Heap Scan on .pos_early12",
+         "      Bitmap Index Scan(early12_gin)"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.2,
+        "shared_hit": 526,
+        "shared_read": 0,
+        "exact_heap_blocks": 132,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early12",
+         "    Bitmap Index Scan(early12_gin)",
+         "  Sort",
+         "    Bitmap Heap Scan on .games",
+         "      BitmapOr",
+         "        Bitmap Index Scan(games_pkey)",
+         "        Bitmap Index Scan(games_pkey)"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 0.6,
+     "late_games": 0,
+     "live_count": {
+      "ms": 0.8,
+      "cold_ms": 1.2,
+      "n": 132
+     },
+     "exact_total": {
+      "ms": 2.6,
+      "cold_ms": 2.7,
+      "n": 132
+     },
+     "page": {
+      "ms": 1.1,
+      "cold_ms": 1.5,
+      "ids": [
+       "t6UFpXmP",
+       "D2bRWGFB",
+       "KtZXgR36",
+       "EQ970qlQ",
+       "iXTctHbc",
+       "Pa4CYZ2I",
+       "HBvRlf7e",
+       "9SlwZxhM"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 0.1,
+        "shared_hit": 664,
+        "shared_read": 0,
+        "exact_heap_blocks": 132,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Nested Loop",
+         "    Bitmap Heap Scan on .pos_early20",
+         "      Bitmap Index Scan(early20_gin)",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.1,
+        "shared_hit": 658,
+        "shared_read": 0,
+        "exact_heap_blocks": 132,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early20",
+         "    Bitmap Index Scan(early20_gin)",
+         "  Sort",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   },
+   {
+    "case": "Ruy Lopez closed (16 plies), newest",
+    "reference_total": 103,
+    "N12": {
+     "late_lookup_ms": 3.4,
+     "late_games": 103,
+     "live_count": {
+      "ms": 87.3,
+      "cold_ms": 86.6,
+      "n": 103
+     },
+     "exact_total": {
+      "ms": 87.1,
+      "cold_ms": 87.5,
+      "n": 103
+     },
+     "page": {
+      "ms": 2.6,
+      "cold_ms": 5.0,
+      "ids": [
+       "6upEUaGk",
+       "W9dvjXIS",
+       "DzmtvU9i",
+       "TGA3t4qB",
+       "BJ3xblar",
+       "ICp5qwuu",
+       "g27kW2yR",
+       "4wA3RkFV"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 83.1,
+        "shared_hit": 8158,
+        "shared_read": 20987,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Seq Scan on .games",
+         "    Bitmap Heap Scan on .pos_early12",
+         "      Bitmap Index Scan(early12_gin)"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.2,
+        "shared_hit": 401,
+        "shared_read": 0,
+        "exact_heap_blocks": 103,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early12",
+         "    Bitmap Index Scan(early12_gin)",
+         "  Sort",
+         "    Bitmap Heap Scan on .games",
+         "      BitmapOr",
+         "        Bitmap Index Scan(games_pkey)",
+         "        Bitmap Index Scan(games_pkey)"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 0.7,
+     "late_games": 0,
+     "live_count": {
+      "ms": 0.8,
+      "cold_ms": 3.4,
+      "n": 103
+     },
+     "exact_total": {
+      "ms": 2.7,
+      "cold_ms": 2.8,
+      "n": 103
+     },
+     "page": {
+      "ms": 0.9,
+      "cold_ms": 1.1,
+      "ids": [
+       "6upEUaGk",
+       "W9dvjXIS",
+       "DzmtvU9i",
+       "TGA3t4qB",
+       "BJ3xblar",
+       "ICp5qwuu",
+       "g27kW2yR",
+       "4wA3RkFV"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 0.1,
+        "shared_hit": 519,
+        "shared_read": 0,
+        "exact_heap_blocks": 103,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Nested Loop",
+         "    Bitmap Heap Scan on .pos_early20",
+         "      Bitmap Index Scan(early20_gin)",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.1,
+        "shared_hit": 504,
+        "shared_read": 0,
+        "exact_heap_blocks": 103,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early20",
+         "    Bitmap Index Scan(early20_gin)",
+         "  Sort",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   },
+   {
+    "case": "after 1. e4 + player maia1, newest",
+    "reference_total": 135,
+    "N12": {
+     "late_lookup_ms": 4.0,
+     "late_games": 0,
+     "live_count": {
+      "ms": 0.8,
+      "cold_ms": 41.9,
+      "n": 135
+     },
+     "exact_total": {
+      "ms": 0.7,
+      "cold_ms": 0.7,
+      "n": 135
+     },
+     "page": {
+      "ms": 14.9,
+      "cold_ms": 22.7,
+      "ids": [
+       "Nh7avlye",
+       "STKlm2yH",
+       "TfXzAGim",
+       "XsWJGw5P",
+       "i3OW0EQ8",
+       "aASfobtl",
+       "DE39qaoh",
+       "D9G5L0Zq"
+      ],
+      "method": "planner"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 0.3,
+        "shared_hit": 1413,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Nested Loop",
+         "    Nested Loop",
+         "      Aggregate",
+         "        Index Only Scan(game_player_history) on .game_player",
+         "      Index Scan(pos_early12_pkey) on .pos_early12",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.3,
+        "shared_hit": 1413,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Sort",
+         "    Nested Loop",
+         "      Nested Loop",
+         "        Aggregate",
+         "          Index Only Scan(game_player_history) on .game_player",
+         "        Index Scan(pos_early12_pkey) on .pos_early12",
+         "      Index Scan(games_pkey) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 0.8,
+     "late_games": 0,
+     "live_count": {
+      "ms": 1.4,
+      "cold_ms": 47.3,
+      "n": 135
+     },
+     "exact_total": {
+      "ms": 1.1,
+      "cold_ms": 1.2,
+      "n": 135
+     },
+     "page": {
+      "ms": 15.6,
+      "cold_ms": 23.5,
+      "ids": [
+       "Nh7avlye",
+       "STKlm2yH",
+       "TfXzAGim",
+       "XsWJGw5P",
+       "i3OW0EQ8",
+       "aASfobtl",
+       "DE39qaoh",
+       "D9G5L0Zq"
+      ],
+      "method": "planner"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 0.3,
+        "shared_hit": 1413,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Nested Loop",
+         "    Nested Loop",
+         "      Aggregate",
+         "        Index Only Scan(game_player_history) on .game_player",
+         "      Index Scan(pos_early20_pkey) on .pos_early20",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.3,
+        "shared_hit": 1413,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Sort",
+         "    Nested Loop",
+         "      Nested Loop",
+         "        Aggregate",
+         "          Index Only Scan(game_player_history) on .game_player",
+         "        Index Scan(pos_early20_pkey) on .pos_early20",
+         "      Index Scan(games_pkey) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   },
+   {
+    "case": "real game, position after 16 plies, newest",
+    "reference_total": 3,
+    "N12": {
+     "late_lookup_ms": 1.4,
+     "late_games": 3,
+     "live_count": {
+      "ms": 85.9,
+      "cold_ms": 203.3,
+      "n": 3
+     },
+     "exact_total": {
+      "ms": 84.5,
+      "cold_ms": 85.4,
+      "n": 3
+     },
+     "page": {
+      "ms": 1.2,
+      "cold_ms": 2.8,
+      "ids": [
+       "YXrmIso4",
+       "SWoHDQai",
+       "9hG1QgTV"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 82.3,
+        "shared_hit": 5560,
+        "shared_read": 23585,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Seq Scan on .games",
+         "    Bitmap Heap Scan on .pos_early12",
+         "      Bitmap Index Scan(early12_gin)"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 16,
+        "shared_read": 0,
+        "exact_heap_blocks": 3,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early12",
+         "    Bitmap Index Scan(early12_gin)",
+         "  Sort",
+         "    Bitmap Heap Scan on .games",
+         "      BitmapOr",
+         "        Bitmap Index Scan(games_pkey)",
+         "        Bitmap Index Scan(games_pkey)"
+        ]
+       },
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 3,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early12",
+         "    Bitmap Index Scan(early12_gin)",
+         "  Sort",
+         "    Index Only Scan(games_date_page) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 0.7,
+     "late_games": 0,
+     "live_count": {
+      "ms": 0.7,
+      "cold_ms": 1.4,
+      "n": 3
+     },
+     "exact_total": {
+      "ms": 2.8,
+      "cold_ms": 5.4,
+      "n": 3
+     },
+     "page": {
+      "ms": 1.1,
+      "cold_ms": 1.4,
+      "ids": [
+       "YXrmIso4",
+       "SWoHDQai",
+       "9hG1QgTV"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 19,
+        "shared_read": 0,
+        "exact_heap_blocks": 3,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Nested Loop",
+         "    Bitmap Heap Scan on .pos_early20",
+         "      Bitmap Index Scan(early20_gin)",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 19,
+        "shared_read": 0,
+        "exact_heap_blocks": 3,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early20",
+         "    Bitmap Index Scan(early20_gin)",
+         "  Sort",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       },
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 10,
+        "shared_read": 0,
+        "exact_heap_blocks": 3,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early20",
+         "    Bitmap Index Scan(early20_gin)",
+         "  Sort",
+         "    Index Only Scan(games_date_page) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   },
+   {
+    "case": "real game, position after 40 plies, newest",
+    "reference_total": 1,
+    "N12": {
+     "late_lookup_ms": 1.4,
+     "late_games": 1,
+     "live_count": {
+      "ms": 70.2,
+      "cold_ms": 71.2,
+      "n": 1
+     },
+     "exact_total": {
+      "ms": 70.1,
+      "cold_ms": 70.3,
+      "n": 1
+     },
+     "page": {
+      "ms": 1.4,
+      "cold_ms": 2.6,
+      "ids": [
+       "YXrmIso4"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 68.2,
+        "shared_hit": 6500,
+        "shared_read": 22645,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Seq Scan on .games",
+         "    Bitmap Heap Scan on .pos_early12",
+         "      Bitmap Index Scan(early12_gin)"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 8,
+        "shared_read": 0,
+        "exact_heap_blocks": 1,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early12",
+         "    Bitmap Index Scan(early12_gin)",
+         "  Sort",
+         "    Bitmap Heap Scan on .games",
+         "      BitmapOr",
+         "        Bitmap Index Scan(games_pkey)",
+         "        Bitmap Index Scan(games_pkey)"
+        ]
+       },
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 3,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early12",
+         "    Bitmap Index Scan(early12_gin)",
+         "  Sort",
+         "    Index Only Scan(games_date_page) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 0.8,
+     "late_games": 1,
+     "live_count": {
+      "ms": 69.9,
+      "cold_ms": 72.1,
+      "n": 1
+     },
+     "exact_total": {
+      "ms": 69.2,
+      "cold_ms": 69.5,
+      "n": 1
+     },
+     "page": {
+      "ms": 0.6,
+      "cold_ms": 2.0,
+      "ids": [
+       "YXrmIso4"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 68.4,
+        "shared_hit": 7440,
+        "shared_read": 21705,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Seq Scan on .games",
+         "    Bitmap Heap Scan on .pos_early20",
+         "      Bitmap Index Scan(early20_gin)"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 8,
+        "shared_read": 0,
+        "exact_heap_blocks": 1,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early20",
+         "    Bitmap Index Scan(early20_gin)",
+         "  Sort",
+         "    Bitmap Heap Scan on .games",
+         "      BitmapOr",
+         "        Bitmap Index Scan(games_pkey)",
+         "        Bitmap Index Scan(games_pkey)"
+        ]
+       },
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 3,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early20",
+         "    Bitmap Index Scan(early20_gin)",
+         "  Sort",
+         "    Index Only Scan(games_date_page) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   },
+   {
+    "case": "real game, final position, newest",
+    "reference_total": 1,
+    "N12": {
+     "late_lookup_ms": 1.2,
+     "late_games": 0,
+     "live_count": {
+      "ms": 0.7,
+      "cold_ms": 1.4,
+      "n": 1
+     },
+     "exact_total": {
+      "ms": 2.5,
+      "cold_ms": 2.8,
+      "n": 1
+     },
+     "page": {
+      "ms": 1.1,
+      "cold_ms": 1.3,
+      "ids": [
+       "YXrmIso4"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 9,
+        "shared_read": 0,
+        "exact_heap_blocks": 1,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Nested Loop",
+         "    Bitmap Heap Scan on .pos_early12",
+         "      Bitmap Index Scan(early12_gin)",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 9,
+        "shared_read": 0,
+        "exact_heap_blocks": 1,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early12",
+         "    Bitmap Index Scan(early12_gin)",
+         "  Sort",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       },
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 8,
+        "shared_read": 0,
+        "exact_heap_blocks": 1,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early12",
+         "    Bitmap Index Scan(early12_gin)",
+         "  Sort",
+         "    Index Only Scan(games_date_page) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 0.5,
+     "late_games": 0,
+     "live_count": {
+      "ms": 0.8,
+      "cold_ms": 1.1,
+      "n": 1
+     },
+     "exact_total": {
+      "ms": 2.5,
+      "cold_ms": 2.4,
+      "n": 1
+     },
+     "page": {
+      "ms": 1.1,
+      "cold_ms": 1.4,
+      "ids": [
+       "YXrmIso4"
+      ],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 9,
+        "shared_read": 0,
+        "exact_heap_blocks": 1,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Nested Loop",
+         "    Bitmap Heap Scan on .pos_early20",
+         "      Bitmap Index Scan(early20_gin)",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 9,
+        "shared_read": 0,
+        "exact_heap_blocks": 1,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early20",
+         "    Bitmap Index Scan(early20_gin)",
+         "  Sort",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       },
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 8,
+        "shared_read": 0,
+        "exact_heap_blocks": 1,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early20",
+         "    Bitmap Index Scan(early20_gin)",
+         "  Sort",
+         "    Index Only Scan(games_date_page) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   },
+   {
+    "case": "position never reached, newest",
+    "reference_total": 0,
+    "N12": {
+     "late_lookup_ms": 1.1,
+     "late_games": 0,
+     "live_count": {
+      "ms": 0.8,
+      "cold_ms": 1.1,
+      "n": 0
+     },
+     "exact_total": {
+      "ms": 2.6,
+      "cold_ms": 2.6,
+      "n": 0
+     },
+     "page": {
+      "ms": 1.1,
+      "cold_ms": 1.4,
+      "ids": [],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 4,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Nested Loop",
+         "    Bitmap Heap Scan on .pos_early12",
+         "      Bitmap Index Scan(early12_gin)",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 4,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early12",
+         "    Bitmap Index Scan(early12_gin)",
+         "  Sort",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       },
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 4,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early12",
+         "    Bitmap Index Scan(early12_gin)",
+         "  Sort",
+         "    Index Only Scan(games_date_page) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    },
+    "N20": {
+     "late_lookup_ms": 0.5,
+     "late_games": 0,
+     "live_count": {
+      "ms": 0.8,
+      "cold_ms": 1.1,
+      "n": 0
+     },
+     "exact_total": {
+      "ms": 2.5,
+      "cold_ms": 2.6,
+      "n": 0
+     },
+     "page": {
+      "ms": 1.0,
+      "cold_ms": 1.2,
+      "ids": [],
+      "method": "gin"
+     },
+     "plans": {
+      "exact_total": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 4,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Aggregate",
+         "  Nested Loop",
+         "    Bitmap Heap Scan on .pos_early20",
+         "      Bitmap Index Scan(early20_gin)",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       }
+      ],
+      "page": [
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 4,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early20",
+         "    Bitmap Index Scan(early20_gin)",
+         "  Sort",
+         "    Index Scan(games_pkey) on .games"
+        ]
+       },
+       {
+        "exec_ms": 0.0,
+        "shared_hit": 4,
+        "shared_read": 0,
+        "exact_heap_blocks": 0,
+        "lossy_heap_blocks": 0,
+        "nodes": [
+         "Limit",
+         "  Bitmap Heap Scan on .pos_early20",
+         "    Bitmap Index Scan(early20_gin)",
+         "  Sort",
+         "    Index Only Scan(games_date_page) on .games"
+        ]
+       }
+      ]
+     },
+     "agree": {
+      "total": true,
+      "page": true
+     }
+    }
+   }
+  ]
+ }
+}

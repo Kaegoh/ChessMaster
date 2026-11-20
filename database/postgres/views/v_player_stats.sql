@@ -1,5 +1,10 @@
 DROP MATERIALIZED VIEW IF EXISTS v_player_stats;
 
+-- Time control category uses the Lichess speed rule, the same as the application
+-- (backend/app/chess_rules.py): estimated seconds = base + 40 x increment, then
+-- bullet under 180, blitz under 480, rapid under 1500, otherwise classical.
+-- Ultrabullet counts as bullet. It matches the labels in the dataset's Event tags.
+
 CREATE MATERIALIZED VIEW v_player_stats AS
 SELECT 
     p.player_id,
@@ -8,9 +13,9 @@ SELECT
     
     CASE 
         WHEN tc.base_seconds IS NULL THEN 'Unknown'
-        WHEN tc.base_seconds < 180 THEN 'Bullet'
-        WHEN tc.base_seconds < 600 THEN 'Blitz'
-        WHEN tc.base_seconds < 1800 THEN 'Rapid'
+        WHEN tc.base_seconds + 40 * tc.increment_seconds < 180 THEN 'Bullet'
+        WHEN tc.base_seconds + 40 * tc.increment_seconds < 480 THEN 'Blitz'
+        WHEN tc.base_seconds + 40 * tc.increment_seconds < 1500 THEN 'Rapid'
         ELSE 'Classical'
     END AS time_control_category,
 
@@ -37,9 +42,9 @@ GROUP BY
     p.country_code,
     CASE 
         WHEN tc.base_seconds IS NULL THEN 'Unknown'
-        WHEN tc.base_seconds < 180 THEN 'Bullet'
-        WHEN tc.base_seconds < 600 THEN 'Blitz'
-        WHEN tc.base_seconds < 1800 THEN 'Rapid'
+        WHEN tc.base_seconds + 40 * tc.increment_seconds < 180 THEN 'Bullet'
+        WHEN tc.base_seconds + 40 * tc.increment_seconds < 480 THEN 'Blitz'
+        WHEN tc.base_seconds + 40 * tc.increment_seconds < 1500 THEN 'Rapid'
         ELSE 'Classical'
     END;
 

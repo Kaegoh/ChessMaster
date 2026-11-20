@@ -1,0 +1,102 @@
+{
+ "start": {
+  "page_with_total_first_ms": 397,
+  "page_with_total_warm_ms": 308,
+  "count_ms": 310,
+  "total": 1000000,
+  "count": {
+   "total": 10000,
+   "capped": true
+  },
+  "page2": 200
+ },
+ "after 1. e4": {
+  "page_with_total_first_ms": 286,
+  "page_with_total_warm_ms": 144,
+  "count_ms": 22,
+  "total": 582218,
+  "count": {
+   "total": 10000,
+   "capped": true
+  },
+  "page2": 200
+ },
+ "Sicilian 2. Nf3 + blitz + 2000+, top rated": {
+  "page_with_total_first_ms": 1371,
+  "page_with_total_warm_ms": 199,
+  "count_ms": 125,
+  "total": 6772,
+  "count": {
+   "total": 6772,
+   "capped": false
+  },
+  "page2": 200
+ },
+ "Italian + bullet": {
+  "page_with_total_first_ms": 210,
+  "page_with_total_warm_ms": 60,
+  "count_ms": 53,
+  "total": 9162,
+  "count": {
+   "total": 9162,
+   "capped": false
+  },
+  "page2": 200
+ },
+ "QGD transposition + rapid, top rated": {
+  "page_with_total_first_ms": 280,
+  "page_with_total_warm_ms": 29,
+  "count_ms": 15,
+  "total": 413,
+  "count": {
+   "total": 413,
+   "capped": false
+  },
+  "page2": 200
+ },
+ "Najdorf": {
+  "page_with_total_first_ms": 79,
+  "page_with_total_warm_ms": 20,
+  "count_ms": 9,
+  "total": 2684,
+  "count": {
+   "total": 2684,
+   "capped": false
+  },
+  "page2": 200
+ },
+ "English attack (14 plies)": {
+  "page_with_total_first_ms": 21,
+  "page_with_total_warm_ms": 13,
+  "count_ms": 3,
+  "total": 132,
+  "count": {
+   "total": 132,
+   "capped": false
+  },
+  "page2": 200
+ },
+ "real game after 30 plies (MongoDB late)": {
+  "page_with_total_first_ms": 7,
+  "page_with_total_warm_ms": 6,
+  "count_ms": 4,
+  "total": 1,
+  "count": {
+   "total": 1,
+   "capped": false
+  },
+  "page2": null
+ },
+ "real game after 45 plies (MongoDB late)": {
+  "page_with_total_first_ms": 8,
+  "page_with_total_warm_ms": 7,
+  "count_ms": 3,
+  "total": 1,
+  "count": {
+   "total": 1,
+   "capped": false
+  },
+  "page2": null
+ },
+ "_method": "Local 1M demo set through the API (TestClient, real databases). page_with_total = first page plus exact total; first = first request after the backfill, warm = median of the next three. count = /api/games/count (capped at 10,000)."
+}
