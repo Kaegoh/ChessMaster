@@ -6,7 +6,7 @@ import json
 import math
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import chess
@@ -15,6 +15,9 @@ import psycopg
 from bson import BSON
 from psycopg.conninfo import conninfo_to_dict
 from pymongo import MongoClient
+
+from endgames import SCHEMA_VERSION, classify
+from move_tokens import game_positions, game_tokens
 
 
 class ImportConflict(ValueError):
@@ -106,7 +109,33 @@ def played_at(headers):
     date, time = headers.get('UTCDate'), headers.get('UTCTime')
     if not date or not time or '?' in date + time or date == '-' or time == '-':
         return None
-    return datetime.strptime(date + ' ' + time, '%Y.%m.%d %H:%M:%S').replace(tzinfo=timezone.utc)
+    try:
+        return datetime.strptime(date + ' ' + time, '%Y.%m.%d %H:%M:%S').replace(tzinfo=timezone.utc)
+    except ValueError:
+        raise ValueError('Invalid UTCDate or UTCTime') from None
+
+
+def upload_played_at(headers):
+    # Uploads: UTCDate and UTCTime first, else Date and Time as most non-Lichess PGNs carry; a missing time
+    # means midnight UTC and a partial date such as 2026.??.?? gives no date. A bad UTCDate rejects the game;
+    # the Date fallback is informal in other tools, so a value it cannot read only means no date
+    for date_tag, time_tag in (('UTCDate', 'UTCTime'), ('Date', 'Time')):
+        date = headers.get(date_tag)
+        if not date or '?' in date or date == '-':
+            continue
+        time = headers.get(time_tag)
+        if not time or '?' in time or time == '-':
+            time = '00:00:00'
+        try:
+            return datetime.strptime(date + ' ' + time, '%Y.%m.%d %H:%M:%S').replace(tzinfo=timezone.utc)
+        except ValueError:
+            if date_tag == 'UTCDate':
+                raise ValueError('Invalid UTCDate or UTCTime') from None
+            try:
+                return datetime.strptime(date, '%Y.%m.%d').replace(tzinfo=timezone.utc)
+            except ValueError:
+                return None
+    return None
 
 
 def event_identity(event):
@@ -119,10 +148,21 @@ def event_identity(event):
     return ('arena' if kind == 'tournament' else 'swiss', identity)
 
 
-def prepare(game, raw, max_moves=10000):
-    headers = supplied_headers(raw)
+UPLOAD_NAME_MAX = 50
+UPLOAD_EARLIEST = datetime(1000, 1, 1, tzinfo=timezone.utc)
+UPLOAD_RATING_MAX = 4000  # the search rating limit; keeps explorer rating sums inside its bands
+
+
+def lichess_site_id(headers):
     match = re.fullmatch(r'https://lichess\.org/([A-Za-z0-9]{8})(?:/(?:white|black))?', headers.get('Site', ''))
-    if not match:
+    return match[1] if match else None
+
+
+def prepare(game, raw, max_moves=10000, uploader=None):
+    # uploader set: an application upload (new UPL: id allocated when written, players never merged)
+    headers = supplied_headers(raw)
+    site_id = lichess_site_id(headers)
+    if uploader is None and site_id is None:
         raise ValueError('Dataset import requires a recognised Lichess Site ID')
     if headers.get('Variant', 'Standard') not in ('Standard', 'Chess'):
         raise ValueError('Only standard chess is supported')
@@ -131,9 +171,13 @@ def prepare(game, raw, max_moves=10000):
     if (headers.get('SetUp') == '1') != ('FEN' in headers):
         raise ValueError('Custom FEN requires SetUp 1 and vice versa')
     for prefix in ('White', 'Black'):
-        if not re.fullmatch(r'[A-Za-z0-9_-]{2,30}', headers.get(prefix, '')):
+        if uploader is not None:
+            name = optional(headers, prefix)
+            if name is None or name != name.strip() or len(name) > UPLOAD_NAME_MAX or not name.isprintable():
+                raise ValueError(f'{prefix} name is required (1 to {UPLOAD_NAME_MAX} printable characters)')
+        elif not re.fullmatch(r'[A-Za-z0-9_-]{2,30}', headers.get(prefix, '')):
             raise ValueError(f'Unidentified {prefix} player is unsupported in dataset imports')
-    if headers['White'].lower() == headers['Black'].lower():
+    if uploader is None and headers['White'].lower() == headers['Black'].lower():
         raise ValueError('A game requires different players')
     result = headers.get('Result')
     if result not in ('1-0', '0-1', '1/2-1/2', '*'):
@@ -152,14 +196,17 @@ def prepare(game, raw, max_moves=10000):
         raise ValueError('Initial position evaluations need a separate policy')
     moves, evaluations = [], []
     for ply, node in enumerate(game.mainline(), 1):
-        if ply > max_moves or node.move not in board.legal_moves:
+        if ply > max_moves:
+            raise ValueError(f'More than {max_moves} plies')
+        if node.move not in board.legal_moves:
             raise ValueError('Move limit exceeded or illegal mainline move')
         move = {'ply': ply, 'move_number': board.fullmove_number,
                 'color': 'white' if board.turn else 'black', 'san': node.source_san,
                 'uci': node.move.uci(), 'position_before': ' '.join(board.fen(en_passant='legal').split()[:4])}
         clock = node.clock()
         if clock is not None:
-            if not math.isfinite(clock) or clock < 0:
+            # Bounded so the value fits a BSON integer
+            if not math.isfinite(clock) or not 0 <= clock <= 10 ** 9:
                 raise ValueError('Invalid clock value')
             move['clock_ms'] = round(clock * 1000)
         moves.append(move)
@@ -167,6 +214,8 @@ def prepare(game, raw, max_moves=10000):
         score = node.eval()
         if score is not None:
             white = score.white()
+            if abs(white.mate() if white.is_mate() else white.score()) > 2147483647:
+                raise ValueError('Evaluation outside the supported range')
             evaluations.append({'ply': ply, 'mate': white.mate()} if white.is_mate()
                                else {'ply': ply, 'cp': white.score()})
     # Games without moves are kept for results and win rates
@@ -201,17 +250,38 @@ def prepare(game, raw, max_moves=10000):
         else None
     )
 
+    if uploader is not None:
+        if not moves:
+            raise ValueError('No moves found')
+        # A checkmate decides the winner; the dataset's results come from Lichess and are kept as recorded
+        if board.is_checkmate():
+            winner = '0-1' if board.turn else '1-0'
+            if result != winner:
+                raise ValueError(f'Result must be {winner}: the game ends in checkmate')
+        for name in ('Termination', 'Opening', 'WhiteTitle', 'BlackTitle', 'WhiteCountry', 'BlackCountry'):
+            if len(headers.get(name, '')) > 100:
+                raise ValueError(f'{name} is longer than 100 characters')
+        for prefix in ('White', 'Black'):
+            rating = number(headers, prefix + 'Elo', True)
+            if rating is not None and rating > UPLOAD_RATING_MAX:
+                raise ValueError(f'{prefix}Elo must be at most {UPLOAD_RATING_MAX}')
+        moment = upload_played_at(headers)
+        if moment is not None and not UPLOAD_EARLIEST <= moment <= datetime.now(timezone.utc) + timedelta(days=1):
+            raise ValueError('The game date must be between the year 1000 and today')
+    else:
+        moment = played_at(headers)
+    game_id = site_id if uploader is None else None
     metadata = {
-        'game_id': match[1],
-        'source': 'lichess',
-        'source_url': headers['Site'],
+        'game_id': game_id,
+        'source': 'lichess' if uploader is None else 'upload',
+        'source_url': headers['Site'] if uploader is None else None,
         'result': result,
         'termination': optional(headers, 'Termination'),
-        'played_at': played_at(headers),
+        'played_at': moment,
         'rated': rated,
         'content_hash': digest,
         'analysis_available': bool(evaluations),
-        'uploaded_by': None,
+        'uploaded_by': uploader,
     }
     participants = []
     for color, prefix in (('white', 'White'), ('black', 'Black')):
@@ -220,21 +290,31 @@ def prepare(game, raw, max_moves=10000):
                              'rating_diff': number(headers, prefix + 'RatingDiff'),
                              'title_at_game': optional(headers, prefix + 'Title'),
                              'country_code': optional(headers, prefix + 'Country')})
-    move_doc = {'_id': match[1], 'schema_version': 1, 'content_hash': digest,
-                'initial_fen': initial_fen, 'original_pgn': canonical, 'source_headers': headers, 'moves': moves}
-    analysis = {'_id': match[1], 'schema_version': 1, 'content_hash': digest,
+    ratings = [player['rating'] for player in participants]
+    # game_moves schema_version 2 (MongoDB migration 006): endgame is the material left in the final position,
+    # null when it is not an endgame or the game has no moves (endgames.py)
+    move_doc = {'_id': game_id, 'schema_version': SCHEMA_VERSION, 'content_hash': digest,
+                'initial_fen': initial_fen, 'original_pgn': canonical, 'source_headers': headers, 'moves': moves,
+                'endgame': classify(board) if moves else None}
+    analysis = {'_id': game_id, 'schema_version': 1, 'content_hash': digest,
                 'source': 'pgn', 'score_perspective': 'white', 'evaluations': evaluations} if evaluations else None
     for document in (move_doc, analysis):
         if document is not None and len(BSON.encode(document)) > 15 * 1024 * 1024:
             raise ValueError('Document exceeds importer BSON size limit')
+    # Search rows (game_move_tokens, game_positions, game_endings), derived from the stored moves
+    tokens = game_tokens(initial_fen, [m['uci'] for m in moves])
+    final_key = ' '.join(board.fen(en_passant='legal').split()[:4])
+    positions = game_positions([m['position_before'] for m in moves], final_key)
     return (
         metadata,
         participants,
         (eco, optional(headers, 'Opening')),
-        event_identity(event),
+        event_identity(event) if uploader is None else None,
         move_doc,
         analysis,
         (control, base, increment),
+        {'ply_count': len(moves), 'tokens': tokens, 'positions': positions, 'ends_in_mate': board.is_checkmate(),
+         'rating_sum': None if None in ratings else sum(ratings)},
     )
 
 
@@ -254,10 +334,21 @@ def lookup_references(conn, participants, opening, tournament):
     return opening_id, tournament_id
 
 
+def same_document(stored, expected):
+    # A game_moves document stored as schema_version 1 and not yet upgraded by backfill_endgames.py matches
+    # the version 2 record without its endgame; the backfill adds the field later
+    if stored == expected:
+        return True
+    if stored.get('schema_version') != 1 or expected.get('schema_version') != SCHEMA_VERSION or 'endgame' not in expected:
+        return False
+    legacy = {key: value for key, value in expected.items() if key != 'endgame'}
+    return stored == dict(legacy, schema_version=1)
+
+
 def ensure_document(collection, document):
     existing = collection.find_one({'_id': document['_id']})
     if existing is not None:
-        if existing != document:
+        if not same_document(existing, document):
             raise ImportConflict('Existing MongoDB document differs from the complete source record')
         return
     collection.insert_one(document)
@@ -292,6 +383,57 @@ def lookup_time_control(conn, control):
 
     return row[0]
 
+def write_search_rows(conn, rows):
+    # Insert missing search rows (move tokens, positions, endings, rating sums) and verify each against its source
+    ids = sorted(rows)
+    with conn.cursor() as cursor:
+        cursor.executemany(
+            'INSERT INTO game_move_tokens (game_id, ply_count, tokens) VALUES (%s, %s, %s) ON CONFLICT (game_id) DO NOTHING',
+            [(game_id, rows[game_id]['ply_count'], rows[game_id]['tokens']) for game_id in ids])
+        cursor.executemany(
+            'INSERT INTO game_positions (game_id, hashes) VALUES (%s, %s) ON CONFLICT (game_id) DO NOTHING',
+            [(game_id, rows[game_id]['positions']) for game_id in ids])
+        cursor.executemany(
+            'INSERT INTO game_endings (game_id, ends_in_mate) VALUES (%s, %s) ON CONFLICT (game_id) DO NOTHING',
+            [(game_id, rows[game_id]['ends_in_mate']) for game_id in ids])
+        cursor.executemany(
+            'INSERT INTO game_rating_sums (game_id, rating_sum) VALUES (%s, %s) ON CONFLICT (game_id) DO NOTHING',
+            [(game_id, rows[game_id]['rating_sum']) for game_id in ids])
+    tokens = {row[0]: (row[1], row[2]) for row in conn.execute(
+        'SELECT game_id, ply_count, tokens FROM game_move_tokens WHERE game_id = ANY(%s)', (ids,))}
+    positions = {row[0]: row[1] for row in conn.execute(
+        'SELECT game_id, hashes FROM game_positions WHERE game_id = ANY(%s)', (ids,))}
+    endings = {row[0]: row[1] for row in conn.execute(
+        'SELECT game_id, ends_in_mate FROM game_endings WHERE game_id = ANY(%s)', (ids,))}
+    rating_sums = {row[0]: row[1] for row in conn.execute(
+        'SELECT game_id, rating_sum FROM game_rating_sums WHERE game_id = ANY(%s)', (ids,))}
+    for game_id in ids:
+        if game_id not in rating_sums or rating_sums[game_id] != rows[game_id]['rating_sum']:
+            raise ImportConflict(f'Rating sum row differs from the source record: {game_id}')
+        if endings.get(game_id) != rows[game_id]['ends_in_mate']:
+            raise ImportConflict(f'Ending row differs from the source record: {game_id}')
+        if tokens.get(game_id) != (rows[game_id]['ply_count'], rows[game_id]['tokens']):
+            raise ImportConflict(f'Move token row differs from the source record: {game_id}')
+        if positions.get(game_id) != rows[game_id]['positions']:
+            raise ImportConflict(f'Position row differs from the source record: {game_id}')
+
+
+def refresh_player_totals(conn, best_effort=False):
+    # Player list totals (migration 011) are a materialized view: refresh after every import run, also a stopped
+    # one, since its committed games count; best effort so a refresh error never hides the import error
+    try:
+        if conn.execute("SELECT to_regclass('v_player_totals')").fetchone()[0] is not None:
+            conn.execute('REFRESH MATERIALIZED VIEW CONCURRENTLY v_player_totals')
+        # Leaderboard rows (migration 013) come from the same games
+        if conn.execute("SELECT to_regclass('v_player_board')").fetchone()[0] is not None:
+            conn.execute('REFRESH MATERIALIZED VIEW CONCURRENTLY v_player_board')
+    except psycopg.Error as error:
+        if not best_effort:
+            raise
+        print(f'v_player_totals was not refreshed ({type(error).__name__}); run REFRESH MATERIALIZED VIEW '
+              'CONCURRENTLY v_player_totals as the view owner', file=sys.stderr)
+
+
 def import_game(conn, mongo, prepared):
     (
         metadata,
@@ -301,6 +443,7 @@ def import_game(conn, mongo, prepared):
         move_doc,
         analysis,
         control,
+        move_row,
     ) = prepared
 
     game_id = metadata['game_id']
@@ -352,6 +495,7 @@ def import_game(conn, mongo, prepared):
             elif mongo.game_analysis.find_one({'_id': game_id}) is not None:
                 raise ImportConflict('Unexpected analysis document')
             with conn.transaction():
+                write_search_rows(conn, {game_id: move_row})
                 conn.execute("UPDATE games SET import_state='ready' WHERE game_id=%s", (game_id,))
         except Exception:
             if not was_ready:
@@ -414,7 +558,10 @@ def main():
             if not {'game_moves', 'game_analysis'} <= set(mongo.list_collection_names()):
                 raise ValueError('Apply MongoDB schemas before importing')
             conn.execute('SET search_path = public, pg_catalog')
-            process(conn, mongo)
+            try:
+                process(conn, mongo)
+            finally:
+                refresh_player_totals(conn, best_effort=True)
     if counts['processed'] == 0:
         raise ValueError('No PGN games were found')
     print(json.dumps(counts), flush=True)

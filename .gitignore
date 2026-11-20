@@ -15,7 +15,8 @@ node_modules/
 *.dump
 *.backup
 *.log
-data/
+# Datasets live on the group Google Drive, not in Git
+data/*
 pgdata/
 mongodata/
 volumes/

@@ -16,6 +16,9 @@ through shared game identifiers.
 The group uses native installations on Windows and macOS. Docker is not required.
 Coordinate version upgrades. Each teammate sets up local databases; Git does not transfer their contents.
 
+After installing both databases below, continue with [USER_MANUAL.md](USER_MANUAL.md) to load data and run
+the site.
+
 ## PostgreSQL 18.6
 
 Commands below assume port 5432. Substitute the installation port if it differs.
@@ -393,22 +396,19 @@ The initial PostgreSQL migration and MongoDB collection definitions are availabl
 [the database guide](database/README.md). Review that guide before applying them to a
 new local database. Schema application does not import games or create application accounts.
 
-The schema has been checked on isolated PostgreSQL 18.6 and MongoDB 8.0.32 instances.
-A runnable application and importer are still to be implemented.
+## Running the application
 
-## Next implementation milestone
+[USER_MANUAL.md](USER_MANUAL.md) takes a new machine from the database setup above to a running site with
+data: install the software, install the code, create the schema from `database/setup/`, import the 10,000-game dataset in `data/` (about 20 seconds),
+and start the backend and frontend. It also covers the larger datasets, accounts, a tour of the features and
+troubleshooting.
 
-1. Review and apply the initial schema to the local databases.
-2. Implement a bounded import with legal move validation and shared identifiers.
-3. Verify metadata, moves, available evaluations, duplicates and interrupted import recovery.
-4. Add backend authorization and game, player, playlist and explorer queries.
-5. Connect the frontend and measure storage before choosing shared hosting.
-
-Application runtime commands and remaining dependency versions will be documented when implementation begins.
+For teammates updating an existing local setup, see [HANDOFF.md](HANDOFF.md) and [CHANGES.md](CHANGES.md).
 
 ## Data and credentials
 
-Keep monthly Lichess archives outside the repository. Set their paths through configuration;
+No dataset is committed: the 10,000 and 100,000-game sets, the 1M set and the monthly archives are on the group
+Google Drive, and the small sets go in `data/` when used. Set their paths through configuration;
 do not hardcode a member's local path. Never read a complete archive into memory or commit it.
 Keep database volumes, dumps, credentials and generated logs outside Git.
 The checked-in .gitignore excludes common versions of these files.

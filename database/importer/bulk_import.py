@@ -20,7 +20,8 @@ from psycopg.conninfo import conninfo_to_dict
 from pymongo import MongoClient
 from pymongo.errors import BulkWriteError
 
-from import_lichess import ImportConflict, SourceBuilder, positive, prepare
+from import_lichess import (ImportConflict, SourceBuilder, positive, prepare, refresh_player_totals, same_document,
+                            write_search_rows)
 
 CHUNK_BYTES = 8 * 1024 * 1024
 TASK_GAMES = 200
@@ -167,7 +168,7 @@ def write_metadata(conn, caches, batch):
         resolve_openings(conn, caches['openings'], batch)
         resolve_tournaments(conn, caches['tournaments'], batch)
         resolve_time_controls(conn, caches['controls'], batch)
-        for metadata, _, opening, tournament, _, _, control in batch:
+        for metadata, _, opening, tournament, _, _, control, _ in batch:
             metadata['opening_id'] = caches['openings'][opening] if opening[1] is not None else None
             metadata['tournament_id'] = caches['tournaments'][tournament] if tournament is not None else None
             metadata['time_control_id'] = caches['controls'][control] if control[0] is not None else None
@@ -218,7 +219,7 @@ def ensure_documents(collection, documents):
     expected = {document['_id']: document for document in documents}
     stored = {document['_id']: document for document in collection.find({'_id': {'$in': list(expected)}})}
     for game_id, document in stored.items():
-        if document != expected[game_id]:
+        if not same_document(document, expected[game_id]):
             raise ImportConflict(f'Existing MongoDB document differs from the complete source record: {game_id}')
     missing = [document for game_id, document in expected.items() if game_id not in stored]
     if not missing:
@@ -231,7 +232,8 @@ def ensure_documents(collection, documents):
     written = {document['_id']: document
                for document in collection.find({'_id': {'$in': [document['_id'] for document in missing]}})}
     for document in missing:
-        if written.get(document['_id']) != document:
+        stored_now = written.get(document['_id'])
+        if stored_now is None or not same_document(stored_now, document):
             raise ImportConflict(f"MongoDB document verification failed: {document['_id']}")
 
 
@@ -248,8 +250,10 @@ def import_batch(conn, mongo, caches, batch):
             without = [p[0]['game_id'] for p in batch if p[5] is None]
             if without and mongo.game_analysis.find_one({'_id': {'$in': without}}, {'_id': 1}) is not None:
                 raise ImportConflict('Unexpected analysis document')
-            if unfinished:
-                with conn.transaction():
+            with conn.transaction():
+                # Missing search rows are also added for games that were already ready
+                write_search_rows(conn, {p[0]['game_id']: p[7] for p in batch})
+                if unfinished:
                     conn.execute("UPDATE games SET import_state='ready' WHERE game_id = ANY(%s)", (unfinished,))
         except Exception:
             if unfinished:
@@ -375,7 +379,10 @@ def main():
             if not {'game_moves', 'game_analysis'} <= set(mongo.list_collection_names()):
                 raise ValueError('Apply MongoDB schemas before importing')
             conn.execute('SET search_path = public, pg_catalog')
-            process(conn, mongo)
+            try:
+                process(conn, mongo)
+            finally:
+                refresh_player_totals(conn, best_effort=True)
     if counts['processed'] == 0:
         raise ValueError('No PGN games were found')
     elapsed = time.monotonic() - started

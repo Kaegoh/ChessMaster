@@ -1,0 +1,8 @@
+{
+  "heavy_player": 3255, "heavy_opening": 280, "heavy_tc": 10,
+  "typical_player": 170, "typical_tc": 6,
+  "date_from": "2025-01-01T00:00:00Z", "date_to": "2025-01-16T00:00:00Z",
+  "day_from": "2025-01-15T00:00:00Z", "day_to": "2025-01-16T00:00:00Z",
+  "common_tc": 2, "rare_tc": 84, "mid_tc": 11,
+  "common_opening": 120
+}
