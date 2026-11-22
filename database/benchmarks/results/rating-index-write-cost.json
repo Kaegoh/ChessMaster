@@ -1,0 +1,108 @@
+{
+ "run_at": "2026-11-18T09:44:23+00:00",
+ "dataset": "1M demo dataset (local chessmaster): 2000000 participant rows, 1,000,000 games",
+ "method": "Scratch table in chessmaster_backend_test with the existing three game_player indexes, no foreign keys or triggers. Bulk load: all participant rows of the 1M dataset from an empty table, COPY in batches of 2000 games per transaction, in import order. Variants: none (no rating index), maintained (rating index present during the load), rebuilt (loaded without it, then built). Uploads: the newest 2000 games deleted, then re-inserted one game per transaction, ending at the full dataset. 3 alternating repeats, medians.",
+ "summary": {
+  "none": {
+   "load_s": 19.54,
+   "build_s": null,
+   "upload_ms_per_game": 0.199,
+   "index_bytes_after_load": null,
+   "index_bytes_after_uploads": null
+  },
+  "maintained": {
+   "load_s": 28.9,
+   "build_s": null,
+   "upload_ms_per_game": 0.214,
+   "index_bytes_after_load": 82206720,
+   "index_bytes_after_uploads": 82370560
+  },
+  "rebuilt": {
+   "load_s": 20.57,
+   "build_s": 3.45,
+   "upload_ms_per_game": 0.249,
+   "index_bytes_after_load": 62873600,
+   "index_bytes_after_uploads": 62873600
+  }
+ },
+ "raw": {
+  "none": [
+   {
+    "load_s": 19.23,
+    "build_s": null,
+    "upload_ms_per_game": 0.19,
+    "index_bytes_after_load": null,
+    "index_bytes_after_uploads": null,
+    "rows_at_end": 2000000
+   },
+   {
+    "load_s": 19.54,
+    "build_s": null,
+    "upload_ms_per_game": 0.199,
+    "index_bytes_after_load": null,
+    "index_bytes_after_uploads": null,
+    "rows_at_end": 2000000
+   },
+   {
+    "load_s": 21.28,
+    "build_s": null,
+    "upload_ms_per_game": 0.21,
+    "index_bytes_after_load": null,
+    "index_bytes_after_uploads": null,
+    "rows_at_end": 2000000
+   }
+  ],
+  "maintained": [
+   {
+    "load_s": 25.6,
+    "build_s": null,
+    "upload_ms_per_game": 0.195,
+    "index_bytes_after_load": 82206720,
+    "index_bytes_after_uploads": 82370560,
+    "rows_at_end": 2000000
+   },
+   {
+    "load_s": 29.01,
+    "build_s": null,
+    "upload_ms_per_game": 0.217,
+    "index_bytes_after_load": 82206720,
+    "index_bytes_after_uploads": 82370560,
+    "rows_at_end": 2000000
+   },
+   {
+    "load_s": 28.9,
+    "build_s": null,
+    "upload_ms_per_game": 0.214,
+    "index_bytes_after_load": 82206720,
+    "index_bytes_after_uploads": 82370560,
+    "rows_at_end": 2000000
+   }
+  ],
+  "rebuilt": [
+   {
+    "load_s": 20.36,
+    "build_s": 3.03,
+    "upload_ms_per_game": 0.238,
+    "index_bytes_after_load": 62873600,
+    "index_bytes_after_uploads": 62873600,
+    "rows_at_end": 2000000
+   },
+   {
+    "load_s": 20.57,
+    "build_s": 3.45,
+    "upload_ms_per_game": 0.28,
+    "index_bytes_after_load": 62873600,
+    "index_bytes_after_uploads": 62873600,
+    "rows_at_end": 2000000
+   },
+   {
+    "load_s": 20.81,
+    "build_s": 3.6,
+    "upload_ms_per_game": 0.249,
+    "index_bytes_after_load": 62873600,
+    "index_bytes_after_uploads": 62873600,
+    "rows_at_end": 2000000
+   }
+  ]
+ }
+}
