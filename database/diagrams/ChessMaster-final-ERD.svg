@@ -1,0 +1,469 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -40 1130 1027" width="1130" height="1027" font-family="Helvetica, Arial, sans-serif">
+<rect x="-60" y="-40" width="1130" height="1027" fill="white"/>
+<text x="-50" y="-18" font-size="14" font-weight="bold">ChessMaster ER diagram (PostgreSQL migrations 001 to 015, MongoDB collections)</text>
+<path d="M0,172.5 L-8,172.5 L-8,30.5 L0,30.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M0,166.5 L-10,172.5 L0,178.5" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="-17" cy="172.5" r="3" fill="white" stroke="#444"/>
+<path d="M-6,25.5 v10 M-10,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M0,280.5 L-8,280.5 L-8,30.5 L0,30.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M0,274.5 L-10,280.5 L0,286.5" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="-17" cy="280.5" r="3" fill="white" stroke="#444"/>
+<path d="M-6,25.5 v10 M-10,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M0,405.5 L-16,405.5 L-16,263.5 L0,263.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M0,399.5 L-10,405.5 L0,411.5" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="-17" cy="405.5" r="3" fill="white" stroke="#444"/>
+<path d="M-6,258.5 v10 M-10,258.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M210,422.5 L218,422.5 L218,30.5 L280,30.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M210,416.5 L220,422.5 L210,428.5" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="227" cy="422.5" r="3" fill="white" stroke="#444"/>
+<path d="M274,25.5 v10 M270,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M280,200.5 L226,200.5 L226,30.5 L210,30.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M280,194.5 L270,200.5 L280,206.5" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="263" cy="200.5" r="3" fill="white" stroke="#444"/>
+<path d="M216,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="227" cy="30.5" r="3" fill="white" stroke="#444"/>
+<path d="M490,149.5 L498,149.5 L498,30.5 L560,30.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M490,143.5 L500,149.5 L490,155.5" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="507" cy="149.5" r="3" fill="white" stroke="#444"/>
+<path d="M554,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="543" cy="30.5" r="3" fill="white" stroke="#444"/>
+<path d="M490,166.5 L506,166.5 L506,121.5 L560,121.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M490,160.5 L500,166.5 L490,172.5" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="507" cy="166.5" r="3" fill="white" stroke="#444"/>
+<path d="M554,116.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="543" cy="121.5" r="3" fill="white" stroke="#444"/>
+<path d="M490,183.5 L514,183.5 L514,229.5 L560,229.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M490,177.5 L500,183.5 L490,189.5" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="507" cy="183.5" r="3" fill="white" stroke="#444"/>
+<path d="M554,224.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="543" cy="229.5" r="3" fill="white" stroke="#444"/>
+<path d="M560,354.5 L522,354.5 L522,30.5 L490,30.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M560,348.5 L550,354.5 L560,360.5" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="543" cy="354.5" r="3" fill="white" stroke="#444"/>
+<path d="M496,25.5 v10 M500,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M560,388.5 L552,388.5 L552,496.5 L560,496.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M560,382.5 L550,388.5 L560,394.5" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="543" cy="388.5" r="3" fill="white" stroke="#444"/>
+<path d="M554,491.5 v10 M550,491.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M280,325.5 L272,325.5 L272,30.5 L280,30.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M274,320.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="263" cy="325.5" r="3" fill="white" stroke="#444"/>
+<path d="M274,25.5 v10 M270,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M280,416.5 L272,416.5 L272,30.5 L280,30.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M274,411.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="263" cy="416.5" r="3" fill="white" stroke="#444"/>
+<path d="M274,25.5 v10 M270,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M280,490.5 L272,490.5 L272,30.5 L280,30.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M274,485.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="263" cy="490.5" r="3" fill="white" stroke="#444"/>
+<path d="M274,25.5 v10 M270,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M280,564.5 L272,564.5 L272,30.5 L280,30.5" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M274,559.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="263" cy="564.5" r="3" fill="white" stroke="#444"/>
+<path d="M274,25.5 v10 M270,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M280,655.5 L264,655.5 L264,30.5 L280,30.5" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,3"/>
+<path d="M280,649.5 L270,655.5 L280,661.5" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="263" cy="655.5" r="3" fill="white" stroke="#444"/>
+<path d="M274,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="263" cy="30.5" r="3" fill="white" stroke="#444"/>
+<path d="M210,513.5 L234,513.5 L234,30.5 L280,30.5" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,3"/>
+<path d="M216,508.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="227" cy="513.5" r="3" fill="white" stroke="#444"/>
+<path d="M274,25.5 v10 M270,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M210,723.5 L234,723.5 L234,30.5 L280,30.5" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,3"/>
+<path d="M216,718.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="227" cy="723.5" r="3" fill="white" stroke="#444"/>
+<path d="M274,25.5 v10 M270,25.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M840,496.5 L778,496.5 L778,496.5 L770,496.5" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,3"/>
+<path d="M834,491.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="823" cy="496.5" r="3" fill="white" stroke="#444"/>
+<path d="M776,491.5 v10 M780,491.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<path d="M840,604.5 L778,604.5 L778,496.5 L770,496.5" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,3"/>
+<path d="M840,598.5 L830,604.5 L840,610.5" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="823" cy="604.5" r="3" fill="white" stroke="#444"/>
+<path d="M776,491.5 v10 M780,491.5 v10" fill="none" stroke="#444" stroke-width="1"/>
+<rect x="0" y="0" width="210" height="107" fill="white" stroke="#6c8ebf"/>
+<rect x="0" y="0" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="8" y="15" font-size="12" font-weight="bold">users</text>
+<text x="6" y="34.5" font-size="9" fill="#555">PK</text>
+<text x="40" y="34.5" font-size="10.5" font-weight="bold">user_id</text>
+<text x="204" y="34.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="6" y="51.5" font-size="9" fill="#555">U</text>
+<text x="40" y="51.5" font-size="10.5">username</text>
+<text x="204" y="51.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="6" y="68.5" font-size="9" fill="#555"></text>
+<text x="40" y="68.5" font-size="10.5">password_hash</text>
+<text x="204" y="68.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="6" y="85.5" font-size="9" fill="#555"></text>
+<text x="40" y="85.5" font-size="10.5">role</text>
+<text x="204" y="85.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="6" y="102.5" font-size="9" fill="#555"></text>
+<text x="40" y="102.5" font-size="10.5">created_at</text>
+<text x="204" y="102.5" font-size="9.5" fill="#666" text-anchor="end">timestamptz</text>
+<rect x="0" y="125" width="210" height="90" fill="white" stroke="#6c8ebf"/>
+<rect x="0" y="125" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="8" y="140" font-size="12" font-weight="bold">app_session</text>
+<text x="6" y="159.5" font-size="9" fill="#555">PK</text>
+<text x="40" y="159.5" font-size="10.5" font-weight="bold">token_hash</text>
+<text x="204" y="159.5" font-size="9.5" fill="#666" text-anchor="end">bytea</text>
+<text x="6" y="176.5" font-size="9" fill="#555">FK</text>
+<text x="40" y="176.5" font-size="10.5">user_id</text>
+<text x="204" y="176.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="6" y="193.5" font-size="9" fill="#555"></text>
+<text x="40" y="193.5" font-size="10.5">created_at</text>
+<text x="204" y="193.5" font-size="9.5" fill="#666" text-anchor="end">timestamptz</text>
+<text x="6" y="210.5" font-size="9" fill="#555"></text>
+<text x="40" y="210.5" font-size="10.5">expires_at</text>
+<text x="204" y="210.5" font-size="9.5" fill="#666" text-anchor="end">timestamptz</text>
+<rect x="0" y="233" width="210" height="124" fill="white" stroke="#6c8ebf"/>
+<rect x="0" y="233" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="8" y="248" font-size="12" font-weight="bold">playlist</text>
+<text x="6" y="267.5" font-size="9" fill="#555">PK</text>
+<text x="40" y="267.5" font-size="10.5" font-weight="bold">playlist_id</text>
+<text x="204" y="267.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="6" y="284.5" font-size="9" fill="#555">FK U</text>
+<text x="40" y="284.5" font-size="10.5">user_id</text>
+<text x="204" y="284.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="6" y="301.5" font-size="9" fill="#555">U</text>
+<text x="40" y="301.5" font-size="10.5">name</text>
+<text x="204" y="301.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="6" y="318.5" font-size="9" fill="#555"></text>
+<text x="40" y="318.5" font-size="10.5">description</text>
+<text x="204" y="318.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="6" y="335.5" font-size="9" fill="#555"></text>
+<text x="40" y="335.5" font-size="10.5">created_at</text>
+<text x="204" y="335.5" font-size="9.5" fill="#666" text-anchor="end">timestamptz</text>
+<text x="6" y="352.5" font-size="9" fill="#555"></text>
+<text x="40" y="352.5" font-size="10.5">updated_at</text>
+<text x="204" y="352.5" font-size="9.5" fill="#666" text-anchor="end">timestamptz</text>
+<rect x="0" y="375" width="210" height="90" fill="white" stroke="#6c8ebf"/>
+<rect x="0" y="375" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="8" y="390" font-size="12" font-weight="bold">playlist_game</text>
+<text x="6" y="409.5" font-size="9" fill="#555">PK FK</text>
+<text x="40" y="409.5" font-size="10.5" font-weight="bold">playlist_id</text>
+<text x="204" y="409.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="6" y="426.5" font-size="9" fill="#555">PK FK</text>
+<text x="40" y="426.5" font-size="10.5" font-weight="bold">game_id</text>
+<text x="204" y="426.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="6" y="443.5" font-size="9" fill="#555"></text>
+<text x="40" y="443.5" font-size="10.5">added_at</text>
+<text x="204" y="443.5" font-size="9.5" fill="#666" text-anchor="end">timestamptz</text>
+<text x="6" y="460.5" font-size="9" fill="#555"></text>
+<text x="40" y="460.5" font-size="10.5">note</text>
+<text x="204" y="460.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<rect x="0" y="483" width="210" height="192" fill="white" stroke="#82b366"/>
+<rect x="0" y="483" width="210" height="22" fill="#d5e8d4" stroke="#82b366"/>
+<text x="8" y="498" font-size="12" font-weight="bold">game_moves</text>
+<text x="6" y="517.5" font-size="9" fill="#555">PK</text>
+<text x="40" y="517.5" font-size="10.5" font-weight="bold">_id = game_id</text>
+<text x="204" y="517.5" font-size="9.5" fill="#666" text-anchor="end">string</text>
+<text x="6" y="534.5" font-size="9" fill="#555"></text>
+<text x="40" y="534.5" font-size="10.5">schema_version</text>
+<text x="204" y="534.5" font-size="9.5" fill="#666" text-anchor="end">int</text>
+<text x="6" y="551.5" font-size="9" fill="#555"></text>
+<text x="40" y="551.5" font-size="10.5">content_hash</text>
+<text x="204" y="551.5" font-size="9.5" fill="#666" text-anchor="end">string</text>
+<text x="6" y="568.5" font-size="9" fill="#555"></text>
+<text x="40" y="568.5" font-size="10.5">initial_fen</text>
+<text x="204" y="568.5" font-size="9.5" fill="#666" text-anchor="end">string</text>
+<text x="6" y="585.5" font-size="9" fill="#555"></text>
+<text x="40" y="585.5" font-size="10.5">source_headers</text>
+<text x="204" y="585.5" font-size="9.5" fill="#666" text-anchor="end">object</text>
+<text x="6" y="602.5" font-size="9" fill="#555"></text>
+<text x="40" y="602.5" font-size="10.5">original_pgn</text>
+<text x="204" y="602.5" font-size="9.5" fill="#666" text-anchor="end">string</text>
+<text x="6" y="619.5" font-size="9" fill="#555"></text>
+<text x="40" y="619.5" font-size="10.5">moves[]: ply, move_number,</text>
+<text x="204" y="619.5" font-size="9.5" fill="#666" text-anchor="end">array</text>
+<text x="6" y="636.5" font-size="9" fill="#555"></text>
+<text x="40" y="636.5" font-size="10.5">  color, san, uci,</text>
+<text x="6" y="653.5" font-size="9" fill="#555"></text>
+<text x="40" y="653.5" font-size="10.5">  position_before, clock_ms</text>
+<text x="6" y="670.5" font-size="9" fill="#555"></text>
+<text x="40" y="670.5" font-size="10.5">endgame: family, type or null</text>
+<text x="204" y="670.5" font-size="9.5" fill="#666" text-anchor="end">object</text>
+<rect x="0" y="693" width="210" height="124" fill="white" stroke="#82b366"/>
+<rect x="0" y="693" width="210" height="22" fill="#d5e8d4" stroke="#82b366"/>
+<text x="8" y="708" font-size="12" font-weight="bold">game_analysis</text>
+<text x="6" y="727.5" font-size="9" fill="#555">PK</text>
+<text x="40" y="727.5" font-size="10.5" font-weight="bold">_id = game_id</text>
+<text x="204" y="727.5" font-size="9.5" fill="#666" text-anchor="end">string</text>
+<text x="6" y="744.5" font-size="9" fill="#555"></text>
+<text x="40" y="744.5" font-size="10.5">schema_version</text>
+<text x="204" y="744.5" font-size="9.5" fill="#666" text-anchor="end">int</text>
+<text x="6" y="761.5" font-size="9" fill="#555"></text>
+<text x="40" y="761.5" font-size="10.5">content_hash</text>
+<text x="204" y="761.5" font-size="9.5" fill="#666" text-anchor="end">string</text>
+<text x="6" y="778.5" font-size="9" fill="#555"></text>
+<text x="40" y="778.5" font-size="10.5">source</text>
+<text x="204" y="778.5" font-size="9.5" fill="#666" text-anchor="end">string</text>
+<text x="6" y="795.5" font-size="9" fill="#555"></text>
+<text x="40" y="795.5" font-size="10.5">score_perspective</text>
+<text x="204" y="795.5" font-size="9.5" fill="#666" text-anchor="end">string</text>
+<text x="6" y="812.5" font-size="9" fill="#555"></text>
+<text x="40" y="812.5" font-size="10.5">evaluations[]: ply, cp or mate</text>
+<text x="204" y="812.5" font-size="9.5" fill="#666" text-anchor="end">array</text>
+<rect x="0" y="835" width="210" height="90" fill="white" stroke="#82b366"/>
+<rect x="0" y="835" width="210" height="22" fill="#d5e8d4" stroke="#82b366"/>
+<text x="8" y="850" font-size="12" font-weight="bold">explorer_buckets</text>
+<text x="6" y="869.5" font-size="9" fill="#555">PK</text>
+<text x="40" y="869.5" font-size="10.5" font-weight="bold">_id: {p: position, b: band}</text>
+<text x="204" y="869.5" font-size="9.5" fill="#666" text-anchor="end">object</text>
+<text x="6" y="886.5" font-size="9" fill="#555"></text>
+<text x="40" y="886.5" font-size="10.5">cells / sums: move, class,</text>
+<text x="204" y="886.5" font-size="9.5" fill="#666" text-anchor="end">object</text>
+<text x="6" y="903.5" font-size="9" fill="#555"></text>
+<text x="40" y="903.5" font-size="10.5">  analysed, rating sum, n w d l</text>
+<text x="6" y="920.5" font-size="9" fill="#555"></text>
+<text x="40" y="920.5" font-size="10.5">head docs: b = &quot;head&quot;, games</text>
+<rect x="280" y="0" width="210" height="277" fill="white" stroke="#6c8ebf"/>
+<rect x="280" y="0" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="288" y="15" font-size="12" font-weight="bold">games</text>
+<text x="286" y="34.5" font-size="9" fill="#555">PK</text>
+<text x="320" y="34.5" font-size="10.5" font-weight="bold">game_id</text>
+<text x="484" y="34.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="51.5" font-size="9" fill="#555"></text>
+<text x="320" y="51.5" font-size="10.5">source</text>
+<text x="484" y="51.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="68.5" font-size="9" fill="#555"></text>
+<text x="320" y="68.5" font-size="10.5">source_url</text>
+<text x="484" y="68.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="85.5" font-size="9" fill="#555"></text>
+<text x="320" y="85.5" font-size="10.5">result</text>
+<text x="484" y="85.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="102.5" font-size="9" fill="#555"></text>
+<text x="320" y="102.5" font-size="10.5">termination</text>
+<text x="484" y="102.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="119.5" font-size="9" fill="#555"></text>
+<text x="320" y="119.5" font-size="10.5">played_at</text>
+<text x="484" y="119.5" font-size="9.5" fill="#666" text-anchor="end">timestamptz</text>
+<text x="286" y="136.5" font-size="9" fill="#555"></text>
+<text x="320" y="136.5" font-size="10.5">rated</text>
+<text x="484" y="136.5" font-size="9.5" fill="#666" text-anchor="end">boolean</text>
+<text x="286" y="153.5" font-size="9" fill="#555">FK</text>
+<text x="320" y="153.5" font-size="10.5">opening_id</text>
+<text x="484" y="153.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="286" y="170.5" font-size="9" fill="#555">FK</text>
+<text x="320" y="170.5" font-size="10.5">time_control_id</text>
+<text x="484" y="170.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="286" y="187.5" font-size="9" fill="#555">FK</text>
+<text x="320" y="187.5" font-size="10.5">tournament_id</text>
+<text x="484" y="187.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="286" y="204.5" font-size="9" fill="#555">FK U</text>
+<text x="320" y="204.5" font-size="10.5">uploaded_by</text>
+<text x="484" y="204.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="286" y="221.5" font-size="9" fill="#555"></text>
+<text x="320" y="221.5" font-size="10.5">import_state</text>
+<text x="484" y="221.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="238.5" font-size="9" fill="#555">U</text>
+<text x="320" y="238.5" font-size="10.5">content_hash</text>
+<text x="484" y="238.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="255.5" font-size="9" fill="#555"></text>
+<text x="320" y="255.5" font-size="10.5">analysis_available</text>
+<text x="484" y="255.5" font-size="9.5" fill="#666" text-anchor="end">boolean</text>
+<text x="286" y="272.5" font-size="9" fill="#555"></text>
+<text x="320" y="272.5" font-size="10.5">imported_at</text>
+<text x="484" y="272.5" font-size="9.5" fill="#666" text-anchor="end">timestamptz</text>
+<rect x="280" y="295" width="210" height="73" fill="white" stroke="#6c8ebf"/>
+<rect x="280" y="295" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="288" y="310" font-size="12" font-weight="bold">game_move_tokens</text>
+<text x="286" y="329.5" font-size="9" fill="#555">PK FK</text>
+<text x="320" y="329.5" font-size="10.5" font-weight="bold">game_id</text>
+<text x="484" y="329.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="346.5" font-size="9" fill="#555"></text>
+<text x="320" y="346.5" font-size="10.5">ply_count</text>
+<text x="484" y="346.5" font-size="9.5" fill="#666" text-anchor="end">smallint</text>
+<text x="286" y="363.5" font-size="9" fill="#555"></text>
+<text x="320" y="363.5" font-size="10.5">tokens</text>
+<text x="484" y="363.5" font-size="9.5" fill="#666" text-anchor="end">int[]</text>
+<rect x="280" y="386" width="210" height="56" fill="white" stroke="#6c8ebf"/>
+<rect x="280" y="386" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="288" y="401" font-size="12" font-weight="bold">game_positions</text>
+<text x="286" y="420.5" font-size="9" fill="#555">PK FK</text>
+<text x="320" y="420.5" font-size="10.5" font-weight="bold">game_id</text>
+<text x="484" y="420.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="437.5" font-size="9" fill="#555"></text>
+<text x="320" y="437.5" font-size="10.5">hashes</text>
+<text x="484" y="437.5" font-size="9.5" fill="#666" text-anchor="end">bigint[]</text>
+<rect x="280" y="460" width="210" height="56" fill="white" stroke="#6c8ebf"/>
+<rect x="280" y="460" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="288" y="475" font-size="12" font-weight="bold">game_endings</text>
+<text x="286" y="494.5" font-size="9" fill="#555">PK FK</text>
+<text x="320" y="494.5" font-size="10.5" font-weight="bold">game_id</text>
+<text x="484" y="494.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="511.5" font-size="9" fill="#555"></text>
+<text x="320" y="511.5" font-size="10.5">ends_in_mate</text>
+<text x="484" y="511.5" font-size="9.5" fill="#666" text-anchor="end">boolean</text>
+<rect x="280" y="534" width="210" height="56" fill="white" stroke="#6c8ebf"/>
+<rect x="280" y="534" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="288" y="549" font-size="12" font-weight="bold">game_rating_sums</text>
+<text x="286" y="568.5" font-size="9" fill="#555">PK FK</text>
+<text x="320" y="568.5" font-size="10.5" font-weight="bold">game_id</text>
+<text x="484" y="568.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="585.5" font-size="9" fill="#555"></text>
+<text x="320" y="585.5" font-size="10.5">rating_sum</text>
+<text x="484" y="585.5" font-size="9.5" fill="#666" text-anchor="end">int</text>
+<rect x="280" y="608" width="210" height="107" fill="white" stroke="#6c8ebf"/>
+<rect x="280" y="608" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="288" y="623" font-size="12" font-weight="bold">explorer_pending</text>
+<text x="286" y="642.5" font-size="9" fill="#555">PK</text>
+<text x="320" y="642.5" font-size="10.5" font-weight="bold">op_id</text>
+<text x="484" y="642.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="286" y="659.5" font-size="9" fill="#555"></text>
+<text x="320" y="659.5" font-size="10.5">game_id</text>
+<text x="484" y="659.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="676.5" font-size="9" fill="#555"></text>
+<text x="320" y="676.5" font-size="10.5">reason</text>
+<text x="484" y="676.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="286" y="693.5" font-size="9" fill="#555"></text>
+<text x="320" y="693.5" font-size="10.5">updates</text>
+<text x="484" y="693.5" font-size="9.5" fill="#666" text-anchor="end">jsonb</text>
+<text x="286" y="710.5" font-size="9" fill="#555"></text>
+<text x="320" y="710.5" font-size="10.5">created_at</text>
+<text x="484" y="710.5" font-size="9.5" fill="#666" text-anchor="end">timestamptz</text>
+<rect x="280" y="733" width="210" height="124" fill="white" stroke="#82b366"/>
+<rect x="280" y="733" width="210" height="22" fill="#d5e8d4" stroke="#82b366"/>
+<text x="288" y="748" font-size="12" font-weight="bold">move_quality</text>
+<text x="286" y="767.5" font-size="9" fill="#555">PK</text>
+<text x="320" y="767.5" font-size="10.5" font-weight="bold">_id: {p: position, m: move}</text>
+<text x="484" y="767.5" font-size="9.5" fill="#666" text-anchor="end">object</text>
+<text x="286" y="784.5" font-size="9" fill="#555"></text>
+<text x="320" y="784.5" font-size="10.5">san</text>
+<text x="484" y="784.5" font-size="9.5" fill="#666" text-anchor="end">string</text>
+<text x="286" y="801.5" font-size="9" fill="#555"></text>
+<text x="320" y="801.5" font-size="10.5">games</text>
+<text x="484" y="801.5" font-size="9.5" fill="#666" text-anchor="end">int</text>
+<text x="286" y="818.5" font-size="9" fill="#555"></text>
+<text x="320" y="818.5" font-size="10.5">avg_loss, avg_cp_loss</text>
+<text x="484" y="818.5" font-size="9.5" fill="#666" text-anchor="end">double</text>
+<text x="286" y="835.5" font-size="9" fill="#555"></text>
+<text x="320" y="835.5" font-size="10.5">inaccuracies, mistakes, blunders</text>
+<text x="484" y="835.5" font-size="9.5" fill="#666" text-anchor="end">int</text>
+<text x="286" y="852.5" font-size="9" fill="#555"></text>
+<text x="320" y="852.5" font-size="10.5">built_at</text>
+<text x="484" y="852.5" font-size="9.5" fill="#666" text-anchor="end">date</text>
+<rect x="560" y="0" width="210" height="73" fill="white" stroke="#6c8ebf"/>
+<rect x="560" y="0" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="568" y="15" font-size="12" font-weight="bold">opening</text>
+<text x="566" y="34.5" font-size="9" fill="#555">PK</text>
+<text x="600" y="34.5" font-size="10.5" font-weight="bold">opening_id</text>
+<text x="764" y="34.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="566" y="51.5" font-size="9" fill="#555">U</text>
+<text x="600" y="51.5" font-size="10.5">eco</text>
+<text x="764" y="51.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="566" y="68.5" font-size="9" fill="#555">U</text>
+<text x="600" y="68.5" font-size="10.5">name</text>
+<text x="764" y="68.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<rect x="560" y="91" width="210" height="90" fill="white" stroke="#6c8ebf"/>
+<rect x="560" y="91" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="568" y="106" font-size="12" font-weight="bold">time_control</text>
+<text x="566" y="125.5" font-size="9" fill="#555">PK</text>
+<text x="600" y="125.5" font-size="10.5" font-weight="bold">time_control_id</text>
+<text x="764" y="125.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="566" y="142.5" font-size="9" fill="#555">U</text>
+<text x="600" y="142.5" font-size="10.5">notation</text>
+<text x="764" y="142.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="566" y="159.5" font-size="9" fill="#555"></text>
+<text x="600" y="159.5" font-size="10.5">base_seconds</text>
+<text x="764" y="159.5" font-size="9.5" fill="#666" text-anchor="end">int</text>
+<text x="566" y="176.5" font-size="9" fill="#555"></text>
+<text x="600" y="176.5" font-size="10.5">increment_seconds</text>
+<text x="764" y="176.5" font-size="9.5" fill="#666" text-anchor="end">int</text>
+<rect x="560" y="199" width="210" height="107" fill="white" stroke="#6c8ebf"/>
+<rect x="560" y="199" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="568" y="214" font-size="12" font-weight="bold">tournament</text>
+<text x="566" y="233.5" font-size="9" fill="#555">PK</text>
+<text x="600" y="233.5" font-size="10.5" font-weight="bold">tournament_id</text>
+<text x="764" y="233.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="566" y="250.5" font-size="9" fill="#555">U</text>
+<text x="600" y="250.5" font-size="10.5">source</text>
+<text x="764" y="250.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="566" y="267.5" font-size="9" fill="#555">U</text>
+<text x="600" y="267.5" font-size="10.5">event_kind</text>
+<text x="764" y="267.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="566" y="284.5" font-size="9" fill="#555">U</text>
+<text x="600" y="284.5" font-size="10.5">source_tournament_id</text>
+<text x="764" y="284.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="566" y="301.5" font-size="9" fill="#555"></text>
+<text x="600" y="301.5" font-size="10.5">name</text>
+<text x="764" y="301.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<rect x="560" y="324" width="210" height="124" fill="white" stroke="#6c8ebf"/>
+<rect x="560" y="324" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="568" y="339" font-size="12" font-weight="bold">game_player</text>
+<text x="566" y="358.5" font-size="9" fill="#555">PK FK</text>
+<text x="600" y="358.5" font-size="10.5" font-weight="bold">game_id</text>
+<text x="764" y="358.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="566" y="375.5" font-size="9" fill="#555">PK</text>
+<text x="600" y="375.5" font-size="10.5" font-weight="bold">color</text>
+<text x="764" y="375.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="566" y="392.5" font-size="9" fill="#555">FK</text>
+<text x="600" y="392.5" font-size="10.5">player_id</text>
+<text x="764" y="392.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="566" y="409.5" font-size="9" fill="#555"></text>
+<text x="600" y="409.5" font-size="10.5">rating</text>
+<text x="764" y="409.5" font-size="9.5" fill="#666" text-anchor="end">int</text>
+<text x="566" y="426.5" font-size="9" fill="#555"></text>
+<text x="600" y="426.5" font-size="10.5">rating_diff</text>
+<text x="764" y="426.5" font-size="9.5" fill="#666" text-anchor="end">int</text>
+<text x="566" y="443.5" font-size="9" fill="#555"></text>
+<text x="600" y="443.5" font-size="10.5">title_at_game</text>
+<text x="764" y="443.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<rect x="560" y="466" width="210" height="107" fill="white" stroke="#6c8ebf"/>
+<rect x="560" y="466" width="210" height="22" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="568" y="481" font-size="12" font-weight="bold">players</text>
+<text x="566" y="500.5" font-size="9" fill="#555">PK</text>
+<text x="600" y="500.5" font-size="10.5" font-weight="bold">player_id</text>
+<text x="764" y="500.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="566" y="517.5" font-size="9" fill="#555"></text>
+<text x="600" y="517.5" font-size="10.5">source</text>
+<text x="764" y="517.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="566" y="534.5" font-size="9" fill="#555">U</text>
+<text x="600" y="534.5" font-size="10.5">lichess_id</text>
+<text x="764" y="534.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="566" y="551.5" font-size="9" fill="#555"></text>
+<text x="600" y="551.5" font-size="10.5">username</text>
+<text x="764" y="551.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="566" y="568.5" font-size="9" fill="#555"></text>
+<text x="600" y="568.5" font-size="10.5">country_code</text>
+<text x="764" y="568.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<rect x="840" y="466" width="210" height="90" fill="white" stroke="#999999" stroke-dasharray="4,2"/>
+<rect x="840" y="466" width="210" height="22" fill="#f5f5f5" stroke="#999999" stroke-dasharray="4,2"/>
+<text x="848" y="481" font-size="12" font-weight="bold">v_player_totals</text>
+<text x="846" y="500.5" font-size="9" fill="#555">U</text>
+<text x="880" y="500.5" font-size="10.5">player_id</text>
+<text x="1044" y="500.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="846" y="517.5" font-size="9" fill="#555"></text>
+<text x="880" y="517.5" font-size="10.5">username</text>
+<text x="1044" y="517.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="846" y="534.5" font-size="9" fill="#555"></text>
+<text x="880" y="534.5" font-size="10.5">games, won, drew, lost</text>
+<text x="1044" y="534.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="846" y="551.5" font-size="9" fill="#555"></text>
+<text x="880" y="551.5" font-size="10.5">avg_rating</text>
+<text x="1044" y="551.5" font-size="9.5" fill="#666" text-anchor="end">int</text>
+<rect x="840" y="574" width="210" height="107" fill="white" stroke="#999999" stroke-dasharray="4,2"/>
+<rect x="840" y="574" width="210" height="22" fill="#f5f5f5" stroke="#999999" stroke-dasharray="4,2"/>
+<text x="848" y="589" font-size="12" font-weight="bold">v_player_board</text>
+<text x="846" y="608.5" font-size="9" fill="#555">U</text>
+<text x="880" y="608.5" font-size="10.5">player_id</text>
+<text x="1044" y="608.5" font-size="9.5" fill="#666" text-anchor="end">bigint</text>
+<text x="846" y="625.5" font-size="9" fill="#555">U</text>
+<text x="880" y="625.5" font-size="10.5">scope, period</text>
+<text x="1044" y="625.5" font-size="9.5" fill="#666" text-anchor="end">text</text>
+<text x="846" y="642.5" font-size="9" fill="#555"></text>
+<text x="880" y="642.5" font-size="10.5">games, won, drew, lost, score</text>
+<text x="846" y="659.5" font-size="9" fill="#555"></text>
+<text x="880" y="659.5" font-size="10.5">rating, peak, rating_change</text>
+<text x="1044" y="659.5" font-size="9.5" fill="#666" text-anchor="end">int</text>
+<text x="846" y="676.5" font-size="9" fill="#555"></text>
+<text x="880" y="676.5" font-size="10.5">mix, favourite_opening</text>
+<rect x="-50" y="945" width="14" height="10" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="-30" y="954" font-size="10">PostgreSQL table</text>
+<rect x="90" y="945" width="14" height="10" fill="#d5e8d4" stroke="#82b366"/>
+<text x="110" y="954" font-size="10">MongoDB collection</text>
+<rect x="230" y="945" width="14" height="10" fill="#f5f5f5" stroke="#999999" stroke-dasharray="4,2"/>
+<text x="250" y="954" font-size="10">Materialised view</text>
+<path d="M370,950 h30" stroke="#444"/><text x="406" y="954" font-size="10">foreign key</text>
+<path d="M480,950 h30" stroke="#444" stroke-dasharray="5,3"/><text x="516" y="954" font-size="10">logical link by game_id or player_id (no database constraint)</text>
+<text x="-50" y="971" font-size="10" fill="#333">Each ready game has exactly two game_player rows (deferred trigger) and one row in each derived search table; U marks a column in a unique key (games: uploaded_by with content_hash, for uploads only).</text>
+</svg>

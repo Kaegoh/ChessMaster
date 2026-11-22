@@ -69,16 +69,17 @@ FROM record r;
 -- Example: EXECUTE levl_player_record(2907);
 
 -- Rating history uses the PGN's reported rating_diff, not a difference between
--- adjacent sampled games. Category boundaries match v_player_stats.sql.
+-- adjacent sampled games. Category boundaries match v_player_stats.sql (Lichess rule,
+-- base + 40 x increment, as in backend/app/chess_rules.py).
 -- $1 player_id, $2 category (Bullet/Blitz/Rapid/Classical/Unknown), $3 limit.
 PREPARE levl_rating_history(bigint, text, integer) AS
 WITH rated_games AS (
     SELECT g.game_id, g.played_at, gp.rating,
            gp.rating_diff AS reported_change,
            CASE WHEN tc.base_seconds IS NULL THEN 'Unknown'
-                WHEN tc.base_seconds < 180 THEN 'Bullet'
-                WHEN tc.base_seconds < 600 THEN 'Blitz'
-                WHEN tc.base_seconds < 1800 THEN 'Rapid'
+                WHEN tc.base_seconds + 40 * tc.increment_seconds < 180 THEN 'Bullet'
+                WHEN tc.base_seconds + 40 * tc.increment_seconds < 480 THEN 'Blitz'
+                WHEN tc.base_seconds + 40 * tc.increment_seconds < 1500 THEN 'Rapid'
                 ELSE 'Classical' END AS time_control_category
     FROM game_player gp
     JOIN games g USING (game_id)
