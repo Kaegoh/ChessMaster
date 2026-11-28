@@ -52,7 +52,7 @@ in the designs); B and C's 1,000,000 is correct, as every game passes through th
 - C is exact everywhere at 896 MB. Its constant 60 to 98 ms on rare positions and 929 ms exact totals on very
   broad ones come from the `OR game_id = ANY(late ids)` condition, which stops PostgreSQL using the GIN
   bitmap; the late id list was empty in every case, so dropping the condition when it is empty is expected to
-  remove that cost (not yet measured).
+  remove that cost (not measured).
 
 ## Round 2: design C, 12 against 20 early plies (18 Nov 2026)
 
@@ -95,7 +95,7 @@ Findings:
 - 20 plies chosen: 448 MB more PostgreSQL storage buys exact, fast results for the opening depth people
   usually search.
 
-## Adopted (18 Nov 2026, to be confirmed by the group)
+## Adopted design
 
 Design C with 20 early plies: PostgreSQL migration 007 (`game_positions`) and MongoDB migration 002
 (`position_ply_lookup` replaces `position_before_lookup`). Query rule: no late games, plain EXISTS

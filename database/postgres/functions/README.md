@@ -103,7 +103,7 @@ The tests cover headers, clocks, comments, nested variations, annotations, compa
 
 ## Real-game check
 
-Import the group sample before running this check.
+Import a dataset before running this check.
 
 Export the sample game's original PGN and reference SAN records:
 

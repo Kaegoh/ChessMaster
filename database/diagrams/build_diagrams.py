@@ -1,7 +1,7 @@
 # Builds the final report diagrams from one layout: ER diagram (full and compact) and architecture
 # Outputs editable .drawio files and .svg files; render PNGs with headless Chrome (see README note at the end)
 #   python3 database/diagrams/build_diagrams.py
-# Schema transcribed from the local chessmaster catalogue after migrations 001 to 015 (19 November 2026)
+# Schema transcribed from the local chessmaster catalogue after migrations 001 to 015
 import html
 from pathlib import Path
 

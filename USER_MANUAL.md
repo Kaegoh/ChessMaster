@@ -300,15 +300,15 @@ then run the other two commands as above.
 Mac:
 
 ```bash
-psql -h localhost -U chessmaster_app -d chessmaster -f handoff/check_postgres.sql
-mongosh "mongodb://localhost:27017/chessmaster" --quiet --file handoff/check_mongo.js
+psql -h localhost -U chessmaster_app -d chessmaster -f checks/check_postgres.sql
+mongosh "mongodb://localhost:27017/chessmaster" --quiet --file checks/check_mongo.js
 ```
 
 Windows:
 
 ```powershell
-psql -h localhost -U chessmaster_app -d chessmaster -f handoff\check_postgres.sql
-mongosh "mongodb://localhost:27017/chessmaster" --quiet --file handoff\check_mongo.js
+psql -h localhost -U chessmaster_app -d chessmaster -f checks\check_postgres.sql
+mongosh "mongodb://localhost:27017/chessmaster" --quiet --file checks\check_mongo.js
 ```
 
 For the 10,000-game dataset these should report:
@@ -564,6 +564,7 @@ backend\.venv\Scripts\python database\importer\test_import_lichess.py data\liche
 | `database/importer/` | Bulk importer and the explorer and move cost builders |
 | `database/benchmarks/` | Benchmark scripts, raw results and summaries |
 | `queries/` | Standalone SQL and MongoDB queries |
+| `checks/` | Read-only scripts that report the schema and the data loaded (section 5) |
 | `data/` | The 10,000 and 100,000-game datasets |
 | `DATASET-1M-LINK.txt` | Download link and checksum for the 1,000,000-game dataset |
 | `README.md` | Detailed database installation notes, including pgAdmin and Compass |

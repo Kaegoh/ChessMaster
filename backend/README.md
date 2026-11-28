@@ -1,13 +1,14 @@
 # ChessMaster backend
 
 FastAPI REST API over the PostgreSQL and MongoDB databases. All routes are under `/api`.
-Currently provides accounts (register, login, logout, me), game search and detail, move analysis per game and
-per player (computed in MongoDB), playlists, PGN upload, edit and delete, and a health check.
+It provides accounts (register, login, logout, me), game search and detail, the opening explorer, endgames,
+player pages and the leaderboard, move analysis per game and per player (computed in MongoDB), playlists, PGN
+upload, edit and delete, and a health check.
 
 ## Requirements
 
 - Python **3.12**
-- PostgreSQL 18.6 and MongoDB 8.0.32 with the final schema: either the setup files in `database/setup/` on a new
+- PostgreSQL 18 and MongoDB 8.0 with the final schema: either the setup files in `database/setup/` on a new
   database (as in `USER_MANUAL.md`), or migrations 001 to 015 and MongoDB migrations 001 to 006 on an existing
   one, followed by `database/importer/backfill_search_tables.py` for games imported before the search tables
   (see `database/README.md`)
@@ -73,7 +74,7 @@ cd backend
 - The 5 s search limit covers the whole request: a search runs several statements (the count, a walk or a
   collect, a second phase, the card rows) and each is given only the time the earlier ones left
   (`search.time_left`). A first page that already found as many games as its exact total skips the second phase.
-- Explorer counts and the two databases (migration 014, added 19 November 2026). An upload, a result edit and
+- Explorer counts and the two databases (migration 014). An upload, a result edit and
   a delete change a game in PostgreSQL and must move its counts in MongoDB `explorer_buckets`. The count change
   is written to the table `explorer_pending` in the same transaction as the game change, applied to MongoDB
   after the commit and removed once applied (`explorer.record` and `explorer.drain`). Each bucket takes its
@@ -113,7 +114,7 @@ cd backend
   `game_moves`. It is the PGN as imported from the dataset or as submitted in the upload: editing an upload
   changes its SQL record, not this text. No sign-in needed. `404 not_found` for an unknown, pending or
   malformed id, and when the game has no stored PGN (logged).
-- `GET /api/games/{id}/analysis` (added 19 November 2026): move quality and clock use for one game, computed
+- `GET /api/games/{id}/analysis`: move quality and clock use for one game, computed
   by one MongoDB aggregation pipeline (`app/analysis.py`, `game_pipeline`; standalone copy in
   `queries/mongo_game_analysis.js`). The pipeline starts from the game's `game_moves` document, `$lookup`s its
   `game_analysis` document, `$unwind`s the moves, uses `$setWindowFields` with `$shift` twice (over the game
@@ -156,7 +157,7 @@ cd backend
     as 0. `null` when either clock is missing or the time control is not `base+increment`.
   - Time trouble (`timeTroubleMoves`): moves made with under 10% of the base time on the clock before the move.
   - Game phases (player view): opening = plies 1 to 20, middlegame = plies 21 to 60, endgame = ply 61 onward.
-- `GET /api/players/{username}/analysis` (added 19 November 2026): move quality over a player's analysed
+- `GET /api/players/{username}/analysis`: move quality over a player's analysed
   games. PostgreSQL supplies the game ids with the player's colour, time class, date, result and opponent
   (the newest 1,000 analysed games at most; `limited` is true when the player has more); one aggregation over
   `game_analysis` (`player_pipeline`) computes everything else: `$match` on the ids, `$unwind` of the
@@ -187,7 +188,7 @@ cd backend
   owner ignoring case (`409 playlist_name_taken`); notes up to 2,000 characters; only ready games can be
   added. Playlist routes by id allow the owner or a superuser; anyone else gets `404`, so playlists are not
   revealed. Removing an entry or a playlist never removes a game.
-- Playlists, added 19 November 2026 (migration 015): every playlist also has `description` (up to 500
+- Playlists (migration 015): every playlist has `description` (up to 500
   characters, empty string when none) and `updatedAt`, which triggers move whenever the playlist is renamed or
   described or a game is added, removed or its note changed. `POST /api/playlists` accepts `description`;
   `PATCH /api/playlists/{id}` accepts `name`, `description` or both (a blank description clears it). The list
@@ -199,13 +200,13 @@ cd backend
   message?, game?}]}` with status `added|ok|duplicate|invalid`; `dryRun` stores nothing (`ok` for a game that
   would be added). At most 100 games and 2 MB per request (the frontend sends larger files in batches) and
   2,000 plies per game. Parsing and validation are the dataset importer's (`prepare` with an uploader), so
-  uploads get the same MongoDB documents and search rows. Rules agreed 18 November 2026: every upload gets a
+  uploads get the same MongoDB documents and search rows. Rules: every upload gets a
   new `UPL:` id (a Lichess game already stored is a `duplicate`, one not stored is still kept as the upload);
   each upload has its own player rows, never merged by name; a game with no moves, no White or Black name,
   an illegal move, a result that differs from the movetext or contradicts a final checkmate, a date outside
   the year 1000 to today, or an out of range clock or evaluation is `invalid`; a game that cannot be parsed at
   all (such as thousands of nested variations) fails the request with `422`. The date is read from `UTCDate`
-  and `UTCTime`, or `Date` and `Time` when `UTCDate` is missing (agreed 19 November 2026, upload mode only), with
+  and `UTCTime`, or `Date` and `Time` when `UTCDate` is missing (upload mode only), with
   midnight UTC when there is no time and no date for a partial date such as `2026.??.??`; an invalid `UTCDate`
   rejects the game, while an unreadable `Date` or `Time` only means no date (or midnight). Games not separated by a blank
   line are split before parsing, so each record is stored exactly as it would be with the blank line. The same record again from the
@@ -215,7 +216,7 @@ cd backend
   in one transaction; a failed attempt is marked failed and the next identical upload resumes it with the
   same id. A server error on one game reports that game `invalid` with "try again" and the rest carry on;
   resending is safe. Every game is parsed before a database connection is taken.
-- `GET /api/leaderboard` (added 19 November 2026): ranked players from the materialized view `v_player_board`
+- `GET /api/leaderboard`: ranked players from the materialized view `v_player_board`
   (migration 013), which holds one row per Lichess player, scope and period for players with at least 5 games
   there. Parameters: `sort` (`games|rating|score|change|peak|avgRating|lastPlayed|username`), `order`
   (`desc|asc`), `timeClass` (`all` or `ultrabullet|bullet|blitz|rapid|classical`), `period` (`all|14|7`: the last
@@ -245,7 +246,7 @@ cd backend
   rules of Levl's queries in `queries/levl_player_queries.sql`). About 2 to 4 ms on 1M, against about 700 ms
   computed live. The view is refreshed at the end of every import run and after a superuser deletes a dataset
   game (in the background after the response). Uploaded players are not listed: each upload has its own player
-  rows, never merged by name (decided 19 November 2026); their games are found through game search.
+  rows, never merged by name; their games are found through game search.
 - `GET /api/explorer?fen=&timeClass=&ratingMin=&ratingMax=&analysed=` (contract 6.3): for a position (default the
   start), `{scopeGames, position: {games, white, draws, black}, opening: null, moves: [{san, uci, games, white,
   draws, black, quality}], topGames}`. `scopeGames` counts all ready games passing the filters; `position.games` counts

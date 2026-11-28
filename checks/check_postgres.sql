@@ -1,5 +1,5 @@
 -- Read only: reports which PostgreSQL migrations are applied and what data is loaded
--- Run: psql -h localhost -p 5432 -U chessmaster_app -d chessmaster -W -f handoff/check_postgres.sql
+-- Run: psql -h localhost -p 5432 -U chessmaster_app -d chessmaster -W -f checks/check_postgres.sql
 \pset footer off
 \echo
 \echo 'Migrations (each row checks one object that the migration creates)'

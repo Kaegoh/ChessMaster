@@ -1,4 +1,4 @@
-// Read-only, repeatable page benchmarks for task 15 on the first 1M games.
+// Read-only, repeatable page benchmarks on the first 1M games.
 // Run: mongosh mongodb://localhost:27017/chessmaster_1m --quiet --file database/benchmarks/levl_1m/mongo_move_pages.js
 const collection = db.getSiblingDB("chessmaster_1m").game_moves;
 

@@ -1,19 +1,19 @@
 # Time control index: benchmark log
 
-Zhi Nuo, 7 November 2026. Notes on how we picked the time control index, including the things that didn't work, so we can use it in the report.
+Measured by Zhi Nuo on 7 November 2026. How the time control index was chosen, including the variants that were rejected.
 
 ## Setup
 
 - MacBook, Apple silicon, 10 cores, 16 GB RAM.
-- A separate PostgreSQL 18.6 instance, not our chessmaster database. Default memory settings (shared_buffers 128MB, work_mem 4MB).
+- A separate PostgreSQL 18.6 instance, not the chessmaster database. Default memory settings (shared_buffers 128MB, work_mem 4MB).
 - Migrations 001 and 002 applied as they are.
-- Data: 10,000,000 games from the January 2025 Lichess archive (100,412,379 games). We took every 10th game or so across the whole month rather than the first 10M, because the first 10M only covers 1 to 3 January. All 31 days are in there, 294k to 340k games per day.
+- Data: 10,000,000 games from the January 2025 Lichess archive (100,412,379 games). Every 10th game or so was taken across the whole month rather than the first 10M, because the first 10M only covers 1 to 3 January. All 31 days are in there, 294k to 340k games per day.
 
 ## Getting 10M games into PostgreSQL
 
-**Our importer first.** On the first 2,000 games it managed 148 games/s with both databases, which works out to about 19 hours for 10M. It also stops the whole run on a game with no moves (aborted games). There were 5 of those in the first 2,000 and about 26,000 in the full 10M, so it couldn't run unattended anyway.
+**The importer first.** On the first 2,000 games it managed 148 games/s with both databases, which works out to about 19 hours for 10M. It also stops the whole run on a game with no moves (aborted games). There were 5 of those in the first 2,000 and about 26,000 in the full 10M, so it couldn't run unattended anyway.
 
-**So we wrote a quick bulk loader** that only fills the PostgreSQL tables. It uses the importer's own header parsing and rejection rules but skips move replay and MongoDB, which the index tests don't need. On the same 2,000 games it produced exactly the same rows as the importer. It's only for benchmarking.
+**A quick bulk loader was then written** that only fills the PostgreSQL tables. It uses the importer's own header parsing and rejection rules but skips move replay and MongoDB, which the index tests don't need. On the same 2,000 games it produced exactly the same rows as the importer. It's only for benchmarking.
 
 **Keeping indexes during the load backfired.** At 1M games it made no difference (32 s vs 36 s). At 10M it fell apart: 31 s for the first million, then 42 s, then 263 s for the third. The primary key on random game IDs stopped fitting in memory, so nearly every insert hit the disk. Dropping all keys and indexes on games and game_player, loading, then rebuilding them fixed it:
 
@@ -35,9 +35,9 @@ Zhi Nuo, 7 November 2026. Notes on how we picked the time control index, includi
 | By speed | blitz 47%, bullet 37%, rapid 15%, ultrabullet 1%, classical 0.6% |
 | Games per player | median 6, 99th percentile 108, max 2,268 (maia1, a bot) |
 
-## How we measured
+## Method
 
-Each query ran once to warm up, then 7 more times with `EXPLAIN (ANALYZE, BUFFERS)`. We report the median. `results/<variant>/summary.json` has the median, min, max, pages touched and which index was used. The other JSON files are the raw EXPLAIN output. These are warm cache numbers only.
+Each query ran once to warm up, then 7 more times with `EXPLAIN (ANALYZE, BUFFERS)`. The median is reported. `results/<variant>/summary.json` has the median, min, max, pages touched and which index was used. The other JSON files are the raw EXPLAIN output. These are warm cache numbers only.
 
 | Query | What it does |
 |---|---|
@@ -52,7 +52,7 @@ Each query ran once to warm up, then 7 more times with `EXPLAIN (ANALYZE, BUFFER
 | Q6a | Win/draw/loss counts for 600+5 |
 | Q6b | Win/draw/loss counts for every time control |
 
-## Index options we tried
+## Index options tested
 
 | Variant | Index | Size |
 |---|---|---|
@@ -83,12 +83,12 @@ What changed at each step:
 - **V2:** `import_state` only lives in the table, so even V1 had to check every row. Making the index ready-only means it doesn't, and the count goes from 148 ms to 6 ms.
 - **V3:** adding `result` lets the win/draw/loss query run from the index alone (334 ms to 10 ms) for 4 MB more.
 - **V4:** barely moved the player queries (1.22 to 0.91 ms, and Q1c got slightly slower). One player only has a few thousand games, so those queries are fast already. Passing this to Yuanwei for the player index task.
-- **Speed categories:** bullet and blitz are so common that scanning by date finds 50 straight away, and classical still only takes 1.5 ms. We don't need a speed column.
-- **Q6b** reads the whole table no matter what. If we want stats for every time control, a materialized view makes more sense.
+- **Speed categories:** bullet and blitz are so common that scanning by date finds 50 straight away, and classical still only takes 1.5 ms. A speed column is not needed.
+- **Q6b** reads the whole table no matter what. For statistics on every time control, a materialized view makes more sense.
 
 ## Cost on inserts
 
-We inserted 100k copied rows and rolled back, 5 times each:
+100k copied rows were inserted and rolled back, 5 times each:
 
 | Index | Median |
 |---|---|
@@ -98,7 +98,7 @@ We inserted 100k copied rows and rolled back, 5 times each:
 
 That's about 0.14 ms more per game. The importer takes about 6.8 ms per game, so roughly 2% slower imports. The runs were noisy (V3 ranged 31.7 to 59.8 s).
 
-## What we went with
+## Chosen index
 
 V3, in migration 003. It replaces the old index.
 
@@ -113,11 +113,11 @@ DROP INDEX games_time_control_lookup;
 Why:
 
 - Counting by time control and date went from 2 s to 7 ms, and results for one time control from 1.6 s to 10 ms.
-- Column order follows the usual B-tree rule: the exact-match column first, then the column we filter by range and sort on, then game_id so paging is stable.
+- Column order follows the usual B-tree rule: the exact-match column first, then the column filtered by range and sorted on, then game_id so paging is stable.
 - The app only ever shows ready games, so the partial index matches every search.
 - Costs about 410 MB more at 10M games and about 2% on imports.
 
-Downsides we're accepting:
+Accepted downsides:
 
 - Deleting a row from `time_control` would have to scan games for the foreign key check. The app never does that.
 - It doesn't help the player queries. Those use the player index and are already 1 to 2 ms.

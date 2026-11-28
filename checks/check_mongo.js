@@ -1,5 +1,5 @@
 // Read only: reports which MongoDB migrations are applied and what data is loaded
-// Run: mongosh "mongodb://localhost:27017/chessmaster" --quiet --file handoff/check_mongo.js
+// Run: mongosh "mongodb://localhost:27017/chessmaster" --quiet --file checks/check_mongo.js
 const has = (name) => db.getCollectionInfos({name}).length === 1;
 const indexes = has("game_moves") ? db.game_moves.getIndexes().map((i) => i.name) : [];
 const buckets = db.getCollectionInfos({name: "explorer_buckets"})[0];

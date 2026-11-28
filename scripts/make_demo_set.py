@@ -163,7 +163,7 @@ def main():
         sys.exit('--analysed must be between 0 and 1')
     ids, summary = choose(rows, must, args.games, args.analysed)
 
-    # Same fingerprint as handoff/check_postgres.sql prints after the import
+    # Same fingerprint as checks/check_postgres.sql prints after the import
     digest = hashlib.sha256('\n'.join(sorted(ids)).encode())
     with MongoClient(args.mongo_uri, serverSelectionTimeoutMS=10000) as client:
         moves = client[args.mongo_db].game_moves

@@ -1,7 +1,7 @@
 BEGIN;
 SET LOCAL search_path = public, pg_catalog;
 
--- Outbox for the explorer counts kept in MongoDB explorer_buckets (added 19 Nov 2026).
+-- Outbox for the explorer counts kept in MongoDB explorer_buckets.
 -- An upload, a result edit or a delete changes a game in PostgreSQL and must then move its counts in
 -- MongoDB. The two databases cannot commit together, so the count change is written here in the same
 -- transaction as the game change, applied to MongoDB afterwards, and removed once it is fully applied.
