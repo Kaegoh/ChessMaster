@@ -210,10 +210,12 @@ and large archive throughput have not been established.
 
 ## Checks
 
-The validation tests use the original group sample and make no database writes:
+The validation tests make no database writes and work on any Lichess sample, plain or compressed (a `.zst`
+file needs `zstd` on PATH). They read the first 200 games, pick the first finished game with moves and no
+title, country or evaluations, and derive every edit from it, so the 10k, 100k and 1M sets all qualify:
 
 ```text
-python database/importer/test_import_lichess.py path/to/sample.pgn
+python database/importer/test_import_lichess.py data/lichess-2025-01-demo-10k.pgn.zst
 ```
 
 The sample import was checked on PostgreSQL 18.6 and MongoDB 8.0.32: 1000 games,

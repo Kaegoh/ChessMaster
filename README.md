@@ -10,16 +10,16 @@ through shared game identifiers.
 
 ## Requirements
 
-- PostgreSQL **18.6**
-- MongoDB Community Server **8.0.32**
+- PostgreSQL **18** (developed on 18.6, also tested on 18.7)
+- MongoDB Community Server **8.0** (developed on 8.0.32, also tested on 8.0.23)
 
-The group uses native installations on Windows and macOS. Docker is not required.
-Coordinate version upgrades. Each teammate sets up local databases; Git does not transfer their contents.
+Both databases are installed natively on Windows or macOS. Docker is not required.
+Each machine has its own local databases; Git does not transfer their contents.
 
 After installing both databases below, continue with [USER_MANUAL.md](USER_MANUAL.md) to load data and run
 the site.
 
-## PostgreSQL 18.6
+## PostgreSQL 18
 
 Commands below assume port 5432. Substitute the installation port if it differs.
 
@@ -27,7 +27,7 @@ Commands below assume port 5432. Substitute the installation port if it differs.
 
 #### 1. Install PostgreSQL
 
-Download **PostgreSQL 18.6 for Windows x86-64** for a 64-bit Intel or AMD machine from the
+Download the latest **PostgreSQL 18 for Windows x86-64** for a 64-bit Intel or AMD machine from the
 [EDB PostgreSQL downloads page](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads).
 Install the PostgreSQL server and command-line tools. Include pgAdmin if graphical access is preferred.
 Keep the administrator password chosen during installation private and note the selected port.
@@ -51,7 +51,7 @@ Password characters may not appear while typing. At the `postgres=#` prompt, run
 SHOW server_version;
 ```
 
-Confirm the running server reports 18.6 before continuing.
+Confirm the running server reports version 18 before continuing.
 
 #### 3. Set up the project database
 
@@ -129,7 +129,7 @@ PostgreSQL 18 service is running. Confirm the port matches the installation sett
 
 #### 1. Install PostgreSQL
 
-Download **PostgreSQL 18.6 for macOS**, choosing the package matching Apple silicon or Intel,
+Download the latest **PostgreSQL 18 for macOS**, choosing the package matching Apple silicon or Intel,
 from the [EDB PostgreSQL downloads page](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads).
 Install the server and command-line tools; pgAdmin is available for graphical access.
 Keep the administrator password and selected port private.
@@ -141,9 +141,8 @@ brew install postgresql@18
 brew services start postgresql@18
 ```
 
-Choose one installation method. The Homebrew formula selects major version 18 and currently
-supplies 18.6; it does not permanently pin the minor release. If it supplies a newer minor release,
-coordinate the version with the group before proceeding.
+Choose one installation method. The Homebrew formula selects major version 18 and supplies its
+latest minor release, which is fine to use.
 
 #### 2. Access PostgreSQL
 
@@ -168,7 +167,7 @@ SHOW server_version;
 SELECT version();
 ```
 
-The server version should be 18.6. Processor, operating system and compiler text may differ.
+The server version should start with 18. Processor, operating system and compiler text may differ.
 The confirmed Homebrew installation returned:
 
 ```text
@@ -230,9 +229,9 @@ brew services start postgresql@18
 References: [psql documentation](https://www.postgresql.org/docs/18/app-psql.html)
 and [pgAdmin connections](https://www.pgadmin.org/docs/pgadmin4/latest/connecting.html).
 
-## MongoDB Community Server 8.0.32
+## MongoDB Community Server 8.0
 
-Use server version **8.0.32**. The MongoDB Shell, mongosh, has its own version number;
+Use a server version in the **8.0** series. The MongoDB Shell, mongosh, has its own version number;
 verify the server through `db.version()` rather than `mongosh --version`.
 These instructions use a localhost development server on port 27017 without database
 authentication configured. Keep it bound to localhost; cloud credentials are configured separately.
@@ -241,7 +240,7 @@ authentication configured. Keep it bound to localhost; cloud credentials are con
 
 #### 1. Install MongoDB
 
-Download **8.0.32**, platform **Windows x64**, package **msi**, from the
+Download the latest **8.0** release, platform **Windows x64**, package **msi**, from the
 [MongoDB Community Server download page](https://www.mongodb.com/try/download/community).
 MongoDB 8.0 supports Windows 11 and Windows Server 2022 on x86-64.
 
@@ -270,7 +269,7 @@ db.version()
 db.runCommand({ ping: 1 })
 ```
 
-Expect version **8.0.32** and `ok: 1`.
+Expect a version starting with **8.0** and `ok: 1`.
 
 #### 3. Set up the project database
 
@@ -323,8 +322,7 @@ brew update
 brew install mongodb-community@8.0
 ```
 
-The formula selects the 8.0 series and currently supplies 8.0.32. It does not permanently
-pin the patch version; coordinate with the group if a later patch is supplied.
+The formula selects the 8.0 series and supplies its latest patch release, which is fine to use.
 The Homebrew installation includes mongosh and the MongoDB Database Tools.
 
 #### 2. Access MongoDB
@@ -343,7 +341,7 @@ db.version()
 db.runCommand({ ping: 1 })
 ```
 
-Expect version **8.0.32** and `ok: 1`.
+Expect a version starting with **8.0** and `ok: 1`.
 
 #### 3. Set up the project database
 
@@ -403,14 +401,12 @@ data: install the software, install the code, create the schema from `database/s
 and start the backend and frontend. It also covers the larger datasets, accounts, a tour of the features and
 troubleshooting.
 
-For teammates updating an existing local setup, see `HANDOFF.md` and `CHANGES.md` in the Git repository (team notes, not part of the submission).
-
 ## Data and credentials
 
-No dataset is committed: the 10,000 and 100,000-game sets, the 1M set and the monthly archives are on the group
-Google Drive, and the small sets go in `data/` when used. Set their paths through configuration;
-do not hardcode a member's local path. Never read a complete archive into memory or commit it.
-Keep database volumes, dumps, credentials and generated logs outside Git.
-The checked-in .gitignore excludes common versions of these files.
+No dataset is committed to Git. The submission folder includes the 10,000 and 100,000-game sets in `data/`.
+The 1,000,000-game set is too large to include; its download link and checksum are in
+[DATASET-1M-LINK.txt](DATASET-1M-LINK.txt) and in section 10 of the user manual.
+Database volumes, dumps, credentials and generated logs are kept outside Git;
+the checked-in .gitignore excludes common versions of these files.
 
 Data source: https://database.lichess.org/

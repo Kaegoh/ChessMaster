@@ -1,4 +1,4 @@
-# Levl's 1M handoff: tasks 4, 11, and 15
+# Player and search query benchmarks on 1M games
 
 This package uses the first 1,000,000 records from the shared January 2025 PGN, loaded into local `chessmaster_1m` by Zhi Nuo's new importer. It is a benchmark and query handoff, not an API or a change to the team's existing search files. All database checks here were read-only.
 

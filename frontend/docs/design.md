@@ -1050,7 +1050,7 @@ File and component boundaries inside each feature folder, CSS modules versus a g
 sheet, the chart implementation (hand-drawn SVG as in the mockup is fine), debounce
 timings, exact responsive breakpoints, and query cache settings.
 
-## 11. Decisions for the team to confirm
+## 11. Design decisions
 
 1. React + Vite + TypeScript, not Next.js.
 2. Session cookie auth (httpOnly), not tokens in the browser. (Built this way in the backend, 6.2.)

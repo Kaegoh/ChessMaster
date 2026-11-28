@@ -69,9 +69,11 @@ Out of scope: playing chess, puzzles, and live engine analysis beyond evaluation
 
 ## Open questions that affect the final product
 
-- Final product name. The proposal says MasterChess; the repository and README say ChessMaster.
-- Final imported data volume. The proposal cites January to December 2025 monthly archives; a 1,000-game sample is imported so far.
-- What the SQL versus NoSQL comparison will measure, given that each database serves different functions.
+Two of the three open at the start are resolved, and the third has a draft:
+
+- Final product name: ChessMaster, confirmed by the user on 11 November 2026. The submitted proposal used MasterChess.
+- Final data volume: the 1M set, 1,000,000 games evenly sampled from the January 2025 archive, decided on 18 November 2026 for every feature and benchmark. The proposal's January to December 2025 scope was narrowed to this one month; 10,000 and 100,000-game sets are also supplied for quick setup.
+- SQL versus NoSQL comparison (draft, to confirm with the group): the same move filters implemented and measured on both databases over the 1M set, plus the analytics placement (report section 3.8, Appendix D).
 
 ## Product-level changes
 

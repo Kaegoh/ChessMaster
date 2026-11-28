@@ -1,5 +1,9 @@
 # ChessMaster handoff: setup and review
 
+> To install and run ChessMaster on a new machine, follow `USER_MANUAL.md`, which builds the schema from the
+> setup files in `database/setup/`. This file is the group's internal handoff from 19 November 2026, kept for
+> members updating an existing local database through the migrations. Its contents are now merged on `main`.
+
 This zip is a snapshot of the working tree on branch `codex/backend-skeleton` as of 19 November 2026.
 None of it is committed or pushed yet. Review happens before anything goes to GitHub.
 
@@ -131,7 +135,8 @@ If only the explorer line says "not built", follow step 4 of path B only.
 If the database itself is missing, create it as the PostgreSQL administrator (`README.md`, step 3 of your OS):
 `CREATE DATABASE chessmaster OWNER chessmaster_app;`
 
-Apply every migration marked `MISSING` (all of them on a new database) in number order, as `chessmaster_app`
+On a new, empty database the two setup files in `database/setup/` give the same final schema in one step
+(`USER_MANUAL.md` section 4). Otherwise apply every migration marked `MISSING` in number order, as `chessmaster_app`
 (011 must be owned by this role). The loops below apply all of them; if some were already applied, run the
 missing files one at a time with the same commands instead:
 
@@ -145,7 +150,7 @@ done
 ```
 
 The loop asks for the password once per file; set `PGPASSWORD` in that terminal or use `~/.pgpass` to avoid
-retyping. On Windows run the fifteen `.sql` files and four `.js` files one at a time in the same order.
+retyping. On Windows run the fifteen `.sql` files and six `.js` files one at a time in the same order.
 
 Then import (section 4) and build the explorer (section 5).
 
@@ -303,8 +308,8 @@ Ordinary accounts are created on the site through Sign in, then Create account.
 
 The backend database tests need a separate empty database (`chessmaster_backend_test`) with PostgreSQL
 migrations 001 to 015 and MongoDB 001 to 006 applied, and `CHESSMASTER_TEST_PG_DSN` set in `backend/.env`;
-without it they are skipped. They only delete accounts they create. The importer tests need the group's
-1,000 game sample: `backend/.venv/bin/python database/importer/test_import_lichess.py path/to/lichess-2025-01-1000-games.pgn`.
+without it they are skipped. They only delete accounts they create. The importer tests take any of the
+datasets, compressed or not: `backend/.venv/bin/python database/importer/test_import_lichess.py data/lichess-2025-01-demo-10k.pgn.zst`.
 
 At the original handoff, 506 backend tests (database tests included) and 17 frontend tests passed. With the
 changes in `CHANGES.md` the counts are 729 backend and 161 frontend, with a clean frontend build and type check.
