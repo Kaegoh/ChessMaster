@@ -464,7 +464,7 @@ Times are from a 10-core Mac with 16 GB of memory. To load a larger set, start f
 **Getting the 1M set.** The 10,000 and 100,000-game files are in `data/`. The 1M file is too large for the
 submission folder, so it is on Google Drive:
 
-- Link: <https://drive.google.com/file/d/1lF71TgyYrZshej2-esnkKa-JLl6jDUbB/view?usp=sharing> (also in `DATASET-1M-LINK.txt` in the root folder)
+- Link: <https://drive.google.com/file/d/1aVfK8awGEeb64s7FJsfHbU6DlngIk23X/view?usp=sharing> (also in `DATASET-1M-LINK.txt` in the root folder)
 - File: `lichess-2025-01-1m.pgn.zst`, 452,223,732 bytes. Save it into `data/`.
 - SHA-256: `daf3ddb649a10e2c2532fac800bb4d32f9ca6e147637f28c34f8bdbcf3049098`
 
