@@ -3,7 +3,7 @@ ChessMaster, INF2003 Group 38: the 1,000,000-game dataset
 The 10,000 and 100,000-game datasets are in the data folder of this submission.
 The 1,000,000-game dataset is too large to include, so it is on Google Drive:
 
-https://drive.google.com/file/d/1lF71TgyYrZshej2-esnkKa-JLl6jDUbB/view?usp=sharing
+https://drive.google.com/file/d/1aVfK8awGEeb64s7FJsfHbU6DlngIk23X/view?usp=sharing
 
 File:    lichess-2025-01-1m.pgn.zst
 Size:    452,223,732 bytes (452 MB)
