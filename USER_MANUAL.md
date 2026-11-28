@@ -567,4 +567,3 @@ backend\.venv\Scripts\python database\importer\test_import_lichess.py data\liche
 | `data/` | The 10,000 and 100,000-game datasets |
 | `DATASET-1M-LINK.txt` | Download link and checksum for the 1,000,000-game dataset |
 | `README.md` | Detailed database installation notes, including pgAdmin and Compass |
-| `HANDOFF.md`, `CHANGES.md` | Notes for the team |

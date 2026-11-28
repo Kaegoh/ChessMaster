@@ -403,7 +403,7 @@ data: install the software, install the code, create the schema from `database/s
 and start the backend and frontend. It also covers the larger datasets, accounts, a tour of the features and
 troubleshooting.
 
-For teammates updating an existing local setup, see [HANDOFF.md](HANDOFF.md) and [CHANGES.md](CHANGES.md).
+For teammates updating an existing local setup, see `HANDOFF.md` and `CHANGES.md` in the Git repository (team notes, not part of the submission).
 
 ## Data and credentials
 
