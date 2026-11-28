@@ -40,7 +40,7 @@ scripts and manual fixes that never pass through the backend.
 | `game_player.player_id` | `players` | RESTRICT | A player with recorded games cannot be removed |
 | `playlist.user_id` | `users` | CASCADE | Playlists are private to their owner |
 | `playlist_game.playlist_id` | `playlist` | CASCADE | Deleting a playlist removes its entries and notes, never the games |
-| `playlist_game.game_id` | `games` | CASCADE | Deleting a game removes it from every playlist (task 20) in the same statement |
+| `playlist_game.game_id` | `games` | CASCADE | Deleting a game removes it from every playlist in the same statement |
 | `app_session.user_id` | `users` | CASCADE | Sessions end with the account |
 | `game_move_tokens`, `game_positions`, `game_endings`, `game_rating_sums` `.game_id` | `games` | CASCADE | Derived search rows can never outlive their game, so a deleted game cannot appear in a search |
 
@@ -60,8 +60,8 @@ There is no foreign key between PostgreSQL and MongoDB. That link is kept by `ga
 | One tournament per (source, event kind, source id) | `tournament` UNIQUE | Same reason |
 | One row per time control notation | `time_control.notation` UNIQUE | Same reason |
 | A player appears once in a game | `game_player` UNIQUE (`game_id`, `player_id`) | Nobody plays themselves |
-| Playlist names are unique per owner, ignoring case | unique index on (`user_id`, `lower(name)`) | Task 18. Different users may reuse a name |
-| The same user uploading the same PGN gets the same game | partial unique index on (`uploaded_by`, `content_hash`) where `source = 'upload'` | Task 19. The index is partial because Lichess games have no uploader, and two different users may upload the same PGN |
+| Playlist names are unique per owner, ignoring case | unique index on (`user_id`, `lower(name)`) | Different users may reuse a name |
+| The same user uploading the same PGN gets the same game | partial unique index on (`uploaded_by`, `content_hash`) where `source = 'upload'` | The index is partial because Lichess games have no uploader, and two different users may upload the same PGN |
 | One row per player in `v_player_totals`; one per (player, scope, period) in `v_player_board` | unique indexes | Required for `REFRESH MATERIALIZED VIEW CONCURRENTLY`, which lets the site keep reading during a refresh |
 
 ### 1.4 CHECK constraints

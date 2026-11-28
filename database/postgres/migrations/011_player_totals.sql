@@ -1,7 +1,7 @@
 BEGIN;
 SET LOCAL search_path = public, pg_catalog;
 
--- Per Lichess player totals for the ranked player list and search suggestions (agreed 19 Nov 2026).
+-- Per Lichess player totals for the ranked player list and search suggestions.
 -- Ranking and record rules follow queries/levl_player_queries.sql: games counts every ready game,
 -- unfinished ones included; won, drew and lost count finished games. No time class, so it does not
 -- depend on a speed rule. Uploaded players are excluded: each upload has its own unmerged player rows.

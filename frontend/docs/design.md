@@ -1,56 +1,47 @@
 # ChessMaster frontend: design
 
-Date: 2026-11-11
-Status: approved by frontend owner; API contract open for team review
-Owner: frontend (Group 38, INF2003)
+Scope: the ChessMaster web frontend (Group 38, INF2003).
 
 ## 1. Intent
 
 ChessMaster is a study tool for historical Lichess games. A player types a move or a
 line, sees what was actually played next and how often, and opens real games that
-followed it. The frontend is the part the markers see, and it is what the rest of the
-team wires their PostgreSQL and MongoDB work into.
+followed it. The frontend is a React app that calls the backend REST API (section 6);
+the backend reads and writes PostgreSQL and MongoDB.
 
-The immediate need: a frontend pushed to git that **runs on a fresh clone with no
-backend**, looks and behaves like the approved mockup, and makes it obvious to the
-backend, SQL and NoSQL owners what each screen needs from them. As each endpoint is
-built, the team flips that part from mock data to the real API and sees it work.
+Every screen calls the API, so the backend and both databases must be running for the
+app to show data.
 
-The approved look and behaviour is the mockup at
+The visual design and behaviour follow the mockup at
 `frontend/docs/mockup/chessmaster-mockup.html` (open it in a browser). It is a single
-throwaway HTML file. It is the visual and behavioural reference, not code to keep.
+HTML file that serves as the visual and behavioural reference; the app is a separate
+implementation.
 
 ## 2. Goals, non-goals, anti-goals
 
 **Goals**
 
-- Every screen in the mockup, built as a real app: home with search, opening explorer,
-  game search and results, game viewer, players list, player page, sign in and
-  registration, playlists with notes, PGN upload, and an API log.
-- Runs fully against built-in mock data after `npm install && npm run dev`.
-- One typed API contract (section 6) that the mock and the real backend both satisfy.
-  Switching is a config change, per feature area.
+- The screens of the mockup as a working app: home with search, opening explorer,
+  the Games page with its filters, the endgame browser, game viewer, player leaderboard,
+  player page, sign in and registration, playlists with notes, PGN upload, and an API log.
+- One typed API client (`src/api/`) over the contract in section 6.
 - The same visual design and motion as the mockup.
 
 **Non-goals**
 
-- Puzzles, live play, running an engine, searching by pasted FEN. (Showing the engine scores already
-  stored with analysed games was added on 19 November 2026, see 5.5.)
+- Puzzles, live play, running an engine, searching by pasted FEN. The app shows the engine
+  scores already stored with analysed games (5.5) but computes none itself.
 - A superuser/admin screen.
-- Phone-first polish. Layout must not break at narrow widths, but desktop is the target.
-- Building the backend. This document only states what the frontend calls.
+- Phone-first polish. Layout does not break at narrow widths, but desktop is the target.
+- The backend implementation. This document only states what the frontend calls.
 
-**Anti-goals** (these make it a failure even if it works)
+**Anti-goals** (these would make it a failure even if it works)
 
-- A frontend that only works when all three other parts are finished.
-- Screens that silently show mock data when the app is set to use the real API.
 - Board colours clashing with the interface (see section 4).
 
-## 3. How it gets made (decided)
+## 3. Technology choices
 
 Scope: frontend only; username and password accounts; the page set above.
-
-Stack decisions:
 
 - **React 18 + Vite + TypeScript.** Not Next.js: the backend is a separate REST API, so
   server rendering adds a second server for no benefit, and Vite is simpler to run for
@@ -59,17 +50,16 @@ Stack decisions:
 - **chess.js** for chess rules (legal moves, SAN, FEN). The mockup uses it already.
 - **Own `Board` component**, ported from the mockup (an 8×8 CSS grid with SVG pieces,
   last-move and checkmate highlights, an arrow overlay, click-to-move). No board library.
-- **Plain CSS** with the mockup's custom properties, in CSS modules or one global
-  stylesheet per the builder's preference. No Tailwind, no component library.
+- **Plain CSS** with the mockup's custom properties, in one global stylesheet
+  (`src/styles/global.css`). No Tailwind, no component library.
 - **Vitest** for unit tests of pure logic. No end-to-end test suite.
-- **Location:** a `frontend/` folder at the root of the team repository, so the backend
-  can sit beside it.
+- **Location:** a `frontend/` folder at the root of the repository, beside `backend/`.
 - **Piece images:** the Lichess "cburnett" SVG set, as in the mockup. It is GPL-licensed;
-  keep the attribution in the README.
+  the attribution is in the README.
 
 ## 4. Visual design
 
-Take values from the mockup's `:root` block. The rules that matter:
+Values come from the mockup's `:root` block. The rules that matter:
 
 - Page: pale cool grey gradient (`#f4f5f8` to `#e6e8ef`), near-black text `#101216`.
 - Surfaces are translucent white cards with a 1px hairline (`rgba(16,24,48,.08)`), never
@@ -90,8 +80,8 @@ cards and panels fade and de-blur in when scrolled into view, staggered; the sea
 grows smoothly to show suggestions or the advanced form; pieces that changed pop in; the
 arrow cross-fades. All motion is disabled under `prefers-reduced-motion`.
 
-Lesson from the mockup: do not reuse one class name for two meanings (a reveal class
-named `in` collided with the input class `in`). CSS modules avoid this.
+One class name has one meaning: the reveal class is `rv`, separate from the input class
+`in` (in the mockup the two shared the name `in` and collided).
 
 ## 5. Pages and behaviour
 
@@ -100,8 +90,9 @@ Routes use the browser history API (not hash routes).
 | Route | Page |
 |---|---|
 | `/` | Home: hero search, popular first moves, opening explorer, eight games to study |
-| `/games` | Games: every game behind a filter rail, as a table or as boards (added 19 November 2026) |
-| `/players` | Most active players, with a find box |
+| `/games` | Games: every game behind a filter rail, as a table or as boards |
+| `/games/endgames` | Endgames: games grouped by the material left at the end (5.3a) |
+| `/players` | Player leaderboard |
 | `/players/:username` | Player statistics |
 | `/playlists` | The signed-in user's playlists |
 | `/playlists/:id` | One playlist with per-game notes |
@@ -110,7 +101,8 @@ Routes use the browser history API (not hash routes).
 The game viewer and the sign-in form are modal dialogs over the current page. Explorer
 state lives in the URL query (`/?line=e4+e5+Nf3`) so a position can be shared and the
 back button works. A game search lives in the address of the Games page
-(`/games?player=...&timeClass=bullet`, section 5.3); older `/?s=...` links redirect there.
+(`/games?player=...&timeClass=bullet`, section 5.3); `/?s=...` links redirect there.
+Any other path shows a "Page not found" card.
 
 ### 5.1 Hero search
 
@@ -158,7 +150,7 @@ move when the pointer leaves the table.
 Stepping back keeps the later moves as dimmed "future" chips; playing a different move
 replaces them.
 
-**Cost column (added 19 November 2026).** `moves[].quality.avgLoss` as win chance lost:
+**Cost column.** `moves[].quality.avgLoss` as win chance lost:
 "−3.4%" (one decimal below ten points), "−14%" from ten, "0%" for a move that loses
 nothing. A row without `quality` shows nothing, never "0%". The number is quiet (muted,
 like Games); only a move losing 10 points or more on average, Lichess's mistake threshold,
@@ -168,7 +160,7 @@ centipawns). Judged mistake in 25%, blunder in 3% of them." A caption under the 
 where the number comes from and that the filters do not apply to it, in the same words
 whether or not a filter is on ("Cost = win chance the move loses on average, in all
 engine-analysed games. The filters do not apply to it."); when no listed move has a figure
-it says so instead. The left pane is 360px wide (340px before) to hold the column; under
+it says so instead. The left pane is 360px wide to hold the column; under
 480px the small "played" bar is dropped and its width goes to the result bar. The
 formatting lives in `features/home/quality.ts`.
 
@@ -177,8 +169,7 @@ position. That is the backend's job (section 6.3); the frontend sends the positi
 
 ### 5.3 Game search: the Games page (`/games`)
 
-Rebuilt on 19 November 2026 from the approved Games and Playlists mock-up. Every search in the
-app ends here: the home search box ("search all games", and "Show games" in its Advanced
+Every search in the app ends here: the home search box ("search all games", and "Show games" in its Advanced
 form), the explorer ("See all N games on this line"), the home grid ("See all N games"), a
 player page ("Show all N games", an opening row) and the playlists ("Add games").
 
@@ -237,12 +228,12 @@ games without each filter (`GET /api/games/count`) and offers to drop it; a serv
 
 State in the URL: every filter under its API name, plus `pos`, `sort`, `view=boards`, `page`.
 
-The home page keeps the earlier Advanced form inside the search box; its "Show games" opens
-the Games page with those filters.
+The home page has an Advanced form inside the search box; its "Show games" opens the Games
+page with those filters.
 
 #### 5.3a Endgames (`/games/endgames`)
 
-Added 19 November 2026. Games grouped by the material left in their final position, from
+Games grouped by the material left in their final position, from
 MongoDB (6.4). Reached from "Browse by endgame type" under the Games title and from the
 endgame label on any game; the top navigation is unchanged (Games stays active).
 
@@ -263,8 +254,8 @@ endgame label on any game; the top navigation is unchanged (Games stays active).
   table and board cards. There is no sort: a family is listed by exact type, a type by game
   id. Under 1000px the rail folds behind a "Families" button.
 - The footer says the Games filters do not apply: this list cannot be combined with them.
-- **States.** Loading; error with "Try again"; "No games here" with a link back; while the
-  database backfill is unfinished, a line says how many games are not labelled yet.
+- **States.** Loading; error with "Try again"; "No games here" with a link back; when some
+  games have no endgame label (`unlabelled` above 0, 6.4), a line says how many.
 
 State in the URL: `family`, `type`, `view=boards`, `page` (cursor trail as on the Games page).
 
@@ -292,10 +283,10 @@ scores): a bar beside the board shows who is ahead at the current move, each mov
 shows its score, and a graph under the controls shows the score across the whole game with a
 marker at the current move; clicking or dragging on the graph jumps to that move. Scores are
 from White's side: `+1.7` is White ahead by about 1.7 pawns, `#-2` is Black mating in 2. A game
-without analysis looks exactly as before. Nothing is computed by the app; the scores are read
+without analysis shows none of these. Nothing is computed by the app; the scores are read
 from MongoDB `game_analysis`.
 
-Move analysis (added 19 November 2026; `GET /games/:id/analysis`, 6.4), fetched when the viewer
+Move analysis (`GET /games/:id/analysis`, 6.4) is fetched when the viewer
 opens a game that has analysis or a time control; the figures are computed in MongoDB, not in
 the browser. Analysed games: judged moves carry `?!` (inaccuracy), `?` (mistake) or `??`
 (blunder) in the move list, with the win chance lost as a tooltip; mistakes and blunders are
@@ -313,19 +304,24 @@ A game with neither scores nor clocks (most uploads) shows none of this and is n
 
 ### 5.6 Players and player page
 
-`/players`: table of the most active players (rank, name, games, won, drew, lost,
-record bar, score, average rating) and a prefix find box. Row click opens the player.
+`/players`: the player leaderboard (`GET /api/leaderboard`, 6.6), sorted, filtered and
+paged on the server, with its state in the URL. Tabs for most active, highest rated, best
+score and biggest climb; time class, period (all time, last 14 days, last 7 days, counted
+back from the newest game in the data), minimum games and a player search. Page 1 opens
+with a podium of the top three. The table shows rank, player, games, won-drew-lost, score,
+rating, peak, change, average rating, time-class mix, favourite opening, a rating trend
+sparkline and last game. Row click opens the player.
 
-`/players/:username`: header (name, game count, date span, most played time control);
-four stat cards (games by time control, record, score, peak and latest rating); rating
-history line chart with a selector per time control (Lichess keeps a separate rating
-per time control, so never mix them on one line); results by colour; most played
-openings table (opening family, colour, games, record, score), where clicking a row runs
-a game search for that player, opening and colour; recent games as cards. "Show all N
-games" runs a game search for the player. Unknown player shows a clear empty state.
+`/players/:username`: header with "Show all N games", which runs an exact-name game search
+for the player; a performance chart (rating, score or net wins, per time class and over all
+time or the last 14 or 7 days; the rating line never mixes time classes, because Lichess
+keeps a separate rating per time class); a summary panel; and tabs for games, openings,
+opponents, time controls, days and analysis. Clicking an openings row runs a game search
+for that player and opening; clicking an opponent opens that player. Charts use a dithered
+fill. Unknown player shows a clear empty state.
 
-Analysis tab (added 19 November 2026; `?tab=analysis`, `GET /players/:username/analysis`,
-6.6), fetched when first opened: figures for accuracy, average centipawn loss, blunders per
+Analysis tab (`?tab=analysis`, `GET /players/:username/analysis`, 6.6), fetched when first
+opened: figures for accuracy, average centipawn loss, blunders per
 game, how many of the player's games have engine analysis (about one in ten do), and the best
 and worst game by accuracy (click to open); a dithered chart of accuracy game by game with a
 line through the mean of the last ten games (hover for the game, click to open it); bars for
@@ -350,8 +346,6 @@ Username and password only. No email is collected.
 - The frontend never stores the password or a token in `localStorage`. See 6.2.
 
 ### 5.8 Playlists
-
-Rebuilt on 19 November 2026 from the approved Games and Playlists mock-up.
 
 - **List (`/playlists`).** One row per playlist: the three latest games as small boards (a
   click opens that game in the viewer), name and description, number of games, a results bar
@@ -395,8 +389,8 @@ Rebuilt on 19 November 2026 from the approved Games and Playlists mock-up.
 
 ### 5.10 API log
 
-A Postman-style console for the whole app, so the team and the markers can see which
-calls each action makes and how long they take.
+A Postman-style console for the whole app that shows which calls each action makes and
+how long they take.
 
 - An "API log" button in the top bar shows the number of calls so far and opens a
   drawer docked to the bottom of the window. It stays open across pages.
@@ -408,19 +402,16 @@ calls each action makes and how long they take.
 - Filter by method, Clear, and a summary line: number of calls, average time, slowest
   call.
 - The log keeps the latest 300 calls in memory only.
-- Each row is marked "sample data" or "live" according to which implementation served
-  it (section 7), so mock timings are never mistaken for database timings.
 
 Response time is measured in the client around the whole call. For the database
-breakdown, the backend should send a standard `Server-Timing` response header, for
-example `Server-Timing: pg;dur=3.2, mongo;dur=11.8`. When present, the log shows those
-figures beside the total and uses them for the "database" column; when absent, the
-column falls back to a static map of which store each endpoint is expected to use.
-This gives the SQL versus MongoDB comparison for the report directly from the running
-app.
+breakdown, the backend sends a standard `Server-Timing` response header, for example
+`Server-Timing: pg;dur=3.2, mongo;dur=11.8, app;dur=15.4`. When present, the log shows
+those figures beside the total and uses them for the "database" column; when absent, the
+column falls back to a static map of which store each endpoint is expected to use. This
+shows the PostgreSQL and MongoDB time of each call in the running app.
 
-Recording happens in one place: a wrapper around the `Api` interface, so the HTTP and
-mock implementations are both logged without either knowing about it.
+Recording happens in one place: the request function of the fetch client
+(`src/api/client.ts`), so every call is logged without the pages knowing about it.
 
 ## 6. API contract
 
@@ -450,10 +441,9 @@ Date-times are ISO 8601 in UTC with a `Z` (`2025-01-31T23:59:59Z`). Every respon
 returns `{ postgres, mongo }`, each `'ok'` or `'unavailable'`, with `200` when both are ok and
 `503` otherwise (not the error shape).
 
-This contract started as the frontend's proposal. On 19 November 2026 it was checked against
-the backend code and now describes what the backend does; the differences are listed in
-`frontend/docs/api-contract-changes.md`. The frontend keeps one typed client (`src/api/`) so a
-change is made in one place.
+This contract describes what the backend does; `backend/README.md` describes each endpoint
+as implemented, by contract section. The frontend keeps one typed client (`src/api/`), so a
+change to the contract is made in one place.
 
 ### 6.1 Shared types
 
@@ -524,9 +514,8 @@ The session is an **httpOnly cookie** set by the server: `cm_session`, `Path=/ap
 token. The dev server proxies `/api` to the backend so the cookie is same-origin. Error
 codes used by the UI: `username_taken`, `invalid_credentials`, `validation`.
 
-Schema note for the relational owner: this uses the existing `users` table as it is
-(`username`, `password_hash`, and the unique index on `lower(username)`). No schema
-change is needed.
+Accounts use the `users` table (`username`, `password_hash`, and the unique index on
+`lower(username)`).
 
 ### 6.3 Explorer
 
@@ -544,16 +533,14 @@ Public; `topGames[].isMine` uses the session when there is one.
 An unknown parameter, a parameter given twice, an invalid or illegal position, or
 `ratingMin` above `ratingMax` is `422 validation`.
 
-`fen` is the position key the report already defines: piece placement, side to move,
+`fen` is the position key used across the project: piece placement, side to move,
 castling rights, en passant square.
 
-En passant rule (confirmed: the importer and the backend both use it): the en passant
-square is written **only when an en passant capture is actually legal**, otherwise `-`.
-So after `1. e4` the key ends in `-`, not `e3`. The backend accepts either form and
-normalises it. The frontend has one helper, `positionKey(chess)`,
-that produces this form regardless of the chess.js version's own FEN output, and the
-mock uses the same helper. The mock indexes every ply by position (the mockup stopped at 30 plies and
-used a 3-field key; do not copy that).
+En passant rule (used by the importer and the backend): the en passant square is written
+**only when an en passant capture is actually legal**, otherwise `-`. So after `1. e4` the
+key ends in `-`, not `e3`. The backend accepts either form and normalises it. The frontend
+has one helper, `positionKey(chess)`, that produces this form regardless of the chess.js
+version's own FEN output.
 
 ```ts
 interface ExplorerResponse {
@@ -588,9 +575,9 @@ frontend as `move.games / sum(moves.games)`.
 `503 query_timeout` when a position outside the precomputed set cannot be counted live: over
 50,000 games reach it, or the count takes over 3 s.
 
-**Opening names are resolved on the frontend in both modes.** The Lichess
-`chess-openings` table (CC0, about 3,900 rows of ECO, name, moves) ships as an app asset,
-not as mock data. It labels the current line (longest named prefix of the moves played,
+**Opening names are resolved on the frontend.** The Lichess `chess-openings` table (CC0,
+about 3,900 rows of ECO, name, moves) ships as an app asset (`public/openings.json`). It
+labels the current line (longest named prefix of the moves played,
 so a line keeps its last name after an unnamed move), each next-move row, the popular
 first-move cards, and it powers opening suggestions in the search box. `opening` in
 `ExplorerResponse` is therefore not needed: the backend always sends `null` and the
@@ -652,7 +639,7 @@ reflected), with `Content-Type: application/x-chess-pgn; charset=utf-8` and
 `-` and `_` become `_` in the file name, so `UPL:0A1F` downloads as `UPL_0A1F.pgn`). `404 not_found` for an
 unknown or malformed id, or a game that is not ready.
 
-`GET /games/:id/analysis` (public; added 19 November 2026) returns move judgements, accuracy
+`GET /games/:id/analysis` (public) returns move judgements, accuracy
 and time per move, computed by a MongoDB aggregation. `404 not_found` as for `GET /games/:id`.
 A game with neither engine scores nor clocks returns `200` with both flags false and nulls.
 
@@ -705,7 +692,7 @@ first move is measured from the base time. Full wording in `backend/README.md`.
 
 `GET /games/:id/playlists` is in 6.7; `PATCH` and `DELETE /games/:id` are in 6.8.
 
-`GET /endgames` (public; added 19 November 2026) returns
+`GET /endgames` (public) returns
 `{ total, unlabelled, families: [{ family, games, typeCount, types: [{ type, games }] }] }`:
 the 15 endgame families in a fixed order, each with its 12 most common exact types.
 `unlabelled` counts games not labelled yet (0 normally). Counts may lag a change by a minute.
@@ -723,8 +710,7 @@ cannot be read.
 username prefix ignoring case, most games first. Public. Lichess players only (6.6). A `q`
 shorter than 2 or longer than 30 characters, or no `q`, returns `{ players: [] }` with `200`;
 any other parameter is `422`. Opening suggestions come from the bundled openings table (matched by
-name or ECO prefix, shortest line first); in mock mode they are also ranked by game
-count. Move-line suggestions call `/explorer`.
+name or ECO prefix, shortest line first). Move-line suggestions call `/explorer`.
 
 ### 6.6 Players
 
@@ -855,7 +841,7 @@ interface Breakdown {
 
 The fields marked for one grouping are `null` in the others.
 
-`GET /players/:username/analysis` (added 19 November 2026) returns move quality over the
+`GET /players/:username/analysis` returns move quality over the
 player's games that have engine analysis, computed by one MongoDB aggregation over the newest
 `gamesLimit` (1,000) of them. No parameters. `404 not_found` for an unknown player; a player
 without analysed games gets zero games and `null` averages.
@@ -976,110 +962,70 @@ unknown field or an empty body is `422 validation`.
 `result` and `DELETE` are `503 unavailable` when MongoDB cannot be read; nothing is changed
 and the call can be repeated.
 
-## 7. Mock mode (the part that makes "clone and see it work" true)
-
-- `src/api/` exposes one interface, `Api`, with a method per call in section 6.
-- Two implementations: `httpApi` (fetch against `VITE_API_URL`) and `mockApi`
-  (in-browser, over bundled sample data).
-- The mock is selected **per area** with one env var, e.g.
-  `VITE_MOCK=auth,explorer,games,search,players,playlists,uploads` (default: all).
-  Removing `explorer` from the list sends explorer calls to the real backend while the
-  rest stay mocked. This is how teammates wire in one piece at a time.
-- **Supported combinations.** Areas are meant to go live in a sensible order,
-  not in any arbitrary subset:
-  - `auth` must be live before `playlists` or `uploads` can be live (they need the real
-    session). The app checks this at startup and shows a blocking configuration error
-    instead of looping on 401.
-  - `games` should go live before or together with `explorer`, `players` and
-    `playlists`, because those return game ids that the viewer then fetches.
-  - Mock areas never reach into sample data for another area's objects. A mocked
-    playlist stores game ids and fetches summaries through whichever `games`
-    implementation is active, so mock playlists work over real games.
-  - Mocked `uploads` only affect mocked `games`/`explorer`; with those live, the upload
-    page says uploads are sample-only.
-- When any area is mocked, the top bar shows a small "Sample data: <areas>" badge, so
-  nobody mistakes mock results for real ones.
-- Sample data: 1,359 real games (the 1,000-game January 2025 sample plus 359 games from
-  six active players, so the player page has data) and the Lichess openings table,
-  shipped as static JSON under `public/sample/` and loaded lazily. The generator script
-  is `frontend/tools/sample-data/gen.py`.
-- The mock keeps accounts, playlists and uploads in memory and `sessionStorage`, so they
-  survive a reload in the same tab but are obviously not a database. Mock passwords are
-  never real credentials.
-- The mock adds a small artificial delay (100–300 ms) so loading states are exercised.
-- The mock's logic is ported from the mockup's script (position index, filters, player
-  statistics, PGN checking). It is the reference behaviour for the backend.
-
-## 8. Code shape
+## 7. Code structure
 
 ```
 frontend/
-  README.md            how to run, how to switch areas to the real API, the API contract link
-  .env.example
-  public/sample/       games.json, openings.json, pieces/
+  README.md            how to run, commands, code layout
+  .env.example         VITE_API_URL, the backend address the dev server proxies /api to
+  public/              openings.json (the Lichess openings table), pieces/
   src/
-    api/               types.ts, Api interface, httpApi, mockApi/, client selection
-    chess/             parseLine, formatLine, position key helpers (pure, unit-tested)
-    components/        Board, ResultBar, RecordBar, GameCard, GameViewer, dithered chart helpers, ...
-    features/          home/ (search box, explorer, games grid), games/, players/, playlists/, upload/
-    styles/            tokens.css, motion.css
-    App.tsx, routes
+    api/               types.ts (contract types), client.ts (fetch client), log.ts (API log), pgn.ts, edits.ts
+    chess/             line parsing, position keys, openings, PGN splitting, engine scores, move judgements (pure, unit-tested)
+    components/        Board, GameCard, GameViewer, AuthModal, ApiLog, dithered chart helpers, hooks, ...
+    features/          home/ (search box, explorer, games grid), games/, endgames/, players/, playlists/, upload/
+    styles/            global.css
+    context.tsx        signed-in user, sign-in dialog, open game, toasts, navigation helpers
+    App.tsx, main.tsx  routes and entry point
+  tools/sample-data/   gen.py, which builds the mockup's embedded game data
 ```
 
-Rules for the builder:
+Code rules:
 
-- Pages never call `fetch` directly; they use TanStack Query hooks over `Api`.
+- Pages never call `fetch` directly; they use TanStack Query hooks over the `api` client.
 - Pure chess and parsing logic has no React in it and is unit-tested.
 - Every list has a loading state, an empty state and an error state with a retry.
 - Usernames, opening names and PGN text are rendered as text, never as HTML.
+- Charts are hand-drawn SVG (`components/Charts.tsx`, `components/dither.ts`). Text inputs
+  that trigger a request or a save are debounced through shared hooks
+  (`components/hooks.ts`).
 
-## 9. Testing
+## 8. Testing
 
-Unit tests (Vitest) for: move-text parsing (all accepted forms, illegal token handling),
-the mock API's explorer counts on known positions (after `1. e4 e5 2. Nf3 Nc6` in the
-1,000-game sample: 118 games continue, `Bc4` 49, `Bb5` 44; transposed move order gives
-the same numbers), game filters (the `2… Nf6` turn search returns 109 in the 1,000-game
-sample), player record arithmetic, and PGN checking (valid, illegal move, duplicate).
-A handful of component tests for the search box keyboard behaviour and the auth form
-errors. The mockup's own check script (`frontend/docs/mockup/mockup-checks.js`) lists the
-behaviours worth covering.
+Unit tests (Vitest, `npm test`) cover the pure logic beside each module: move-text parsing
+and position keys (`chess/line.test.ts`), PGN splitting and batching (`chess/pgn.test.ts`),
+engine score formatting (`chess/evals.test.ts`), move judgement text (`chess/judgements.test.ts`),
+the PGN download (`api/pgn.test.ts`), the dithered chart helpers (`components/dither.test.ts`),
+the explorer's cost column (`features/home/quality.test.ts`), the Games page's filters, URL
+state, page cursors and quick-find (`features/games/*.test.ts`), the Endgames page's URL state
+and labels (`features/endgames/endgames.test.ts`), the Players pages' chart series, sorting,
+URL state and analysis figures (`features/players/*.test.ts`), and the playlist summary
+figures (`features/playlists/summary.test.ts`). There are no component or end-to-end tests.
+The mockup's own check script (`frontend/docs/mockup/mockup-checks.js`) lists the
+behaviours checked in the mockup.
 
-## 10. Left to the builder
-
-File and component boundaries inside each feature folder, CSS modules versus a global
-sheet, the chart implementation (hand-drawn SVG as in the mockup is fine), debounce
-timings, exact responsive breakpoints, and query cache settings.
-
-## 11. Design decisions
+## 9. Design decisions
 
 1. React + Vite + TypeScript, not Next.js.
-2. Session cookie auth (httpOnly), not tokens in the browser. (Built this way in the backend, 6.2.)
+2. Session cookie auth (httpOnly), not tokens in the browser; the backend sets the cookie (6.2).
 3. Lichess cburnett piece images (GPL, with attribution).
 4. `frontend/` folder at the repo root.
 5. Explorer state in the URL so positions are shareable.
-6. Mock data switchable per area, with a visible "Sample data" badge.
-7. The extra 359 games in the sample data.
-8. En passant written in the position key only when a capture is legal (6.3). (The importer
-   and the backend use this rule.)
-9. Opening names resolved on the frontend from the bundled Lichess table, in both modes.
-   (The backend sends `opening: null` in the explorer, 6.3.)
-10. `dryRun` on `POST /uploads` so duplicates show at the "Check games" step. (Built in the
-    backend, 6.8.)
-11. Areas go live in a supported order (auth before playlists/uploads; games early),
-    with a startup check, not in any arbitrary mix.
-
-From the contract check of 19 November 2026 (section 6, `api-contract-changes.md`):
-
-12. `GET /games` gives `total` on the first page only (`null` after), and `GET /games/count`
-    stops at 10,000 with `capped: true` (6.4).
-13. Uploaded players have no player page and are not in `/players`, `/leaderboard` or
+6. En passant written in the position key only when a capture is legal (6.3). The importer
+   and the backend use the same rule.
+7. Opening names resolved on the frontend from the bundled Lichess table. The backend sends
+   `opening: null` in the explorer (6.3).
+8. `dryRun` on `POST /uploads` so duplicates show at the "Check games" step (6.8).
+9. `GET /games` gives `total` on the first page only (`null` after), and `GET /games/count`
+   stops at 10,000 with `capped: true` (6.4).
+10. Uploaded players have no player page and are not in `/players`, `/leaderboard` or
     `/search/suggest`; they are found through game search (6.6).
-14. Only uploaded games can be edited, by a superuser too; a superuser can delete any game,
+11. Only uploaded games can be edited, by a superuser too; a superuser can delete any game,
     imported ones included (6.8).
-15. Another user's playlist answers `404`, not `403`; a superuser can open and change any
+12. Another user's playlist answers `404`, not `403`; a superuser can open and change any
     playlist by id (6.7).
-16. Upload limits: 100 games and 2 MB of PGN per request, 2,000 plies per game; 4 MB for any
+13. Upload limits: 100 games and 2 MB of PGN per request, 2,000 plies per game; 4 MB for any
     request body (6.8).
-17. `GET /games/:id/pgn` gives the PGN as imported or submitted; edits to an upload are not
+14. `GET /games/:id/pgn` gives the PGN as imported or submitted; edits to an upload are not
     shown in it (6.4).
-18. Keep `opening` in `ExplorerResponse` although it is always `null`, or remove it (6.3).
+15. `opening` stays in `ExplorerResponse` although it is always `null` (6.3).

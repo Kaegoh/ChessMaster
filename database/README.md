@@ -121,7 +121,7 @@ The endgame label is a new field on documents that already existed, so it shows 
 changes in MongoDB while the application stays up. It was done in three steps on the 1M database.
 
 1. **Validator change** (`006_endgame_types.js`, `collMod`). `game_moves` has a strict validator with
-   `additionalProperties: false` and, until now, `schema_version: enum [1]`, so a document with a new field was
+   `additionalProperties: false` and originally `schema_version: enum [1]`, so a document with a new field was
    rejected. A migration was therefore needed, but only of the collection's metadata: the new validator
    accepts both versions through `oneOf` (version 1 must not have `endgame`, version 2 must have it).
    `collMod` took effect at once and read no document; all 1,000,000 stored documents stayed valid as
@@ -265,7 +265,7 @@ these initial files are not a migration runner or a migration history ledger.
   content must fail visibly rather than merge games. Ordinary imports cannot acquire
   ownership of an existing game by replacing it.
 - Moves use sequence ply starting at 1, actual board fullmove number and actual moving
-  colour. `initial_fen` holds all six FEN fields; `position_before` holds the agreed
+  colour. `initial_fen` holds all six FEN fields; `position_before` holds the
   four field key with legal en passant. Validate FEN, legal replay, SAN, positions,
   clocks and turn consistency in the importer. Validators check types and contiguous
   plies, but cannot prove chess legality. They do not settle acceptance of empty uploads.
@@ -290,7 +290,7 @@ analysis to be acknowledged before the final SQL state change. There is no cross
 foreign key or transaction. Implement retries, reconciliation and coordinated deletion.
 SQL game deletion cascades participants and every playlist membership and note; it does
 not delete MongoDB documents. Deleting a playlist leaves its games intact. Account deletion
-is blocked while uploads reference the account until an ownership policy is agreed.
+is blocked while uploads reference the account.
 
 No speed classification, playlist name uniqueness rule, synthetic source data or default
 superuser account is added by these migrations.

@@ -1,7 +1,7 @@
 BEGIN;
 SET LOCAL search_path = public, pg_catalog;
 
--- Player leaderboard (added 19 Nov 2026): one row per Lichess player, scope and period, for players with at
+-- Player leaderboard: one row per Lichess player, scope and period, for players with at
 -- least 5 games in that scope and period. It serves GET /api/leaderboard: any sort, a time class filter, a
 -- minimum number of games and a recent period, none of which v_player_totals (011) can answer.
 --   scope   'all', or one time class. Ultrabullet (estimated time under 30 s) is split out of bullet because

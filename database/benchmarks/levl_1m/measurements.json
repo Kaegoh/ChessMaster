@@ -194,7 +194,7 @@
     }
   },
   "postgres_additional_filters_1m": {
-    "method": "Fixed-parameter equivalents of teammate newest-first page (limit 10) and live count queries; one warmup then three EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) executions in pgAdmin. PostgreSQL execution time excludes planning and UI.",
+    "method": "Fixed-parameter equivalents of the newest-first page (limit 10) and live count queries; one warmup then three EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) executions in pgAdmin. PostgreSQL execution time excludes planning and UI.",
     "rating_white_1500_1999": {
       "matches": 466462,
       "newest_page": { "runs_ms": [2.228, 2.413, 2.811], "min_ms": 2.228, "max_ms": 2.811, "mean_ms": 2.484, "median_ms": 2.413 },
@@ -331,6 +331,6 @@
     "Mongo page timing is MongoDB executionTimeMillis with 1 ms resolution; 0 ms means below that resolution, not zero work.",
     "Mongo live-count and length timings are single wall-clock runs, so no median is claimed.",
     "The old chessmaster_bench loader skipped no-move games; its 1M/10M measurements are separate exploratory evidence, not directly comparable to the new importer.",
-    "No teammate SQL, migrations, indexes, or database data were modified for these measurements."
+    "No SQL, migrations, indexes, or database data were modified for these measurements."
   ]
 }

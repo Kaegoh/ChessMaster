@@ -1,4 +1,4 @@
--- Read-only task 15 checks for exact time control, ECO range, and has analysis.
+-- Read-only checks for exact time control, ECO range, and has analysis.
 -- Fixed newest-first page and live count; one warmup plus three measured runs.
 DO $benchmark$
 DECLARE

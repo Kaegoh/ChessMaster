@@ -1,7 +1,7 @@
 BEGIN;
 SET LOCAL search_path = public, pg_catalog;
 
--- Playlists redesign (19 Nov 2026): an optional description, and the time a playlist last changed.
+-- Playlist details: an optional description, and the time a playlist last changed.
 -- description  stored trimmed, 1 to 500 characters, NULL when there is none.
 -- updated_at   moves whenever the playlist itself is edited or a game is added, removed or its note changed.
 --              Kept by triggers so every write path, the API or SQL by hand, updates it the same way.

@@ -1,7 +1,7 @@
 BEGIN;
 SET LOCAL search_path = public, pg_catalog;
 
--- Playlist names: unique within one owner's playlists, ignoring letter case (user decision, 18 Nov 2026);
+-- Playlist names: unique within one owner's playlists, ignoring letter case;
 -- stored trimmed and at most 100 characters. Notes at most 2,000 characters; an empty note is stored as NULL.
 CREATE UNIQUE INDEX playlist_owner_name ON playlist (user_id, lower(name));
 ALTER TABLE playlist ADD CONSTRAINT playlist_name_form CHECK (name = btrim(name) AND char_length(name) <= 100);

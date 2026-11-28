@@ -127,8 +127,8 @@ Script `../rating_index_write_cost.py`, raw data `rating-index-write-cost.json`.
 - An earlier exploratory test preloaded only about 898,000 games and appended 100,000; it reported a 2.3 times
   slower bulk load and 0.15 ms per upload. It is superseded by this full dataset run and not used as evidence.
 
-## 5. Decision
+## 5. Outcome
 
-Migration 005 applied to the local chessmaster database on 18 Nov 2026. The index costs 60 MB and a
+Migration 005 was adopted. The index costs 60 MB and a
 small write overhead (section 4); it makes the default top rated view and deep paging independent of table size.
 The rating band cases that defeat it are handled by the method choice in `backend/app/search.py`.

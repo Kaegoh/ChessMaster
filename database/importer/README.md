@@ -7,30 +7,16 @@ or reset and no application accounts or playlists are seeded.
 
 ## Environment
 
-The tested interpreter is Python 3.9.6 on macOS. Python 3.9 or later is required;
-other interpreter versions and Windows execution have not yet been tested.
+The importers run in the backend's Python 3.12 environment, `backend/.venv`, which `USER_MANUAL.md` section 3
+creates and which installs this folder's requirements.txt. They were tested on macOS and on Windows 11.
 Dependencies and their transitive versions are pinned in requirements.txt.
 
-Mac:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r database/importer/requirements.txt
-```
-
-Windows PowerShell:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r database/importer/requirements.txt
-```
-
-On Windows, use .\.venv\Scripts\python.exe wherever python appears below.
+Where a command below starts with `python`, use the environment's interpreter: `backend/.venv/bin/python` on a
+Mac and `backend\.venv\Scripts\python` on Windows.
 
 ## Run
 
-Replace path/to/sample.pgn with the sample file received from the group.
+Replace path/to/sample.pgn with a PGN file.
 Parse ten games without database writes first:
 
 ```text
@@ -182,11 +168,11 @@ and exits with an error while any ready game still has no row. Run it while no i
 - Require a recognised eight character Lichess Site ID and identifiable players.
   Custom FEN requires SetUp 1. Nonstandard variants are rejected. Games with no moves
   are kept with an empty moves array so their results count toward win rates.
-  This trusted dataset importer does not implement application uploads or authentication.
+  Application uploads and authentication are handled by the backend, which calls the same prepare function.
 - Reject parser errors and replay the mainline legally. Keep supplied SAN, derive UCI,
   actual move number, colour and the four field position key. Missing clocks remain absent.
 - Store only available move evaluations as White perspective cp or mate scores. Initial
-  position scores are rejected until a separate policy is agreed.
+  position scores are rejected.
 - Preserve original UTC date and time. Unknown timestamps remain null. Preserve time
   control text and derive numeric fields only for recognised base plus increment formats.
 - Reuse players, openings and source tournament identities. An Event URL supplies tournament
@@ -203,10 +189,8 @@ Reimporting the source checks existing documents, fills missing documents and ma
 A differing document requires manual investigation rather than automatic replacement.
 
 There is no transaction or foreign key spanning PostgreSQL and MongoDB. Backends must
-show only ready games and respect the import locking protocol. Automatic background
-reconciliation, game deletion coordination and upload ownership are separate backend work.
-The parser is suitable for the trusted dataset trial; complete adversarial upload validation
-and large archive throughput have not been established.
+show only ready games and respect the import locking protocol. Game deletion, upload
+ownership and upload validation are handled by the backend (`backend/README.md`).
 
 ## Checks
 
@@ -226,7 +210,7 @@ Reimporting verified 1000 existing games and inserted none. Controlled interrupt
 at the move and analysis write boundaries recovered with the same IDs. A full source
 record conflict was rejected without changing an existing ready record.
 
-bulk_import.py was checked on the same server versions on 11 November 2026. Both importers
+bulk_import.py was checked on the same server versions. Both importers
 loaded the same 2000 games into separate database pairs and every PostgreSQL row and MongoDB
 document matched, compared by natural keys. Repeating the run verified all games and wrote
 none, five games set back to pending with missing documents were completed, and an altered
@@ -239,7 +223,8 @@ sets matched, and 2500 source records sampled evenly from the file matched both 
 in full. The rate fell from about 1000 games per second to about 160 as the MongoDB
 position index grew to 4.5 GB and the cache filled. Storage was about 1 GB in PostgreSQL
 and 10.7 GB in MongoDB. The first minute of a load into empty tables is slower until
-PostgreSQL refreshes its table statistics. Windows execution has not been tested.
+PostgreSQL refreshes its table statistics. On Windows 11 (PostgreSQL 18.7, MongoDB 8.0.23) the
+10,000-game set loaded in 22 seconds with every check value matching.
 
 Driver references: [Psycopg transactions](https://www.psycopg.org/psycopg3/docs/basic/transactions.html)
 and [PyMongo collection operations](https://pymongo.readthedocs.io/en/stable/api/pymongo/collection.html).

@@ -15,15 +15,8 @@ node_modules/
 *.dump
 *.backup
 *.log
-# Datasets live on the group Google Drive, not in Git
+# Datasets are not kept in Git
 data/*
 pgdata/
 mongodata/
 volumes/
-/AGENTS.md
-/agents.md
-/context.md
-/connect-postgres.command
-/notes/
-/connect-mongo.command
-/scripts/sample_month.py

@@ -1,4 +1,4 @@
--- Read-only task 15 checks for existing teammate search filters on chessmaster_1m.
+-- Read-only checks for the search filters on chessmaster_1m.
 -- Fixed-parameter equivalents of the newest-first page and live-count queries.
 -- The original files use dynamic CASE sort expressions for backend parameters.
 -- One warmup plus three measured EXPLAIN runs per page/count case.

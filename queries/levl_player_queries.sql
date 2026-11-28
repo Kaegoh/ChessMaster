@@ -1,7 +1,7 @@
--- Levl, task 4: player list, suggestions, and player page on the 1M dataset.
+-- Levl: player list, suggestions, and player page on the 1M dataset.
 -- Read-only prepared queries. Run once in one PostgreSQL session, then EXECUTE
 -- the needed statement with bound values. Empty prefix means all players.
--- The ranking rule agreed for this work is most ready games played.
+-- The ranking rule is most ready games played.
 
 -- $1 literal username prefix, $2 page size, $3 offset.
 PREPARE levl_ranked_players(text, integer, integer) AS

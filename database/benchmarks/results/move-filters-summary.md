@@ -302,6 +302,6 @@ One table with every ply (V1 of section 7), applied to local chessmaster as `gam
 - API end to end (FastAPI test client, 1M): line e4 c5 + blitz + 2000+ top rated first page with exact total
   498 ms (first request of the process), 11. O-O 108 ms, page 2 of each correct; validation errors 422.
 
-## Status
+## Outcome
 
-Adopted 18 Nov 2026 (section 8): migration 006, one token table with every ply.
+Adopted (section 8): migration 006, one token table with every ply.

@@ -1,7 +1,6 @@
 # ChessMaster
 
 INF2003 Database Systems group project, Group 38.
-The submitted progress report uses the name MasterChess.
 
 ChessMaster supports searching historical chess games, reviewing player statistics,
 studying openings and saving games with personal notes. PostgreSQL holds structured
@@ -282,7 +281,7 @@ db.getName()
 
 Expect `chessmaster`. MongoDB persists the database when its first collection is created
 or data is written. Selecting it alone does not create a stored database.
-Collection definitions and indexes will be supplied with the agreed database model.
+Collection definitions and indexes are created by `database/setup/mongo_setup.js` (user manual, section 4).
 
 Exit the shell:
 
@@ -354,7 +353,7 @@ db.getName()
 
 Expect `chessmaster`. MongoDB persists the database when its first collection is created
 or data is written. Selecting it alone does not create a stored database.
-Collection definitions and indexes will be supplied with the agreed database model.
+Collection definitions and indexes are created by `database/setup/mongo_setup.js` (user manual, section 4).
 
 Exit the shell:
 
