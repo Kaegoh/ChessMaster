@@ -304,5 +304,4 @@ One table with every ply (V1 of section 7), applied to local chessmaster as `gam
 
 ## Status
 
-Adopted 18 Nov 2026 by the user and Claude (section 8): migration 006, one token table with every ply.
-To be confirmed with the group at the first review (database ownership change).
+Adopted 18 Nov 2026 (section 8): migration 006, one token table with every ply.

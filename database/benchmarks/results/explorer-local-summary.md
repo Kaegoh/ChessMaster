@@ -1,8 +1,8 @@
 # Explorer speed on 1M games, local rerun (19 to 20 Nov 2026)
 
 Same script and cases as `explorer-summary.md` (`../explorer_bench.py`, unchanged), rerun on the machine and software
-versions recorded in the report (Appendix A), after HANDOFF path B. Raw data: `explorer-local.json`.
-`explorer.json` and `explorer-summary.md` remain the groupmate run on an Apple M4 with PostgreSQL 18.7 and MongoDB 9.0.4.
+versions recorded in the report (Appendix A), after the schema update. Raw data: `explorer-local.json`.
+`explorer.json` and `explorer-summary.md` remain the earlier run on an Apple M4 with PostgreSQL 18.7 and MongoDB 9.0.4.
 
 ## Environment
 

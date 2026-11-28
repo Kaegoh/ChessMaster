@@ -35,13 +35,13 @@ SELECT to_regclass('public.games') IS NOT NULL AS has_games,
        to_regclass('public.game_rating_sums') IS NOT NULL AS has_012 \gset
 
 \if :has_games
-\echo 'Games by state and source (the demo set is 1,000,000 ready Lichess games)'
+\echo 'Games by state and source (expect one row: ready, lichess and the size of the dataset loaded)'
 SELECT import_state,
        CASE WHEN game_id LIKE 'UPL:%' THEN 'upload' ELSE 'lichess' END AS source,
        count(*) AS games
 FROM games GROUP BY 1, 2 ORDER BY 1, 2;
 
-\echo 'Fingerprint of the ready Lichess game IDs (compare with HANDOFF.md)'
+\echo 'Fingerprint of the ready Lichess game IDs (compare with USER_MANUAL.md)'
 SELECT count(*) AS ready_lichess_games,
        encode(sha256(convert_to(coalesce(string_agg(game_id, E'\n' ORDER BY game_id COLLATE "C"), ''), 'UTF8')), 'hex') AS id_fingerprint
 FROM games WHERE import_state = 'ready' AND game_id NOT LIKE 'UPL:%';

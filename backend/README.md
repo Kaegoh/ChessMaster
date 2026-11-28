@@ -7,9 +7,10 @@ per player (computed in MongoDB), playlists, PGN upload, edit and delete, and a 
 ## Requirements
 
 - Python **3.12**
-- PostgreSQL 18.6 with migrations 001 to 015 and MongoDB migrations 001 to 006 applied, and the search tables
-  backfilled for existing games (`database/importer/backfill_search_tables.py`) (see `database/README.md`)
-- MongoDB 8.0.32 with the collections from `database/mongodb/migrations/001_initial_collections.js`
+- PostgreSQL 18.6 and MongoDB 8.0.32 with the final schema: either the setup files in `database/setup/` on a new
+  database (as in `USER_MANUAL.md`), or migrations 001 to 015 and MongoDB migrations 001 to 006 on an existing
+  one, followed by `database/importer/backfill_search_tables.py` for games imported before the search tables
+  (see `database/README.md`)
 
 The backend and the importer share one environment because uploads reuse the importer's parser.
 
@@ -395,8 +396,10 @@ cd backend
 
 ## Tests
 
-Offline tests need no database. Database tests need a separate test database with
-migrations 001 to 015, MongoDB migrations 001 to 006, the MongoDB collections from migration 001, and `CHESSMASTER_TEST_PG_DSN` set in `backend/.env`; otherwise they are skipped.
+Offline tests need no database. Database tests need a separate, empty test database with the final schema, created
+from the setup files in `database/setup/` (`USER_MANUAL.md` section 11) or by applying PostgreSQL migrations 001 to
+015 and MongoDB migrations 001 to 006, and `CHESSMASTER_TEST_PG_DSN` set in `backend/.env`; otherwise they are
+skipped.
 Tests delete only the accounts they create (usernames starting `tst_`).
 
 ```bash

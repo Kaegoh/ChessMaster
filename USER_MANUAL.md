@@ -75,7 +75,7 @@ python3.12 --version     # Python 3.12.x
 node --version           # v20 or later
 psql --version           # psql (PostgreSQL) 18.x
 mongosh --version        # 2.x
-zstd --version           # v1.5.x
+zstd --version           # v1.5 or later
 ```
 
 Use `python3.12`, not `python3`, in this manual: on a Mac, `python3` is Apple's older Python 3.9, which is too
@@ -137,13 +137,14 @@ py -3.12 --version       # Python 3.12.x
 node --version           # v20 or later
 psql --version           # psql (PostgreSQL) 18.x
 mongosh --version        # 2.x
-zstd --version           # v1.5.x  (skip if you copied zstd.exe into the project folder)
+zstd --version           # v1.5 or later  (skip if you copied zstd.exe into the project folder)
 ```
 
 In PowerShell, type `npm.cmd` rather than `npm`. Windows blocks the `npm` script by default, and `npm.cmd` is
 the same program without that restriction.
 
-The importer has been tested on macOS only. If it fails on Windows, section 9 lists what to check.
+These steps were tested on macOS and on Windows 11 (64-bit). If the importer fails on Windows, section 9 lists
+what to check.
 
 ## 2. Create the database login and database
 
@@ -189,6 +190,9 @@ It should print `{ ok: 1 }`. If it cannot connect, start the service (section 9,
 Unzip the project, open a terminal in its root folder, and create the backend's Python environment, the
 settings file and the frontend's packages. `pip` and `npm` download the exact versions the project was built
 with (about 2 minutes).
+
+On Windows, unzip to a short path such as `C:\ChessMaster`, and not inside OneDrive, Desktop or Documents if
+those are synced. Long paths and synced folders can make the package installs fail.
 
 Mac (in Terminal, `cd` to the folder; dragging the folder onto the Terminal window types its path):
 
@@ -252,9 +256,9 @@ collections.
 
 ## 5. Load the games
 
-The project includes a 10,000-game dataset, `data/lichess-2025-01-demo-10k.pgn.zst`. If the `data/` folder is
-empty (for example in a copy taken from GitHub, which holds no datasets), download the file from the group's
-Google Drive into `data/` first. In the same terminal window as section 4:
+The submission folder includes a 10,000-game dataset, `data/lichess-2025-01-demo-10k.pgn.zst`, so nothing needs
+downloading. (A copy taken from GitHub holds no datasets; use the `data/` folder of the submission.) In the
+same terminal window as section 4:
 
 Mac:
 
@@ -451,10 +455,22 @@ All three are Lichess rated games from January 2025.
 |---|---|---|---|---|---|---|
 | **10,000 games** (default) | `data/lichess-2025-01-demo-10k.pgn.zst` | 4 MB | about 20 s | 0.15 GB | 184 | 5,057 (51%) |
 | 100,000 games | `data/lichess-2025-01-demo-100k.pgn.zst` | 35 MB | about 3 min 15 s | 1.5 GB | 3,421 | 18,373 (18%) |
-| 1,000,000 games | `lichess-2025-01-1m.pgn.zst`, not in the zip (452 MB) | 452 MB | about 1 hour | about 14 GB | 25,225 | 95,002 (9.5%) |
+| 1,000,000 games | `lichess-2025-01-1m.pgn.zst`, downloaded separately (below) | 452 MB | about 1 hour | about 14 GB | 25,225 | 95,002 (9.5%) |
 
 Times are from a 10-core Mac with 16 GB of memory. To load a larger set, start from empty databases (section
-9, "Start again") and change the file name and `--limit` in section 5 to match.
+9, "Start again") and change the file name and `--limit` in section 5 to match. For the 1M set, also leave
+`--min-games 10` off the third command so that it uses the default of 30.
+
+**Getting the 1M set.** The 10,000 and 100,000-game files are in `data/`. The 1M file is too large for the
+submission folder, so it is on Google Drive:
+
+- Link: <https://drive.google.com/file/d/1lF71TgyYrZshej2-esnkKa-JLl6jDUbB/view?usp=sharing> (also in `DATASET-1M-LINK.txt` in the root folder)
+- File: `lichess-2025-01-1m.pgn.zst`, 452,223,732 bytes. Save it into `data/`.
+- SHA-256: `daf3ddb649a10e2c2532fac800bb4d32f9ca6e147637f28c34f8bdbcf3049098`
+
+To check the download, run `shasum -a 256 data/lichess-2025-01-1m.pgn.zst` on a Mac or
+`Get-FileHash data\lichess-2025-01-1m.pgn.zst -Algorithm SHA256` in PowerShell, and compare with the value
+above (PowerShell prints it in capitals).
 
 **How the small sets were chosen.** The 1M set is an even 1-in-100 sample of the month. Sampling it again would
 leave almost every player with a single game, so the leaderboard, rating charts and player pages would look
@@ -463,8 +479,8 @@ active titled players, with every game they played, then games with engine analy
 the month. The 10,000-game set is also weighted so that about half its games have engine analysis, which the
 analysis features need. `scripts/make_demo_set.py` is the script that built them from the 1M database.
 
-The performance figures in the report and in `database/benchmarks/` were all measured on the 1M set. Its
-download link and checksum are in [HANDOFF.md](HANDOFF.md) section 1. Expected check values for the other two:
+The performance figures in the report and in `database/benchmarks/` were all measured on the 1M set. Expected
+check values for the other two:
 
 | Dataset | `id_fingerprint` | `game_moves` / `game_analysis` | `explorer_buckets` | `move_quality` |
 |---|---|---|---|---|
@@ -518,6 +534,21 @@ cd backend; .venv\Scripts\python -m pytest -q; cd ..
 
 The tests create and remove their own rows and leave the main `chessmaster` database untouched.
 
+The importer's validation tests need no database. They check, on the first games of any dataset, that invalid
+records are rejected and that stored documents match their source. Any of the datasets can be given.
+
+Mac:
+
+```bash
+backend/.venv/bin/python database/importer/test_import_lichess.py data/lichess-2025-01-demo-10k.pgn.zst
+```
+
+Windows:
+
+```powershell
+backend\.venv\Scripts\python database\importer\test_import_lichess.py data\lichess-2025-01-demo-10k.pgn.zst
+```
+
 ## 12. Where things are
 
 | Path | Contents |
@@ -534,5 +565,5 @@ The tests create and remove their own rows and leave the main `chessmaster` data
 | `database/benchmarks/` | Benchmark scripts, raw results and summaries |
 | `queries/` | Standalone SQL and MongoDB queries |
 | `data/` | The 10,000 and 100,000-game datasets |
+| `DATASET-1M-LINK.txt` | Download link and checksum for the 1,000,000-game dataset |
 | `README.md` | Detailed database installation notes, including pgAdmin and Compass |
-| `HANDOFF.md`, `CHANGES.md` | Notes for the team |
